@@ -702,7 +702,7 @@
         "uuid": "9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
       }
     ],
-    "used_designators": "#PWR1-15,10n1,C1-9,D1-2,L1,R1-2,U1-5",
+    "used_designators": "#PWR1-15,#PWR20-54,10n1,C1-29,D1-2,J1,L1-4,P1,R1-24,TR1,U1-12,X1-2,Y1",
     "variants": []
   },
   "sheets": [
@@ -721,6 +721,14 @@
     [
       "2260fda2-9578-4b23-9600-8eae82fc3387",
       "mem"
+    ],
+    [
+      "070f0453-a85e-4a5a-a92c-e68bcf854c47",
+      "eth"
+    ],
+    [
+      "95bb52a0-63ef-48f7-8213-328e0aa44fb3",
+      "usb"
     ]
   ],
   "text_variables": {},
