@@ -10,9 +10,21 @@
 		(rev "V1.0")
 	)
 	(lib_symbols)
+	(text "USB"
+		(exclude_from_sim no)
+		(at 75.184 145.288 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "6a297acf-2b5a-4021-a822-ebcdf283a3f5")
+	)
 	(text "Procesor"
 		(exclude_from_sim no)
-		(at 126.492 64.77 0)
+		(at 76.962 68.58 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -24,7 +36,7 @@
 	)
 	(text "Paměti"
 		(exclude_from_sim no)
-		(at 127 92.71 0)
+		(at 77.47 96.52 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -33,6 +45,18 @@
 			)
 		)
 		(uuid "d07506e3-babb-4692-93e5-45fc314b7905")
+	)
+	(text "Analogové vstupy"
+		(exclude_from_sim no)
+		(at 129.286 63.754 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "d1107432-9f8c-42e7-a3f9-492f3b9afff3")
 	)
 	(text "Napájení"
 		(exclude_from_sim no)
@@ -48,7 +72,7 @@
 	)
 	(text "Ethernet"
 		(exclude_from_sim no)
-		(at 125.222 120.142 0)
+		(at 75.692 123.952 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -59,7 +83,7 @@
 		(uuid "fac31fc9-959a-43a0-93c5-569c60228c18")
 	)
 	(sheet
-		(at 101.6 110.49)
+		(at 52.07 114.3)
 		(size 50.8 17.78)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -75,7 +99,7 @@
 		)
 		(uuid "070f0453-a85e-4a5a-a92c-e68bcf854c47")
 		(property "Sheetname" "eth"
-			(at 101.6 109.7784 0)
+			(at 52.07 113.5884 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -86,7 +110,7 @@
 			)
 		)
 		(property "Sheetfile" "eth.kicad_sch"
-			(at 101.6 128.8546 0)
+			(at 52.07 132.6646 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -153,7 +177,7 @@
 		)
 	)
 	(sheet
-		(at 101.6 85.09)
+		(at 52.07 88.9)
 		(size 50.8 13.97)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -169,7 +193,7 @@
 		)
 		(uuid "2260fda2-9578-4b23-9600-8eae82fc3387")
 		(property "Sheetname" "mem"
-			(at 101.6 84.3784 0)
+			(at 52.07 88.1884 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -180,7 +204,7 @@
 			)
 		)
 		(property "Sheetfile" "mem.kicad_sch"
-			(at 101.6 99.6446 0)
+			(at 52.07 103.4546 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -199,7 +223,99 @@
 		)
 	)
 	(sheet
-		(at 101.6 135.89)
+		(at 110.49 57.15)
+		(size 40.64 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3c1d5a2e-7b44-4e0f-9a31-6d2f8e1b0c57")
+		(property "Sheetname" "analog"
+			(at 110.49 56.4384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "analog.kicad_sch"
+			(at 110.49 69.1646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 50.8 161.29)
+		(size 52.07 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "43c547ae-6b09-4225-b95a-a48bb3c737e9")
+		(property "Sheetname" "display"
+			(at 50.8 160.5784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "display.kicad_sch"
+			(at 50.8 173.3046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 52.07 139.7)
 		(size 50.8 11.43)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -215,7 +331,7 @@
 		)
 		(uuid "95bb52a0-63ef-48f7-8213-328e0aa44fb3")
 		(property "Sheetname" "usb"
-			(at 101.6 135.1784 0)
+			(at 52.07 138.9884 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -226,7 +342,7 @@
 			)
 		)
 		(property "Sheetfile" "usb.kicad_sch"
-			(at 101.6 147.9046 0)
+			(at 52.07 151.7146 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -245,7 +361,7 @@
 		)
 	)
 	(sheet
-		(at 101.6 52.07)
+		(at 52.07 55.88)
 		(size 50.8 24.13)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -261,7 +377,7 @@
 		)
 		(uuid "e0a5a1ba-cc91-4239-ba42-a416ed1991f7")
 		(property "Sheetname" "CPU"
-			(at 101.6 51.3584 0)
+			(at 52.07 55.1684 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -272,7 +388,7 @@
 			)
 		)
 		(property "Sheetfile" "cpu.kicad_sch"
-			(at 101.6 76.7846 0)
+			(at 52.07 80.5946 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -286,52 +402,6 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
 					(page "3")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 101.6 158.75)
-		(size 50.8 11.43)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "3c1d5a2e-7b44-4e0f-9a31-6d2f8e1b0c57")
-		(property "Sheetname" "analog"
-			(at 101.6 158.0384 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "analog.kicad_sch"
-			(at 101.6 170.7646 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
-					(page "7")
 				)
 			)
 		)

@@ -702,7 +702,7 @@
         "uuid": "9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
       }
     ],
-    "used_designators": "#PWR1-15,#PWR20-62,#PWR100-111,10n1,C1-35,C100-131,D1-2,FB1,J1,L1-5,NT1,P1,R1-24,TR1,U1-13,X1-2,Y1",
+    "used_designators": "#PWR1-15,#PWR20-71,#PWR100-111,10n1,C1-44,C100-131,D1-3,FB1-5,J1-2,L1-5,NT1,P1,R1-27,TR1,U1-13,X1-2,Y1",
     "variants": []
   },
   "sheets": [
@@ -729,6 +729,14 @@
     [
       "95bb52a0-63ef-48f7-8213-328e0aa44fb3",
       "usb"
+    ],
+    [
+      "3c1d5a2e-7b44-4e0f-9a31-6d2f8e1b0c57",
+      "analog"
+    ],
+    [
+      "43c547ae-6b09-4225-b95a-a48bb3c737e9",
+      "display"
     ]
   ],
   "text_variables": {},

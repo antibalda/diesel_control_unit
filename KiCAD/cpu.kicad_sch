@@ -13667,7 +13667,7 @@
 				)
 			)
 		)
-		(property "Value" "FerriteBead"
+		(property "Value" "LCBC-601"
 			(at 164.338 32.258 90)
 			(show_name no)
 			(do_not_autoplace no)

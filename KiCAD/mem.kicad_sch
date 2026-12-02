@@ -1773,6 +1773,10 @@
 		(color 0 0 0 0)
 		(uuid "cdb46a14-871e-4fb3-a842-9901bce0f2c3")
 	)
+	(no_connect
+		(at 162.56 58.42)
+		(uuid "57cf48ac-da51-4f74-9a1f-b6328f92c26c")
+	)
 	(wire
 		(pts
 			(xy 59.69 127) (xy 62.23 127)
