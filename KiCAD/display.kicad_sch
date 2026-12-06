@@ -4859,7 +4859,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0e982578-2271-45ba-ad2f-23cf0a77c49a")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR075"
 			(at 78.74 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -4920,7 +4920,7 @@
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/43c547ae-6b09-4225-b95a-a48bb3c737e9"
-					(reference "#PWR064")
+					(reference "#PWR075")
 					(unit 1)
 				)
 			)
@@ -4937,7 +4937,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "29a6582a-17c9-40cf-bb93-47d67586b85d")
-		(property "Reference" "R25"
+		(property "Reference" "R31"
 			(at 55.88 109.982 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4999,7 +4999,7 @@
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/43c547ae-6b09-4225-b95a-a48bb3c737e9"
-					(reference "R25")
+					(reference "R31")
 					(unit 1)
 				)
 			)
@@ -5017,7 +5017,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "30fbdd65-dd26-4a6d-bdba-a5839750e9f5")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR078"
 			(at 78.74 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -5078,7 +5078,7 @@
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/43c547ae-6b09-4225-b95a-a48bb3c737e9"
-					(reference "#PWR067")
+					(reference "#PWR078")
 					(unit 1)
 				)
 			)
@@ -5096,7 +5096,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "31d0bc70-1dce-4614-a326-dd213ae89d6c")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR077"
 			(at 78.74 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -5157,7 +5157,7 @@
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/43c547ae-6b09-4225-b95a-a48bb3c737e9"
-					(reference "#PWR066")
+					(reference "#PWR077")
 					(unit 1)
 				)
 			)
@@ -5175,7 +5175,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "45fe8a9c-81d6-4a07-aaa4-e82f4f381748")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR079"
 			(at 68.58 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -5236,7 +5236,7 @@
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/43c547ae-6b09-4225-b95a-a48bb3c737e9"
-					(reference "#PWR068")
+					(reference "#PWR079")
 					(unit 1)
 				)
 			)
@@ -5254,7 +5254,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5ea97042-b2b2-45ec-9ade-08c4eccd86b0")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR076"
 			(at 78.74 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5315,7 +5315,7 @@
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/43c547ae-6b09-4225-b95a-a48bb3c737e9"
-					(reference "#PWR065")
+					(reference "#PWR076")
 					(unit 1)
 				)
 			)
@@ -5332,7 +5332,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "74006eaf-0eaa-4d95-88d6-54e471c8b979")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR073"
 			(at 50.8 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -5393,7 +5393,7 @@
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/43c547ae-6b09-4225-b95a-a48bb3c737e9"
-					(reference "#PWR069")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -5432,7 +5432,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CON_526101533_MOL"
+		(property "Footprint" "CON_526101533_MOL"
 			(at 62.23 22.86 0)
 			(hide yes)
 			(show_name no)
@@ -5578,7 +5578,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b356c701-7de1-4b2a-a257-a27642fb4f84")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR074"
 			(at 78.74 22.86 0)
 			(hide yes)
 			(show_name no)
@@ -5639,7 +5639,7 @@
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/43c547ae-6b09-4225-b95a-a48bb3c737e9"
-					(reference "#PWR063")
+					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -5657,7 +5657,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ba0360a7-f313-4bbc-8a60-7a07c81966db")
-		(property "Reference" "R26"
+		(property "Reference" "R32"
 			(at 55.88 121.92 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5719,7 +5719,7 @@
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/43c547ae-6b09-4225-b95a-a48bb3c737e9"
-					(reference "R26")
+					(reference "R32")
 					(unit 1)
 				)
 			)

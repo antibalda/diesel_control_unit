@@ -22,6 +22,30 @@
 		)
 		(uuid "6a297acf-2b5a-4021-a822-ebcdf283a3f5")
 	)
+	(text "DSI display"
+		(exclude_from_sim no)
+		(at 75.438 167.386 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "83db0ea4-5183-44d0-9d0e-0162bc5b7331")
+	)
+	(text "Interní analog"
+		(exclude_from_sim no)
+		(at 130.81 82.55 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "ac0ac026-b5e4-48ab-b7ac-556a25c8e8e9")
+	)
 	(text "Procesor"
 		(exclude_from_sim no)
 		(at 76.962 68.58 0)
@@ -69,6 +93,18 @@
 			)
 		)
 		(uuid "db677ca8-cd56-458d-af78-203212a3d058")
+	)
+	(text "Binární výstupy"
+		(exclude_from_sim no)
+		(at 182.118 62.992 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "ee9e2778-2c21-4390-8d79-8c328b4f1d41")
 	)
 	(text "Ethernet"
 		(exclude_from_sim no)
@@ -269,8 +305,8 @@
 		)
 	)
 	(sheet
-		(at 50.8 161.29)
-		(size 52.07 11.43)
+		(at 52.07 161.29)
+		(size 50.8 11.43)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -285,7 +321,7 @@
 		)
 		(uuid "43c547ae-6b09-4225-b95a-a48bb3c737e9")
 		(property "Sheetname" "display"
-			(at 50.8 160.5784 0)
+			(at 52.07 160.5784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -296,7 +332,7 @@
 			)
 		)
 		(property "Sheetfile" "display.kicad_sch"
-			(at 50.8 173.3046 0)
+			(at 52.07 173.3046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -356,6 +392,98 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
 					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110.49 77.47)
+		(size 40.64 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9675995c-9b35-48db-8f1e-d79bd0c07aa9")
+		(property "Sheetname" "int_analog"
+			(at 110.49 76.7584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "int_analog.kicad_sch"
+			(at 110.49 88.2146 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 158.75 57.15)
+		(size 44.45 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c0c3b540-3292-4ac4-9429-28de79fac4f5")
+		(property "Sheetname" "outs"
+			(at 158.75 56.4384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "outs.kicad_sch"
+			(at 158.75 69.1646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "10")
 				)
 			)
 		)

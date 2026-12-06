@@ -652,6 +652,12 @@
           "label": "Sim.Device",
           "name": "Sim.Device",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Type",
+          "name": "Sim.Type",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -702,7 +708,7 @@
         "uuid": "9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
       }
     ],
-    "used_designators": "#PWR1-15,#PWR20-71,#PWR100-111,10n1,C1-44,C100-131,D1-3,FB1-5,J1-2,L1-5,NT1,P1,R1-27,TR1,U1-13,X1-2,Y1",
+    "used_designators": "#PWR1-169,#PWR310,10n1,BT1,C1-131,D1-19,FB1-8,J1-2,JP1-16,L1-5,NT1,P1,R1-137,R202,R402-403,TR1,U1-29,X1-2,Y1",
     "variants": []
   },
   "sheets": [
@@ -737,6 +743,14 @@
     [
       "43c547ae-6b09-4225-b95a-a48bb3c737e9",
       "display"
+    ],
+    [
+      "9675995c-9b35-48db-8f1e-d79bd0c07aa9",
+      "int_analog"
+    ],
+    [
+      "c0c3b540-3292-4ac4-9429-28de79fac4f5",
+      "outs"
     ]
   ],
   "text_variables": {},
