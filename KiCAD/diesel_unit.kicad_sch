@@ -10,6 +10,18 @@
 		(rev "V1.0")
 	)
 	(lib_symbols)
+	(text "Binární vstupy"
+		(exclude_from_sim no)
+		(at 181.102 83.312 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "21fa92a8-6178-48d7-a7ba-8d58957580b2")
+	)
 	(text "USB"
 		(exclude_from_sim no)
 		(at 75.184 145.288 0)
@@ -346,6 +358,52 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
 					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 158.75 77.47)
+		(size 44.45 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7ce6f773-5d57-490d-924b-87f608b84300")
+		(property "Sheetname" "binaryIN"
+			(at 158.75 76.7584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "binaryIN.kicad_sch"
+			(at 158.75 88.2146 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "11")
 				)
 			)
 		)

@@ -658,6 +658,42 @@
           "label": "Sim.Type",
           "name": "Sim.Type",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Name",
+          "name": "Sim.Name",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "ManufacturerPartNumber",
+          "name": "ManufacturerPartNumber",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "PackageReference",
+          "name": "PackageReference",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer Order Number",
+          "name": "Manufacturer Order Number",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Library",
+          "name": "Sim.Library",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer",
+          "name": "Manufacturer",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -708,7 +744,7 @@
         "uuid": "9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
       }
     ],
-    "used_designators": "#PWR1-169,#PWR310,10n1,BT1,C1-131,D1-19,FB1-8,J1-2,JP1-16,L1-5,NT1,P1,R1-137,R202,R402-403,TR1,U1-29,X1-2,Y1",
+    "used_designators": "#PWR1-188,#PWR310,10n1,BT1,C1-131,D1-19,FB1-8,J1-18,JP1-16,L1-5,NT1,P1,R1-148,R202,R402-403,TR1,U1-29,X1-3,Y1",
     "variants": []
   },
   "sheets": [
@@ -751,6 +787,10 @@
     [
       "c0c3b540-3292-4ac4-9429-28de79fac4f5",
       "outs"
+    ],
+    [
+      "7ce6f773-5d57-490d-924b-87f608b84300",
+      "binaryIN"
     ]
   ],
   "text_variables": {},

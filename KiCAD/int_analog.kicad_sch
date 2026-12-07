@@ -2616,6 +2616,7 @@
 		)
 		(property "Description" "Quad operational amplifier"
 			(at 52.07 157.48 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2734,7 +2735,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "468d6825-2ef2-41c5-9f36-86db4b5ff797")
+		(uuid "468d6825-2ef2-41c5-9f36-86db4b5ff798")
 		(property "Reference" "U15"
 			(at 53.34 77.47 0)
 			(show_name no)
@@ -2779,6 +2780,7 @@
 		)
 		(property "Description" "Quad operational amplifier"
 			(at 53.34 87.63 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2836,46 +2838,46 @@
 			)
 		)
 		(pin "1"
-			(uuid "f98f23c4-dfcf-43b1-be02-665b22e31b25")
+			(uuid "f98f23c4-dfcf-43b1-be02-665b22e31b26")
 		)
 		(pin "2"
-			(uuid "5dd1d9da-6371-4d54-9da9-da9e5f93f3ac")
+			(uuid "5dd1d9da-6371-4d54-9da9-da9e5f93f3ad")
 		)
 		(pin "3"
-			(uuid "d6399d86-6af8-4a7b-b625-f5b85089b491")
+			(uuid "d6399d86-6af8-4a7b-b625-f5b85089b492")
 		)
 		(pin "10"
-			(uuid "1fd5202a-6e58-4514-8212-d116874d3d60")
+			(uuid "1fd5202a-6e58-4514-8212-d116874d3d61")
 		)
 		(pin "7"
-			(uuid "1d121a72-d526-4f83-8805-b09c3011efd6")
+			(uuid "1d121a72-d526-4f83-8805-b09c3011efd7")
 		)
 		(pin "11"
-			(uuid "95833594-6f72-4e32-a868-959bf7d6ecef")
+			(uuid "95833594-6f72-4e32-a868-959bf7d6ecf0")
 		)
 		(pin "8"
-			(uuid "74cc7606-cb62-4319-9d7d-40bd86d5bb07")
+			(uuid "74cc7606-cb62-4319-9d7d-40bd86d5bb08")
 		)
 		(pin "6"
-			(uuid "cae8563d-a7d5-432b-9767-80f75d268020")
+			(uuid "cae8563d-a7d5-432b-9767-80f75d268021")
 		)
 		(pin "9"
-			(uuid "c4370820-86e5-479b-8bdf-3e7f9022c6cb")
+			(uuid "c4370820-86e5-479b-8bdf-3e7f9022c6cc")
 		)
 		(pin "14"
-			(uuid "4a40e857-daf8-41c3-9025-3862cbb55f2d")
+			(uuid "4a40e857-daf8-41c3-9025-3862cbb55f2e")
 		)
 		(pin "5"
-			(uuid "80b0f944-f4c5-49bc-a050-e0df479c4748")
+			(uuid "80b0f944-f4c5-49bc-a050-e0df479c4749")
 		)
 		(pin "12"
-			(uuid "8e65d6f3-00de-4257-8938-d4233701473a")
+			(uuid "8e65d6f3-00de-4257-8938-d4233701473b")
 		)
 		(pin "13"
-			(uuid "386a29b5-b4f1-4abf-a902-7aa059ec745b")
+			(uuid "386a29b5-b4f1-4abf-a902-7aa059ec745c")
 		)
 		(pin "4"
-			(uuid "a18c4e8d-a718-4ddc-adb5-ae8a7bb72090")
+			(uuid "a18c4e8d-a718-4ddc-adb5-ae8a7bb72091")
 		)
 		(instances
 			(project "diesel_unit"
@@ -2897,7 +2899,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "468d6825-2ef2-41c5-9f36-86db4b5ff798")
+		(uuid "468d6825-2ef2-41c5-9f36-86db4b5ff799")
 		(property "Reference" "U15"
 			(at 52.07 29.21 0)
 			(show_name no)
@@ -2942,6 +2944,7 @@
 		)
 		(property "Description" "Quad operational amplifier"
 			(at 52.07 39.37 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2999,46 +3002,46 @@
 			)
 		)
 		(pin "1"
-			(uuid "f98f23c4-dfcf-43b1-be02-665b22e31b26")
+			(uuid "f98f23c4-dfcf-43b1-be02-665b22e31b27")
 		)
 		(pin "2"
-			(uuid "5dd1d9da-6371-4d54-9da9-da9e5f93f3ad")
+			(uuid "5dd1d9da-6371-4d54-9da9-da9e5f93f3ae")
 		)
 		(pin "3"
-			(uuid "d6399d86-6af8-4a7b-b625-f5b85089b492")
+			(uuid "d6399d86-6af8-4a7b-b625-f5b85089b493")
 		)
 		(pin "10"
-			(uuid "1fd5202a-6e58-4514-8212-d116874d3d61")
+			(uuid "1fd5202a-6e58-4514-8212-d116874d3d62")
 		)
 		(pin "7"
-			(uuid "1d121a72-d526-4f83-8805-b09c3011efd7")
+			(uuid "1d121a72-d526-4f83-8805-b09c3011efd8")
 		)
 		(pin "11"
-			(uuid "95833594-6f72-4e32-a868-959bf7d6ecf0")
+			(uuid "95833594-6f72-4e32-a868-959bf7d6ecf1")
 		)
 		(pin "8"
-			(uuid "74cc7606-cb62-4319-9d7d-40bd86d5bb08")
+			(uuid "74cc7606-cb62-4319-9d7d-40bd86d5bb09")
 		)
 		(pin "6"
-			(uuid "cae8563d-a7d5-432b-9767-80f75d268021")
+			(uuid "cae8563d-a7d5-432b-9767-80f75d268022")
 		)
 		(pin "9"
-			(uuid "c4370820-86e5-479b-8bdf-3e7f9022c6cc")
+			(uuid "c4370820-86e5-479b-8bdf-3e7f9022c6cd")
 		)
 		(pin "14"
-			(uuid "4a40e857-daf8-41c3-9025-3862cbb55f2e")
+			(uuid "4a40e857-daf8-41c3-9025-3862cbb55f2f")
 		)
 		(pin "5"
-			(uuid "80b0f944-f4c5-49bc-a050-e0df479c4749")
+			(uuid "80b0f944-f4c5-49bc-a050-e0df479c474a")
 		)
 		(pin "12"
-			(uuid "8e65d6f3-00de-4257-8938-d4233701473b")
+			(uuid "8e65d6f3-00de-4257-8938-d4233701473c")
 		)
 		(pin "13"
-			(uuid "386a29b5-b4f1-4abf-a902-7aa059ec745c")
+			(uuid "386a29b5-b4f1-4abf-a902-7aa059ec745d")
 		)
 		(pin "4"
-			(uuid "a18c4e8d-a718-4ddc-adb5-ae8a7bb72091")
+			(uuid "a18c4e8d-a718-4ddc-adb5-ae8a7bb72092")
 		)
 		(instances
 			(project "diesel_unit"
