@@ -4164,7 +4164,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
 			(at 76.2 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -4653,7 +4653,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
 			(at 76.2 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -4748,7 +4748,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
 			(at 76.2 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -5080,7 +5080,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
 			(at 76.2 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -5332,7 +5332,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
 			(at 76.2 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -5583,7 +5583,7 @@
 				)
 			)
 		)
-		(property "Footprint" "DCP0038A-IPC"
+		(property "Footprint" "DCP0038A-IPC_A"
 			(at 119.38 45.72 0)
 			(hide yes)
 			(show_name no)

@@ -744,7 +744,7 @@
         "uuid": "9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
       }
     ],
-    "used_designators": "#PWR1-218,#PWR310,10n1,BT1,C1-135,D1-19,FB1-8,J1-26,JP1-16,L1-5,NT1,P1,R1-162,R202,R402-403,TR1,U1-31,X1-4,Y1",
+    "used_designators": "#PWR1-230,#PWR310,10n1,BT1,C1-135,D1-19,FB1-8,J1-31,JP1-16,K1-8,L1-5,NT1,P1,Q1-4,R1-162,R202,R402-403,TR1,U1-32,X1-4,Y1",
     "variants": []
   },
   "sheets": [
@@ -799,6 +799,14 @@
     [
       "475e9eb1-894a-41fb-9daf-601e95cc2a8b",
       "lvdt"
+    ],
+    [
+      "6859ac6a-e760-49f1-85f8-ccd23a2f1cb1",
+      "relay"
+    ],
+    [
+      "f4b56159-5ff3-4fb6-b99a-e38a1227dec9",
+      "vr_in"
     ]
   ],
   "text_variables": {},

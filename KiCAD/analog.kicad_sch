@@ -6077,7 +6077,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
 			(at 134.62 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -6408,7 +6408,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:DBT38_TEX"
+		(property "Footprint" "DBT38_TEX"
 			(at 180.34 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -7308,7 +7308,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:DBT38_TEX"
+		(property "Footprint" "DBT38_TEX"
 			(at 181.61 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -7576,7 +7576,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
 			(at 232.41 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -8701,7 +8701,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
 			(at 135.89 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -9269,7 +9269,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
 			(at 232.41 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -10702,7 +10702,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
 			(at 269.24 81.28 0)
 			(hide yes)
 			(show_name no)

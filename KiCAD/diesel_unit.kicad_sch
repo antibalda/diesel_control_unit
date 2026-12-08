@@ -12,7 +12,7 @@
 	(lib_symbols)
 	(text "Binární vstupy"
 		(exclude_from_sim no)
-		(at 181.102 83.312 0)
+		(at 181.102 62.992 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -24,7 +24,7 @@
 	)
 	(text "LVDT vstupy"
 		(exclude_from_sim no)
-		(at 180.086 102.87 0)
+		(at 180.086 82.55 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -57,6 +57,18 @@
 			)
 		)
 		(uuid "83db0ea4-5183-44d0-9d0e-0162bc5b7331")
+	)
+	(text "Relé výstupy"
+		(exclude_from_sim no)
+		(at 241.808 102.616 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "93b52c7b-1199-474f-b2f3-67f0e2d1bd90")
 	)
 	(text "Interní analog"
 		(exclude_from_sim no)
@@ -120,7 +132,7 @@
 	)
 	(text "PWM výstupy"
 		(exclude_from_sim no)
-		(at 239.268 62.992 0)
+		(at 243.078 83.312 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -132,7 +144,7 @@
 	)
 	(text "Binární výstupy"
 		(exclude_from_sim no)
-		(at 182.118 62.992 0)
+		(at 240.538 64.262 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -153,6 +165,18 @@
 			)
 		)
 		(uuid "fac31fc9-959a-43a0-93c5-569c60228c18")
+	)
+	(text "VR vstupy"
+		(exclude_from_sim no)
+		(at 181.864 102.87 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "feb906c6-e6b1-419e-842e-f6531111eabc")
 	)
 	(sheet
 		(at 52.07 114.3)
@@ -387,7 +411,7 @@
 		)
 	)
 	(sheet
-		(at 158.75 97.79)
+		(at 158.75 77.47)
 		(size 44.45 10.16)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -403,7 +427,7 @@
 		)
 		(uuid "475e9eb1-894a-41fb-9daf-601e95cc2a8b")
 		(property "Sheetname" "lvdt"
-			(at 158.75 97.0784 0)
+			(at 158.75 76.7584 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -414,7 +438,7 @@
 			)
 		)
 		(property "Sheetfile" "lvdt.kicad_sch"
-			(at 158.75 108.5346 0)
+			(at 158.75 88.2146 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -433,7 +457,53 @@
 		)
 	)
 	(sheet
-		(at 158.75 77.47)
+		(at 217.17 97.79)
+		(size 49.53 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "6859ac6a-e760-49f1-85f8-ccd23a2f1cb1")
+		(property "Sheetname" "relay"
+			(at 217.17 97.0784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "relay.kicad_sch"
+			(at 217.17 108.5346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "14")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 158.75 57.15)
 		(size 44.45 10.16)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -449,7 +519,7 @@
 		)
 		(uuid "7ce6f773-5d57-490d-924b-87f608b84300")
 		(property "Sheetname" "binaryIN"
-			(at 158.75 76.7584 0)
+			(at 158.75 56.4384 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -460,7 +530,7 @@
 			)
 		)
 		(property "Sheetfile" "binaryIN.kicad_sch"
-			(at 158.75 88.2146 0)
+			(at 158.75 67.8946 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -571,7 +641,7 @@
 		)
 	)
 	(sheet
-		(at 158.75 57.15)
+		(at 217.17 58.42)
 		(size 44.45 11.43)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -587,7 +657,7 @@
 		)
 		(uuid "c0c3b540-3292-4ac4-9429-28de79fac4f5")
 		(property "Sheetname" "outs"
-			(at 158.75 56.4384 0)
+			(at 217.17 57.7084 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -598,7 +668,7 @@
 			)
 		)
 		(property "Sheetfile" "outs.kicad_sch"
-			(at 158.75 69.1646 0)
+			(at 217.17 70.4346 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -617,7 +687,7 @@
 		)
 	)
 	(sheet
-		(at 213.36 57.15)
+		(at 217.17 77.47)
 		(size 49.53 11.43)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -633,7 +703,7 @@
 		)
 		(uuid "d6dc7aed-8463-4db2-8c60-0419352a519d")
 		(property "Sheetname" "pwm"
-			(at 213.36 56.4384 0)
+			(at 217.17 76.7584 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -644,7 +714,7 @@
 			)
 		)
 		(property "Sheetfile" "pwm.kicad_sch"
-			(at 213.36 69.1646 0)
+			(at 217.17 89.4846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -704,6 +774,52 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
 					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 160.02 97.79)
+		(size 44.45 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f4b56159-5ff3-4fb6-b99a-e38a1227dec9")
+		(property "Sheetname" "vr_in"
+			(at 160.02 97.0784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "vr_in.kicad_sch"
+			(at 160.02 108.5346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "15")
 				)
 			)
 		)
