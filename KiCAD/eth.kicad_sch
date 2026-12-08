@@ -10728,7 +10728,7 @@
 				)
 			)
 		)
-		(property "Value" "12k4"
+		(property "Value" "330R"
 			(at 76.2 78.74 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10807,7 +10807,7 @@
 				)
 			)
 		)
-		(property "Value" "12k4"
+		(property "Value" "330R"
 			(at 83.566 184.15 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15480,7 +15480,7 @@
 				)
 			)
 		)
-		(property "Value" "12k4"
+		(property "Value" "330R"
 			(at 83.566 173.99 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15559,7 +15559,7 @@
 				)
 			)
 		)
-		(property "Value" "12k4"
+		(property "Value" "330R"
 			(at 76.2 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)

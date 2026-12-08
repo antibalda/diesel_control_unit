@@ -22,6 +22,18 @@
 		)
 		(uuid "21fa92a8-6178-48d7-a7ba-8d58957580b2")
 	)
+	(text "LVDT vstupy"
+		(exclude_from_sim no)
+		(at 180.086 102.87 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "2c3d22eb-e7f9-4a4f-bbcd-514c29b8ed76")
+	)
 	(text "USB"
 		(exclude_from_sim no)
 		(at 75.184 145.288 0)
@@ -105,6 +117,18 @@
 			)
 		)
 		(uuid "db677ca8-cd56-458d-af78-203212a3d058")
+	)
+	(text "PWM výstupy"
+		(exclude_from_sim no)
+		(at 239.268 62.992 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "e037e83d-8b53-463a-98d8-95e402aca5e1")
 	)
 	(text "Binární výstupy"
 		(exclude_from_sim no)
@@ -363,6 +387,52 @@
 		)
 	)
 	(sheet
+		(at 158.75 97.79)
+		(size 44.45 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "475e9eb1-894a-41fb-9daf-601e95cc2a8b")
+		(property "Sheetname" "lvdt"
+			(at 158.75 97.0784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "lvdt.kicad_sch"
+			(at 158.75 108.5346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "13")
+				)
+			)
+		)
+	)
+	(sheet
 		(at 158.75 77.47)
 		(size 44.45 10.16)
 		(exclude_from_sim no)
@@ -542,6 +612,52 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
 					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 213.36 57.15)
+		(size 49.53 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d6dc7aed-8463-4db2-8c60-0419352a519d")
+		(property "Sheetname" "pwm"
+			(at 213.36 56.4384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pwm.kicad_sch"
+			(at 213.36 69.1646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "12")
 				)
 			)
 		)

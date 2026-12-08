@@ -36,7 +36,7 @@ Přibývá: ochrany motoru, nouzové zastavení, řízení otáček z CAN, nezá
    ◄───────────────── M7 ─────────────────────────────►◄──────── M4 ────────►
 ```
 
-Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetočení) rozpojuje **N109** a **enable N146** nezávisle na softwaru.
+Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetočení) rozpojuje **N109** a **enable N146** a uzavírá klapku sání **N239** nezávisle na softwaru.
 
 ---
 
@@ -75,7 +75,7 @@ Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetoče
 
 | # | Signál | Pozn. |
 |---|---|---|
-| 1 | **NOUZOVÉ ZASTAVENÍ** | HW rozpojuje N109 + enable N146; do MCU jen stav |
+| 1 | **NOUZOVÉ ZASTAVENÍ** | HW rozpojuje N109 + enable N146, uzavírá N239; do MCU jen stav |
 | 2 | dálkové povolení chodu / start | HW záloha k CAN |
 | 3 | tlakový spínač oleje | redundance ke snímači |
 | 4 | hladina chladicí kapaliny | |
@@ -93,17 +93,34 @@ Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetoče
 
 | Akční člen | Popis | Odpor (orient.) | Řízení | Driver |
 |---|---|---|---|---|
-| **N146** | regulátor množství paliva (otočný magnet, vratná pružina = nulová dávka) | ~0,5–2,5 Ω | proudová smyčka, PWM 1–5 kHz, poloha z G149 | **H-můstek DRV8873-Q1** (nebo 2× BTN8982TA) + shunt + INA240 |
-| **N108** | ventil počátku vstřiku (předvstřik) | ~12–20 Ω | PWM desítky Hz, zpětná vazba G80 | polomůstek **DRV8876-Q1** |
-| **N75** | ventil plnicího tlaku | ~25–35 Ω | PWM (frekvenci ověřit na originálu), zpětná vazba G71 | polomůstek DRV8876-Q1 |
-| **N18** | ventil EGR | ~14–20 Ω | PWM; u elektrocentrály často EGR zaslepeno → rezerva | polomůstek DRV8876-Q1 |
+| **N146** | regulátor množství paliva (otočný magnet, vratná pružina = nulová dávka) | ~0,5–2,5 Ω | proudová smyčka, PWM 1–5 kHz, poloha z G149 | **H-můstek DRV8873S-Q1** + shunt + INA240 |
+| **N108** | ventil počátku vstřiku (předvstřik) | ~12–20 Ω | PWM **~45 Hz**, zpětná vazba G80 | polomůstek **DRV8873S-Q1** |
+| **N75** | ventil plnicího tlaku | ~25–35 Ω | PWM **~300 Hz** (EDC15, VNT turbo AHU/ALH); wastegate turbo (1Z, MSA15) jen ~4–8 Hz; zpětná vazba G71 | polomůstek DRV8873S-Q1 |
+| **N18** | ventil EGR | ~14–20 Ω | PWM (předpoklad ~300 Hz jako N75, ověřit); u elektrocentrály často EGR zaslepeno → rezerva | polomůstek DRV8873S-Q1 |
 | **N109** | elektromagnetický uzávěr paliva | – | ON/OFF, **bezpečnostní řetězec** | high-side spínač / relé |
+| **N239** | přepínací ventil klapky sacího potrubí (ALH/AHU) | – | ON/OFF; při zastavení uzavře sání → **druhá nezávislá cesta zastavení**, zařadit do bezpečnostního řetězce | high-side / low-side smart FET |
 | startér | relé | – | ON/OFF | low-side smart FET |
 | žhavení | relé J52 | – | ON/OFF | low-side smart FET |
-| ventilátor chladiče | | – | PWM / relé | polomůstek / smart FET |
+| ventilátor chladiče | | – | PWM / relé | polomůstek DRV8873S-Q1 (do 10 A peak) / smart FET |
 | podávací čerpadlo paliva | | – | ON/OFF | low-side smart FET |
 | předehřev chladicí kapaliny | | – | ON/OFF | relé |
 | výstup PORUCHA / PŘIPRAVEN | pro nadřazené řízení | – | ON/OFF | low-side smart FET |
+
+Frekvence N108 (~45 Hz) a N75 (~300 Hz) jsou z veřejných zdrojů (T4-Wiki, ecuconnections, TDIClub) – ověřit osciloskopem na originální ECU.
+
+### 4.1 Potřeba PWM výstupů
+
+| # | Výstup | Povinnost | Frekvence | Driver |
+|---|---|---|---|---|
+| 1 | N146 | povinné | kHz (proudová smyčka) – změřit | DRV8873S-Q1 **#1**, H-můstek |
+| 2 | N108 | povinné | ~45 Hz | DRV8873S-Q1 **#2**, OUT1 (polomůstek) |
+| 3 | N75 | povinné | ~300 Hz (VNT) / ~4–8 Hz (wastegate) | DRV8873S-Q1 **#2**, OUT2 (polomůstek) |
+| 4 | N18 | volitelné (EGR často zaslepeno) | ~300 Hz (ověřit) | DRV8873S-Q1 **#3**, OUT1 (polomůstek) |
+| 5 | ventilátor chladiče | volitelné | dle ventilátoru | DRV8873S-Q1 **#3**, OUT2 (polomůstek) |
+| 6–7 | rezerva (např. 2. ventilátor, N239 v PWM, další ventil / klapka) | rezerva | volitelná (vlastní timer) | DRV8873S-Q1 **#4**, OUT1 + OUT2 (2 polomůstky nebo 1 H-můstek) |
+| – | buzení G149 | signálový výstup (bez driveru) | jednotky–desítky kHz | TIM8 / HRTIM |
+
+**Výsledek:** 3 povinné + 2 volitelné silové PWM + 2 rezervní → **4× DRV8873S-Q1** (1× H-můstek + 6 polomůstků, resp. #4 i jako 2. H-můstek). Jednotný driver = jeden typ součástky, jedna knihovna SPI, záměnnost kanálů, 10 A peak na každém výstupu.
 
 ---
 
@@ -116,9 +133,9 @@ Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetoče
 | EGT | 1 | 1–2 | MAX31856 (SPI) |
 | Frekvenční (VR / speciální) | 3 | **4** | MAX9926 + TIM capture |
 | Binární | ~8 | **16–24** | TIC12400-Q1 (SPI) |
-| PWM výstupy | 3–4 | **6** | 1× DRV8873-Q1 (N146) + 2× DRV8876-Q1 (4 polomůstky) |
-| ON/OFF výstupy | 6–8 | **8** | smart low-side FET / relé |
-| Proudy (INA240, IPROPI) | 3–5 | 5 | interní ADC STM32H747 |
+| PWM výstupy | 3 povinné + 2 volitelné | **7 (1 H + 6 polomůstků)** | **4× DRV8873S-Q1** (SPI): #1 N146, #2 N108 + N75, #3 N18 + ventilátor, #4 rezerva |
+| ON/OFF výstupy | 7–9 | **8–10** | smart low-side FET / relé (vč. N239) |
+| Proudy (INA240, IPROPI) | 5 | 7–9 | interní ADC STM32H747 (INA240 N146 + IPROPI1/2 čipů #2, #3, #4, volitelně #1) |
 | CAN | J1939 + rezerva | 2× izolovaný CAN | FDCAN1/2 + ISO1042 |
 | Ethernet | 2 porty (switch) | 10/100 Mbit | RMII + **KSZ8863RLL** |
 | USB | 1 port (OTG) | HS/FS, izolovaný | ISOUSB211 + TPS2553 |
@@ -128,42 +145,77 @@ Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetoče
 
 ---
 
-## 6. PWM výstupy – polomůstky
+## 6. PWM výstupy – jednotný driver DRV8873S-Q1
 
-### 6.1 Malé ventily (N108, N75, N18, rezerva) – DRV8876-Q1
+Všechny silové PWM výstupy řeší **4× DRV8873S-Q1** (varianta **S** = SPI; varianta H = konfigurace piny):
+
+- 4,5–38 V, **10 A peak**, R_DS(on) HS+LS 150 mΩ (25 °C), HTSSOP-24 PowerPAD, AEC-Q100 grade 1,
+- režimy PH/EN, PWM (IN1/IN2), **nezávislé polomůstky** (2 solenoidy / čip) – volí se přes SPI,
+- integrované snímání proudu horních FET → **IPROPI**,
+- ochrany UVLO, CPUV, OCP, zkrat na baterii / kostru, **detekce přerušené zátěže**, TSD; diagnostika přes nFAULT a SPI registry,
+- spread spectrum (EMI).
+
+| Čip | Režim | OUT1 | OUT2 | IN1 | IN2 |
+|---|---|---|---|---|---|
+| **#1** | PWM (IN1/IN2), H-můstek | N146 | N146 | TIM1 CH1 | GPIO / TIM1 CH1N |
+| **#2** | nezávislé polomůstky | N108 | N75 | TIM4 CH1 (~45 Hz) | TIM3 CH1 (~300 Hz) |
+| **#3** | nezávislé polomůstky | N18 | ventilátor | TIM3 CH2 (~300 Hz) | TIM4 CH2 |
+| **#4** | nezávislé polomůstky / H-můstek (dle osazení) | rezerva | rezerva | TIM12 CH1 | TIM12 CH2 |
+
+Čip #4 má vlastní timer (TIM12) → frekvence rezervních výstupů nezávislá na ostatních ventilech; obě poloviny sdílejí periodu TIM12.
+
+### 6.1 Společné zapojení a SPI
 
 ```
 VBAT_SW (za hlavním relé, pojistka)
    │
- DRV8876-Q1 (režim nezávislých polomůstků, 2 ventily / čip)
-   OUT1 ──── cívka ──── GND power
-   OUT2 ──── cívka ──── GND power
+ DRV8873S-Q1 ×4
+   VM      ← VBAT_SW, 10–47 µF + 100 nF u každého čipu
    IN1/IN2 ← TIMx_CHy (3,3 V logika)
    nSLEEP  ← GPIO + pull-down (po resetu vypnuto)
-   nFAULT  → GPIO + pull-up
-   IPROPI  → R + RC → ADC
+   DISABLE ← bezpečnostní řetězec (pull-up → výstupy Hi-Z bez MCU)
+   nFAULT  → GPIO/EXTI, open-drain, společný pull-up (wired-OR) nebo samostatně
+   IPROPI1/2 → R + RC → ADC
+   SPI: SCLK, SDI, SDO, nSCS ← SPI4 + 4× CS (samostatné nSCS pro každý čip)
+```
+
+- SPI: 16bit rámce, mode 1 (CPOL = 0, CPHA = 1), ≤ 5 MHz – ověřit v datasheetu,
+- po startu M4 zapíše konfiguraci (režim, slew rate, OCP, open-load) a **zpětně ji vyčte** – teprve pak nSLEEP = 1 a start timerů,
+- cyklicky (např. 10–100 ms) čtení stavových registrů → diagnostika DM1 (zkrat, přerušení, přehřátí),
+- detekce přerušené zátěže v klidu (off-state open-load) před startem motoru.
+
+### 6.2 Malé ventily (N108, N75, N18, ventilátor, rezerva) – čipy #2, #3, #4
+
+```
+ DRV8873S-Q1 (režim nezávislých polomůstků, 2 ventily / čip)
+   OUT1 ──── cívka ──── GND power
+   OUT2 ──── cívka ──── GND power
 ```
 
 - synchronní usměrnění (v pauze PWM vede dolní FET) → bez nulové diody,
 - nábojová pumpa → duty 0–100 %,
 - zkrat vodiče na kostru = nadproud → vypnutí → ventil OFF (bezpečný stav),
-- kompenzace napětí baterie nebo proudová regulace přes IPROPI.
+- kompenzace napětí baterie nebo proudová regulace přes IPROPI (měří jen proud horním FET → vzorkovat v zapnuté fázi PWM),
+- ventily s různou frekvencí (N108 ~45 Hz vs. N75/N18 ~300 Hz) musí být na **různých timerech** – kanály jednoho timeru sdílejí periodu (viz kap. 12); obě poloviny čipu lze budit z různých timerů,
+- velká rezerva proudu (10 A) → kanál použitelný i pro ventilátor, relé nebo jiný větší solenoid.
 
-### 6.2 Regulátor množství N146 – H-můstek DRV8873-Q1
+### 6.3 Regulátor množství N146 – H-můstek, čip #1
 
 ```
-DRV8873-Q1
+DRV8873S-Q1 #1
    OUT1 ──── N146 ──── OUT2
    shunt 10 mΩ (Kelvin) → INA240A1-Q1 → ADC (trigger uprostřed PWM)
    nSLEEP/DISABLE ← bezpečnostní řetězec (watchdog TPS3431-Q1)
 ```
+
+- shunt + INA240 zůstává: IPROPI měří jen horní FET, při pomalém doběhu (recirkulace dolními FET) neukazuje celý průběh proudu; IPROPI slouží jako plausibilita,
 
 - provoz: OUT2 = LOW, OUT1 = PWM (pomalý doběh),
 - porucha: oba výstupy Hi-Z → rychlé odbuzení přes diody → pružina vrátí nulovou dávku,
 - spínání obou konců cívky – zkrat jednoho vodiče na kostru / +12 V cívku nesepne,
 - HW nadproud: komparátor (COMP1/2 STM32H747) → break vstup TIM1.
 
-### 6.3 Doprovodné součástky
+### 6.4 Doprovodné součástky
 
 | Účel | Součástka |
 |---|---|
@@ -358,7 +410,7 @@ Ochrany (vypnutí + DM1):
 | Ochrana | Realizace |
 |---|---|
 | přetočení (~115 %) | **HW**, nezávislý snímač → bezpečnostní řetězec |
-| nouzové zastavení | **HW**, rozpojuje N109 + enable N146 |
+| nouzové zastavení | **HW**, rozpojuje N109 + enable N146, uzavírá klapku sání (N239) |
 | watchdog | TPS3431-Q1 → bezpečnostní řetězec |
 | nízký tlak oleje | SW (snímač + spínač) |
 | vysoká teplota chladiva / oleje / EGT | SW |
@@ -383,8 +435,11 @@ Ochrany (vypnutí + DM1):
 |---|---|---|---|
 | N146 PWM + break | **TIM1** CH1/CH1N + BKIN (COMP1 ze shuntu) | M4 | 1–5 kHz, ADC trigger z TRGO |
 | buzení G149 + synchronní vzorkování | **TIM8** / HRTIM | M4 | ADC injected trigger |
-| N108, N75, N18, rezerva | **TIM3** CH1–CH4 | M4 | nízké frekvence |
-| ventilátor / další PWM | TIM4 / HRTIM | M4 | |
+| N108 | **TIM4** CH1 | M4 | ~45 Hz, vlastní timer (jiná perioda než N75/N18) |
+| N75, N18 | **TIM3** CH1–CH2 | M4 | ~300 Hz, společná perioda; CH3–CH4 volné |
+| ventilátor | TIM4 CH2 | M4 | frekvence shodná s N108 (~45 Hz) – případně přesunout na volný timer |
+| rezerva (DRV8873S-Q1 #4) | **TIM12** CH1–CH2 | M4 | vlastní frekvence |
+| další PWM | TIM3 CH3–CH4 / HRTIM | M4 | frekvenci volit shodnou s timerem |
 | G28 otáčky | **TIM2** CH1 capture (32 bit) | M4 | |
 | G80 zdvih jehly | **TIM5** CH1 capture (32 bit) | M4 | |
 | 2. snímač otáček | TIM5 CH2 / TIM15 | M4 | |
@@ -392,6 +447,7 @@ Ochrany (vypnutí + DM1):
 | 2× ADS8678 | **SPI1** + 2× CS, DMA | M4 | |
 | TIC12400-Q1 | **SPI2** + INT (EXTI) | M4 | |
 | MAX31856 | **SPI3** | M4 | |
+| 4× DRV8873S-Q1 | **SPI4** + 4× CS, nFAULT (EXTI) | M4 | konfigurace + diagnostika, ≤ 5 MHz |
 | watchdog M4 | **IWDG2** + externí TPS3431-Q1 | M4 | bezpečnostní řetězec |
 | CAN J1939 | **FDCAN1** | M7 | izolovaný |
 | CAN rezerva | **FDCAN2** | M7 | |
@@ -443,10 +499,13 @@ Zásady:
 ## 14. Otevřené body k ověření
 
 - [ ] změřit odpory N146, N108, N75, N18, N109 na konkrétním čerpadle a ventilech,
-- [ ] osciloskopem změřit frekvence a průběhy PWM originální ECU,
+- [ ] osciloskopem změřit frekvence a průběhy PWM originální ECU – hlavně N146 (nenalezeno ve veřejných zdrojích), ověřit N108 ~45 Hz, N75/N18 ~300 Hz,
+- [ ] ověřit typ turba (VNT / wastegate) → frekvence N75,
+- [ ] ověřit přítomnost a zapojení N239 (klapka sání) na konkrétním motoru,
 - [ ] ověřit buzení a výstup G149 (frekvence, amplituda, zapojení cívek),
 - [ ] ověřit typ a počet zubů snímače otáček G28 pro konkrétní motor,
-- [ ] ověřit parametry DRV8873-Q1, DRV8876-Q1, ADS8678, TIC12400-Q1 v aktuálních datasheetech,
+- [ ] ověřit parametry DRV8873S-Q1 (SPI rámec/mode, IPROPI1/2, open-load, režim nezávislých polomůstků), ADS8678, TIC12400-Q1 v aktuálních datasheetech,
+- [ ] tepelný návrh DRV8873S-Q1 (PowerPAD, měď pod čipem) – hlavně #1 (N146), #3 (ventilátor) a #4 podle použití rezervy,
 - [ ] rozhodnout o EGR (zaslepit / ponechat) a o MAF,
 - [ ] dohodnout s nadřazeným řízením rozsah J1939 zpráv a chování při výpadku CAN,
 - [ ] zvolit pouzdro STM32H747 dle počtu potřebných pinů (FMC 32bit + ETH + DSI + SPI + TIM) – ověřit v CubeMX,
