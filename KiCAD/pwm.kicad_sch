@@ -7453,7 +7453,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MojeVeci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 31.75 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -8740,7 +8740,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MojeVeci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 261.62 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -9849,7 +9849,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MojeVeci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 34.29 127 0)
 			(hide yes)
 			(show_name no)
@@ -10010,7 +10010,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MojeVeci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 261.62 113.03 0)
 			(hide yes)
 			(show_name no)

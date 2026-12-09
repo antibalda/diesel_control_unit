@@ -10,6 +10,18 @@
 		(rev "V1.0")
 	)
 	(lib_symbols)
+	(text "Jehla G80"
+		(exclude_from_sim no)
+		(at 180.848 120.142 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "0726d69a-d1ac-4804-b9b5-94157311cc65")
+	)
 	(text "Binární vstupy"
 		(exclude_from_sim no)
 		(at 181.102 62.992 0)
@@ -36,7 +48,7 @@
 	)
 	(text "Thermocouple"
 		(exclude_from_sim no)
-		(at 130.556 103.378 0)
+		(at 130.556 83.058 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -60,7 +72,7 @@
 	)
 	(text "Ochrany"
 		(exclude_from_sim no)
-		(at 131.826 145.796 0)
+		(at 130.556 120.396 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -93,18 +105,6 @@
 			)
 		)
 		(uuid "93b52c7b-1199-474f-b2f3-67f0e2d1bd90")
-	)
-	(text "Interní analog"
-		(exclude_from_sim no)
-		(at 130.81 82.55 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-				(thickness 0.508)
-				(bold yes)
-			)
-		)
-		(uuid "ac0ac026-b5e4-48ab-b7ac-556a25c8e8e9")
 	)
 	(text "Procesor"
 		(exclude_from_sim no)
@@ -309,7 +309,7 @@
 		)
 	)
 	(sheet
-		(at 110.49 97.79)
+		(at 110.49 77.47)
 		(size 40.64 10.16)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -325,7 +325,7 @@
 		)
 		(uuid "1185f1b3-9194-408d-a287-da9dd8230cc2")
 		(property "Sheetname" "tc"
-			(at 110.49 97.0784 0)
+			(at 110.49 76.7584 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -336,7 +336,7 @@
 			)
 		)
 		(property "Sheetfile" "tc.kicad_sch"
-			(at 110.49 108.5346 0)
+			(at 110.49 88.2146 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -401,8 +401,8 @@
 		)
 	)
 	(sheet
-		(at 111.76 139.7)
-		(size 39.37 11.43)
+		(at 110.49 114.3)
+		(size 40.64 11.43)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -417,7 +417,7 @@
 		)
 		(uuid "255e4638-912e-4053-a6bf-fb42f55797e0")
 		(property "Sheetname" "protect"
-			(at 111.76 138.9884 0)
+			(at 110.49 113.5884 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -428,7 +428,7 @@
 			)
 		)
 		(property "Sheetfile" "protect.kicad_sch"
-			(at 111.76 151.7146 0)
+			(at 110.49 126.3146 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -723,52 +723,6 @@
 		)
 	)
 	(sheet
-		(at 110.49 77.47)
-		(size 40.64 10.16)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "9675995c-9b35-48db-8f1e-d79bd0c07aa9")
-		(property "Sheetname" "int_analog"
-			(at 110.49 76.7584 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "int_analog.kicad_sch"
-			(at 110.49 88.2146 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
-					(page "9")
-				)
-			)
-		)
-	)
-	(sheet
 		(at 217.17 58.42)
 		(size 49.53 11.43)
 		(exclude_from_sim no)
@@ -948,6 +902,52 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
 					(page "15")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 158.75 114.3)
+		(size 44.45 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f8d21c43-2ded-40ee-943a-9cdc544e9325")
+		(property "Sheetname" "needle"
+			(at 158.75 113.5884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "needle.kicad_sch"
+			(at 158.75 126.3146 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "9")
 				)
 			)
 		)

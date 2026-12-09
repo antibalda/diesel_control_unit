@@ -8621,10 +8621,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "8f57f23f-9025-43eb-b7a7-ad201269016e")
+			(uuid "8f57f23f-9025-43eb-b7a7-ad201269016f")
 		)
 		(pin "2"
-			(uuid "8822d331-34f6-4ea3-8cda-c26413014a25")
+			(uuid "8822d331-34f6-4ea3-8cda-c26413014a26")
 		)
 		(instances
 			(project "diesel_unit"

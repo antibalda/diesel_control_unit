@@ -2336,7 +2336,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:+3.3V"
+		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -2361,7 +2361,7 @@
 					)
 				)
 			)
-			(property "Value" "+3.3V"
+			(property "Value" "+3V3"
 				(at 0 3.556 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2393,7 +2393,7 @@
 					)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2415,7 +2415,7 @@
 					)
 				)
 			)
-			(symbol "+3.3V_0_1"
+			(symbol "+3V3_0_1"
 				(polyline
 					(pts
 						(xy -0.762 1.27) (xy 0 2.54)
@@ -2453,7 +2453,7 @@
 					)
 				)
 			)
-			(symbol "+3.3V_1_1"
+			(symbol "+3V3_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -2773,12 +2773,6 @@
 		(uuid "0e5cde59-e8ba-405a-95e4-6d37778fc253")
 	)
 	(junction
-		(at 191.77 125.73)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0fabe70a-c150-4f93-9222-be0a9928919b")
-	)
-	(junction
 		(at 88.9 34.29)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2849,6 +2843,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "32d158e0-0d02-4214-8117-aa7cf236ec31")
+	)
+	(junction
+		(at 191.77 118.11)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "362c42cc-2f0d-452c-8fc4-20a22851e78b")
 	)
 	(junction
 		(at 96.52 187.96)
@@ -3101,12 +3101,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f4e5d20d-5ec7-40e7-9755-9561183cd4dc")
-	)
-	(junction
-		(at 191.77 118.11)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f7ce2f11-2592-4b63-8c22-88b3cd533ead")
 	)
 	(junction
 		(at 227.33 45.72)
@@ -3518,16 +3512,6 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 125.73) (xy 191.77 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d4da927-2105-4979-b017-b7c040df5ac7")
-	)
-	(wire
-		(pts
 			(xy 227.33 44.45) (xy 227.33 45.72)
 		)
 		(stroke
@@ -3878,7 +3862,7 @@
 	)
 	(wire
 		(pts
-			(xy 186.69 36.83) (xy 186.69 30.48)
+			(xy 186.69 36.83) (xy 186.69 34.29)
 		)
 		(stroke
 			(width 0)
@@ -4488,7 +4472,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 30.48) (xy 181.61 36.83)
+			(xy 181.61 34.29) (xy 181.61 36.83)
 		)
 		(stroke
 			(width 0)
@@ -4678,6 +4662,16 @@
 	)
 	(wire
 		(pts
+			(xy 187.96 110.49) (xy 191.77 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77a7052d-5b8c-472d-a440-13b7437b9409")
+	)
+	(wire
+		(pts
 			(xy 88.9 34.29) (xy 96.52 34.29)
 		)
 		(stroke
@@ -4735,6 +4729,16 @@
 			(type default)
 		)
 		(uuid "7b002134-86b5-425c-98a1-885ccd553ab8")
+	)
+	(wire
+		(pts
+			(xy 191.77 118.11) (xy 191.77 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cf708cf-1809-4198-b4c0-83e22eb0ebb6")
 	)
 	(wire
 		(pts
@@ -4905,16 +4909,6 @@
 			(type default)
 		)
 		(uuid "890b1799-f611-4e1e-baf2-64417c12a351")
-	)
-	(wire
-		(pts
-			(xy 191.77 125.73) (xy 191.77 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "89f2a04a-f304-4641-aa7f-849fade174c2")
 	)
 	(wire
 		(pts
@@ -6378,7 +6372,7 @@
 	)
 	(global_label "OUT4-5_EN"
 		(shape input)
-		(at 186.69 30.48 90)
+		(at 186.69 34.29 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6388,7 +6382,7 @@
 		)
 		(uuid "4adf9b40-9297-4b57-aefb-a9b4c927e3b6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 186.69 16.4277 90)
+			(at 186.69 20.2377 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6683,7 +6677,7 @@
 	)
 	(global_label "OUT6-7_EN"
 		(shape input)
-		(at 181.61 30.48 90)
+		(at 181.61 34.29 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6694,7 +6688,7 @@
 		)
 		(uuid "f21a8097-7d0f-4e88-944b-2762d5b745be")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 181.61 16.4277 90)
+			(at 181.61 20.2377 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6756,84 +6750,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
-		(at 191.77 21.59 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "007ebe3a-6d56-4748-b4e2-2de07f4f38b1")
-		(property "Reference" "#PWR0166"
-			(at 191.77 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 191.77 16.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 191.77 21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 191.77 21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 191.77 21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "59c50013-a044-4ade-897d-73a94cdf3de6")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/c0c3b540-3292-4ac4-9429-28de79fac4f5"
-					(reference "#PWR0166")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 177.8 48.26 270)
 		(unit 1)
@@ -6845,7 +6761,7 @@
 		(dnp no)
 		(uuid "0230c3cf-653c-4940-b780-f4aeced04518")
 		(property "Reference" "R136"
-			(at 175.006 43.18 90)
+			(at 177.8 43.434 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6855,7 +6771,7 @@
 			)
 		)
 		(property "Value" "4k7"
-			(at 175.26 45.72 90)
+			(at 177.8 45.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7232,6 +7148,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 191.77 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "09bcbe33-9132-468f-8d75-0c2d4eb17213")
+		(property "Reference" "#PWR0173"
+			(at 191.77 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 191.77 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 191.77 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 191.77 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "449a3b57-c92f-4d39-af7e-e1e92db95aab")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/c0c3b540-3292-4ac4-9429-28de79fac4f5"
+					(reference "#PWR0173")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 82.55 125.73 270)
 		(unit 1)
@@ -7471,6 +7465,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 191.77 21.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "119dd171-a1c0-4099-aeb3-ec35181e5e9e")
+		(property "Reference" "#PWR0166"
+			(at 191.77 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 191.77 16.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 191.77 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 191.77 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4eca4e1c-79cc-4189-8fb2-6bd6fe6b4cc9")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/c0c3b540-3292-4ac4-9429-28de79fac4f5"
+					(reference "#PWR0166")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GNDA")
 		(at 88.9 45.72 0)
 		(unit 1)
@@ -7663,7 +7735,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 254 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -7746,7 +7818,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 254 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8052,84 +8124,6 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/c0c3b540-3292-4ac4-9429-28de79fac4f5"
 					(reference "C112")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 191.77 95.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1da9f94c-242a-4777-b0dd-87ee5713e050")
-		(property "Reference" "#PWR0173"
-			(at 191.77 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 191.77 90.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 191.77 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 191.77 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 191.77 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d3237fbe-7a95-4c58-94b9-5d60d6c5d0d1")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/c0c3b540-3292-4ac4-9429-28de79fac4f5"
-					(reference "#PWR0173")
 					(unit 1)
 				)
 			)
@@ -9291,7 +9285,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 254 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -9375,7 +9369,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 31.75 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -9927,7 +9921,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 254 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -11535,7 +11529,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 31.75 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -11778,7 +11772,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 254 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -12338,7 +12332,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P-14-00AH_DEG"
+		(property "Footprint" "moje_veci:DG128-5.0-02P-14-00AH_DEG"
 			(at 254 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -14684,8 +14678,8 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 191.77 127 0)
-		(mirror y)
+		(at 187.96 110.49 270)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14695,7 +14689,7 @@
 		(dnp no)
 		(uuid "f5a33245-66b4-4192-a75a-78348d8fea1b")
 		(property "Reference" "#PWR0174"
-			(at 191.77 133.35 0)
+			(at 181.61 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14706,7 +14700,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 186.69 127 0)
+			(at 184.15 108.458 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14717,7 +14711,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 191.77 127 0)
+			(at 187.96 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14728,7 +14722,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 191.77 127 0)
+			(at 187.96 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14739,7 +14733,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 191.77 127 0)
+			(at 187.96 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

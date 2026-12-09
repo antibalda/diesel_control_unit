@@ -7574,12 +7574,6 @@
 		(uuid "98fa9642-875c-4e76-bee3-d9dbaa171700")
 	)
 	(junction
-		(at 80.01 30.48)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9b528bd1-8344-48d6-9ce5-e94f684f09a2")
-	)
-	(junction
 		(at 175.26 41.91)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8823,16 +8817,6 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 25.4) (xy 80.01 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e334a79-8fe3-49ab-a694-b399ce28f199")
-	)
-	(wire
-		(pts
 			(xy 171.45 36.83) (xy 172.72 36.83)
 		)
 		(stroke
@@ -9320,16 +9304,6 @@
 			(type default)
 		)
 		(uuid "e38a1188-130b-47c4-9d94-7ac4287bdf40")
-	)
-	(wire
-		(pts
-			(xy 80.01 25.4) (xy 80.01 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e4edd87d-9024-431c-85b6-394aad4ee6a2")
 	)
 	(wire
 		(pts
@@ -10654,29 +10628,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "VREF"
-		(shape input)
-		(at 82.55 25.4 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "aa92c9f4-1697-4b81-9413-902f92c890a0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 90.1314 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -13155,7 +13106,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "94f05295-14b6-4805-b395-55c3b41e438d")
 		(property "Reference" "#PWR013"
 			(at 62.23 24.13 0)
@@ -13169,7 +13119,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 62.23 15.24 0)
+			(at 62.23 16.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
