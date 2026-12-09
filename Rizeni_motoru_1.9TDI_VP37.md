@@ -2,6 +2,8 @@
 
 Shrnutí návrhových poznatků. Hodnoty odporů, frekvencí a parametry součástek jsou **orientační** – před návrhem DPS ověřit v datasheetech a měřením na konkrétním čerpadle / originální ECU.
 
+Rešerše podobných projektů a veřejných měření: [Podobne_projekty_a_zdroje.md](./Podobne_projekty_a_zdroje.md).
+
 ---
 
 ## 1. Zadání
@@ -31,7 +33,7 @@ Přibývá: ochrany motoru, nouzové zastavení, řízení otáček z CAN, nezá
    │  sdílená SRAM4 + HSEM                                                      │
    └─┬──────┬──────┬──────┬────────┬────────┬───────┬──────┬──────┬──────┬────┘
      │DSI   │FMC   │RMII  │USB HS  │USART   │FDCAN  │SPI   │SPI   │TIM   │TIM capt.
-   displej SDRAM  PHY   ISOUSB211 RS485   ISO1042 2×ADS  TIC   polo-  VR obvody
+   displej SDRAM  PHY   ISOUSB211 ADM2587E ADM3055E 2×ADS TIC  polo-  VR obvody
                                                  8678  12400 můstky G28/G80
    ◄───────────────── M7 ─────────────────────────────►◄──────── M4 ────────►
 ```
@@ -65,10 +67,9 @@ Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetoče
 
 | Snímač | Popis | Princip | Zpracování |
 |---|---|---|---|
-| **G149** | poloha regulátoru množství (v čerpadle) | polodiferenciální snímač se zkratovým kroužkem (HDK), 2 cívky | AC buzení (jednotky–desítky kHz), synchronní demodulace poměru cívek → ADC |
-| **G80** | snímač zdvihu jehly (vstřikovač 3. válce) | indukční | DC předproud + komparátor / VR obvod → capture; slouží pro regulaci předvstřiku (N108) |
-| **G28** | otáčky motoru | indukční (VR) | VR obvod s adaptivním prahem (MAX9926 / LM1815) → capture |
-| 2. snímač otáček | nezávislý | indukční / Hall | **HW ochrana proti přetočení** + plausibilita G28 |
+| **G149** | poloha regulátoru množství (v čerpadle) | polodiferenciální snímač se zkratovým kroužkem (HDK), 2 cívky | **frekvenční metoda** (princip LVDT) – poloha → frekvence → TIM capture |
+| **G80** | snímač zdvihu jehly (vstřikovač 3. válce) | indukční (cívka s předproudem, 80–120 Ω) | vlastní obvod: DC předproud + AC zesilovač + komparátor s adaptivním prahem → capture (viz 3.4); slouží pro regulaci předvstřiku (N108) |
+| **G28** | otáčky motoru (jediný snímač otáček) | indukční (VR) | VR obvod s adaptivním prahem **MAX9924** (1 kanál) → capture + **HW ochrana proti přetočení** (kap. 3.5) |
 | **EGT** | teplota výfukových plynů | termočlánek K | **MAX31856** (SPI) |
 
 ### 3.3 Binární vstupy
@@ -87,13 +88,406 @@ Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetoče
 
 **Potřeba:** ~8 → **16–24 kanálů (TIC12400-Q1)**.
 
+### 3.4 Snímač zdvihu jehly G80 – vyhodnocovací obvod
+
+**Princip:** cívka s jádrem v držáku vstřikovače 3. válce. Cívkou teče stejnosměrný předproud, který vytváří magnetické pole. Pohyb jehly mění magnetický tok a indukuje napětí **úměrné rychlosti jehly**. Otevření jehly dá kladný impulz, zavření záporný. **Počátek vstřiku (SOI)** = náběžná hrana prvního impulzu.
+
+| Parametr | Hodnota | Zdroj / pozn. |
+|---|---|---|
+| odpor cívky | **80–120 Ω** (za tepla až +20 Ω) | servisní dokumentace VW / Audi |
+| předproud z ECU | neznámý, napájení přes pull-up (~5 V) | fórum – **změřit na originální ECU** (napětí na G80 / odpor) |
+| amplituda signálu | neznámá (řádově desítky–stovky mV) | **změřit osciloskopem** |
+| četnost impulzů | 1× za 2 otáčky (jen válec 3) → 12,5 Hz při 1500 ot/min | |
+| časové rozlišení | 1° KH = 111 µs při 1500 ot/min | cíl přesnosti SOI ~0,5° ≈ 55 µs |
+
+Motor s VP37 nemá snímač vačkového hřídele – G80 slouží v originální ECU i k **rozlišení fáze (válec 3)**. Ověřit, jestli to platí i pro náš motor a G28.
+
+**Zapojení (orientační):**
+
+```
+ +5V_SENS ── R_bias (ověřit, výchozí 1 kΩ / 0,25 W) ──┬────────────── G80 pin 1 ─┐
+                                                     │                          cívka 80–120 Ω
+ SGND (v ECU, ne kostra motoru) ─────────────────────┼────────────── G80 pin 2 ─┘  (stíněný kabel,
+                                                     │                             stínění na SGND jen v ECU)
+              u konektoru: R 1 kΩ + TVS/ESD + C 1–4,7 nF
+                                                     │
+                         ┌───────────────────────────┼──────────────────────────────┐
+                         │ DC větev                  │ AC větev                     │
+                         │ dělič + RC 1 kHz → ADC    │ C 1 µF (HP ~10–20 Hz)        │
+                         │ (diagnostika)             │ → OZ ×10…×50, bias 1,65 V    │
+                         │                           │   (zisk volitelný rezistory) │
+                         │                           │ → DP 2. řádu ~5 kHz          │
+                         │                           ├──────────► ADC (100 kSPS, v okně)
+                         │                           └──────────► COMP1 (+) ; COMP1 (−) ← DAC1 CH1 (práh, interně)
+                                                                      │
+                                                                      └──► TIM5 CH1 capture → čas SOI
+```
+
+- **R_bias z referenčního 5 V** (stejného jako napájení snímačů) – předproud nezávislý na napětí baterie. Pokud se ukáže, že originální ECU používá definovaný proudový zdroj, nahradit R_bias zdrojem proudu (např. referencí + tranzistorem).
+- **AC vazba** odstraní stejnosměrné napětí I·R na cívce (mění se s teplotou), **OZ** rail-to-rail pro 3,3 V, automotive (např. OPA2376-Q1 / TLV9062-Q1), druhý OZ ve stejném pouzdře na dolní propust.
+- **Ochrana vstupu:** sériový odpor + TVS u konektoru, OZ za AC vazbou chránit diodami k napájení (zkrat kabelu na 12 V).
+- **Zpoždění filtru** (desítky µs) je konstantní → kompenzovat v SW kalibrací.
+
+**Vyhodnocení (SW, M4):**
+
+1. **Úhlové okno** – COMP1 a capture povolit jen v okně kolem očekávaného SOI válce 3 (z G28 a požadavku N108, např. −15° až +30° vůči HÚ). Rušení mimo okno se ignoruje.
+2. **Adaptivní práh** – DAC nastaví práh na ~30–50 % špičky posledních N impulzů (špička z ADC v okně), s minimální hodnotou nad šumem.
+3. **SOI** = čas z TIM5 capture → úhel interpolací z G28, minus kalibrované zpoždění filtru.
+4. **ADC záznam v okně** (DMA) – kontrola tvaru impulzu (kladný → záporný), diagnostika, ladění; případně přesnější SOI z průběhu.
+5. **Plausibilita** – chybějící impulz v okně nebo SOI mimo rozsah → DTC a **přepnutí N108 do otevřené smyčky** (podle mapy, stejně jako originální ECU).
+
+**Diagnostika z DC větve:**
+
+| Stav | Napětí na G80 pin 1 |
+|---|---|
+| v pořádku | ≈ 5 V · R_G80 / (R_bias + R_G80) (cca 0,4–0,6 V při 1 kΩ) |
+| přerušení | ≈ 5 V |
+| zkrat na SGND / kostru | ≈ 0 V |
+| zkrat na +12 V | > 5 V (ochrana vstupu) |
+
+Ze stejnosměrného napětí lze zároveň odhadnout odpor cívky, a tedy i její teplotu.
+
+**Proč ne VR obvod (MAX9924):** VR obvod vyhodnocuje průchod nulou za špičkou. U G80 by to odpovídalo maximálnímu zdvihu jehly, ne počátku vstřiku. Jediný kanál MAX9924 navíc patří G28.
+
+**Jediný komparátor:** STM32H747 má COMP1 a COMP2, ale COMP2 koliduje s piny FMC → použitelný je jen **COMP1, a ten patří G80**. Nadproud N146 se proto řeší bez komparátoru MCU (kap. 6.3).
+
+### 3.5 HW ochrana proti přetočení – LM2917-N + komparátory + latch
+
+Motor má jen **jeden snímač otáček – originální G28**. Signál z **MAX9924 (G28)** → převodník f/V **LM2917-N** → komparátory → **latch s nutným resetem**. Vypnutí nezávisí na SW ani na MCU.
+
+**Proč LM2917-N (místo monostabilu 74LVC1G123):**
+
+| Vlastnost | Monostabil + RC | **LM2917-N** |
+|---|---|---|
+| určení | obecný časovač | **f/V převodník pro otáčkoměry a spínače otáček** |
+| převod | V = V_CC · f · t_p, t_p = K · R · C s nejistým K | **V_O = V_CC · f · R1 · C1 · K**, nábojová pumpa, linearita ±0,3 % typ. |
+| napájecí reference | V_CC bloku | **vlastní Zenerova dioda (~7,5 V)** → stabilní napájení i reference prahů |
+| vstup | logický, bez ochrany | **komparátor s vestavěnou hysterezí** kolem 0 V (DIP-8: vstup proti zemi, chráněný do ±28 V) |
+| zvlnění | nabíjení jen na jedné hraně | **zdvojení frekvence** (nabíjí na obou hranách) → menší zvlnění při stejném filtru |
+| výstup V_fv | přes RC filtr 2. řádu | vestavěný OZ jako buffer pro ADC |
+| napájení / teplota | 1,65–5,5 V | **6–28 V, −40 až +85 °C** (katalogová verze, bez -Q1) |
+
+Faktor K má i u LM2917-N toleranci 0,9–1,1 → **jednorázová kalibrace prahu** je nutná. Přínos je hlavně ve stabilitě (Zenerova dioda, ratiometrické prahy, C0G), odolném vstupu a menším počtu součástek.
+
+**Blokové zapojení:**
+
+```
+ +12 V_STAB ── R_Z 680 Ω ──┬──────────────────────── V+ (pin 6) / Zener LM2917-N  →  V_Z ≈ 7,56 V (napájí převodník,
+ (boost z 5 V, drží i      └─ 10 µF + 100 nF                                          komparátory i děliče prahů)
+  při startu – viz níže)
+
+ MAX9924 COUT ──┬──────────────────────────────────────────► TIM2 CH1 (MCU, regulace otáček)
+ (pull-up, pokud│   74LVC1G32
+  open-drain)   └──► OR ── C_in 100 nF ──┬── 10 kΩ ──► TACH+ (pin 1)     TACH−/GND (pin 8) ── GND
+ TEST_F (MCU TIM ──┘                     R_in 10 kΩ → GND   (AC vazba: signál ±1,65 V kolem 0 V)
+  výstup, pull-down)                    │
+                                     nábojová pumpa
+                                        ├── C1 (C0G, 2,2 nF)
+                                        └── výstup pumpy ──┬── R1 (100 kΩ, 0,1 %) ── GND
+                                                           ├── C2 (47 nF, filtr) ── GND
+                                                           │
+                                                           = V_fv (pin 3, vysoká impedance – nic dalšího nepřipojovat)
+                                                           │
+                                                   OZ LM2917 jako sledovač (pin 4 = pin 7)
+                                                           │
+                                                           = V_out ≈ V_fv ──┬──► dělič 10k/10k ──► ADC (MCU)
+                                                                            ├──► komparátor A (TLV1822-Q1): V_out > V_TRIP ──► OVS̅
+                                                                            └──► komparátor B (TLV1822-Q1): V_out < V_STOP ──► STOPPED ──► GPIO (MCU)
+
+  V_TRIP, V_STOP = děliče z V_Z (ratiometricky → nezávislé na V_Z)
+  TLV1822-Q1 napájen z V_Z, rail-to-rail vstupy (V_out přímo, bez děliče), výstupy open-drain, pull-up na 3,3 V logiky latche
+
+  POR̅ (TPS3780: 3,3 V a V_Z) ──┐
+  OVS̅ ──────────────┬────────────┴─ AND SN74LVC11A/1 ──► PRE̅ ┐
+                    │                                        │ D-klopný obvod 74LVC1G74   Q  = TRIP ──► GPIO (MCU, stav)
+  RESET_REQ ────────┼───────────┐                            │ (D = 0, CLK = 0, jen          Q̅ ─┐
+  (MCU GPIO /       │           ├─ NAND SN74LVC10A/1 ──► CLR̅ ┘  asynchronní PRE̅/CLR̅)          │
+   tlačítko, OR)    │  PRE̅ ─────┘                                                              │
+                    │                                                                          │
+  START_EN ─────────┼──────────────────────┐                                                   │
+  (MCU GPIO,        │                      ▼                                                   │
+   pull-down 10 kΩ) └──────────────► AND3 SN74LVC11A/2 ◄───────────────────────────────────────┤
+                    │                      │                                                   │
+                    │                      └──► OVS_OK ──► BTS71033 INx (N109 / N239)          │
+                    │                           (pull-down 10 kΩ → bez napájení = vypnuto)     │
+                    └──────────────► NAND3 SN74LVC10A/2 ◄──────────────────────────────────────┘
+                     (+ START_EN)          │
+                                           └──► OVS_DIS ──► DISABLE DRV8873S-Q1 #1 (N146)
+                                                (interní pull-up v DRV → bez napájení logiky = Hi-Z)
+```
+
+**Princip nábojové pumpy:** při každé hraně vstupního signálu (náběžné i sestupné) se C1 přebije o V_Z / 2 konstantním proudem ~180 µA. Do R1 tak teče průměrný proud úměrný frekvenci a na R1 vzniká **V_fv = V_Z · f · R1 · C1 · K**. C2 paralelně k R1 vyhlazuje zvlnění (τ = R1 · C2).
+
+**Zapojení LM2917-N, pouzdro DIP-8 (P) – pin po pinu:**
+
+```
+                                   ┌──── LM2917-N (DIP-8) ────┐
+ OR ─ C_in 100 nF ─┬─ 10 kΩ ───────┤ 1  TACH+      TACH−/GND 8├── GND (signálová) – povinně připojit
+                 R_in 10 kΩ        │                          │
+                  GND              │                          │
+   C1 2,2 nF C0G (na GND) ─────────┤ 2  CP1        IN−       7├──┐
+ V_fv ──┬──────────────────────────┤ 3  CP2/IN+    V+        6├──┼── V_Z: R_Z 680 Ω z +12 V_STAB, 10 µF + 100 nF
+        │                     ┌────┤ 4  EMIT       COL       5├──┼── na V+ (pin 6)
+        │                     │    └──────────────────────────┘  │
+        │                     └───────────────────────────────────┴── V_out (spoj pinů 4 a 7, sledovač)
+        ├── R1 100 kΩ 0,1 % ── GND                                      ├── R_E 22 kΩ ── GND
+        └── C2 47 nF ── GND                                             ├── → komparátory A, B (TLV1822-Q1) přímo
+                                                                        └── 10 kΩ ──┬── 10 kΩ ── GND   (V_out / 2, max. ~3 V)
+            (na V_fv nic dalšího – vysoká impedance R1)                            ├── 10 nF ── GND
+                                                                                    └── 1 kΩ ── ADC (MCU)
+```
+
+| Pin | Název | Připojení | Pozn. |
+|---|---|---|---|
+| 1 | TACH+ | výstup OR přes **C_in 100 nF** (AC vazba), **R_in 10 kΩ** na GND, pak **10 kΩ** do pinu | vstup proti zemi, chráněný do ±28 V |
+| 8 | TACH−/GND | **GND** | uvnitř spojen se zemí, musí být připojen i zvenku – je to zem celého obvodu |
+| 2 | CP1 | **C1 = 2,2 nF C0G** na GND | časovací kondenzátor, min. 500 pF |
+| 3 | CP2/IN+ | **R1 100 kΩ ∥ C2 47 nF** na GND → **V_fv** | výstup nábojové pumpy, uvnitř spojen s (+) vstupem OZ; **nic dalšího nepřipojovat** |
+| 7 | IN− | EMIT (pin 4) | OZ zapojený jako sledovač |
+| 4 | EMIT | spoj s pinem 7 = **V_out**: R_E 22 kΩ na GND, komparátory A, B přímo, dělič 10k/10k → ADC | nízkoimpedanční výstup V_out ≈ V_fv |
+| 5 | COL | V+ (pin 6) | kolektor výstupního tranzistoru |
+| 6 | V+ | R_Z 680 Ω z +12 V_STAB, **10 µF + 100 nF** k GND | vnitřní Zenerova dioda → V_Z ≈ 7,56 V |
+
+**Proč AC vazba na vstupu:** u DIP-8 je TACH− uvnitř na zemi a vstupní komparátor překlápí kolem **0 V** s hysterezí řádově ±(10–40) mV. Logický signál 0 / 3,3 V by pod zem nikdy neklesl a dolní práh by nemusel spolehlivě překročit. Kondenzátor C_in s R_in udělá ze signálu průběh ±1,65 V kolem nuly (při střídě ~50 %).
+
+- mezní kmitočet C_in · R_in ≈ 16 Hz – s rezervou pod nejnižší frekvencí zubů při protáčení (z = 60, 100 ot/min → 100 Hz),
+- sériových 10 kΩ omezuje proud vstupem při záporné půlvlně,
+- střída signálu z MAX9924 by měla být blízko 50 % (zub / mezera); při výrazně jiné střídě se úrovně posunou – ověřit osciloskopem, případně zmenšit C_in · R_in,
+- bez vstupního signálu je TACH+ přes R_in na 0 V → nábojová pumpa stojí, V_fv = 0.
+
+**Napájení V+:** vnitřní Zenerova dioda je trvale mezi V+ a GND → V+ se napájí **vždy přes rezistor R_Z**, nikdy přímo ze stabilizátoru. Max. proud do V+ je 25 mA, obvod sám potřebuje ~3 mA + zátěž (TLV1822-Q1 ~10 µA, děliče prahů, R_E) ≈ 4 mA.
+
+- **Nenapájet přes R_Z přímo z VBAT:** při 16 V by proud byl daleko nad potřebou, při load dumpu (svorka TVS ~30–40 V) by překročil 25 mA, a při startu (VBAT až ~6 V) by Zenerova dioda přestala stabilizovat.
+- **Doporučení:** malý **step-up z 5 V na +12 V** (napájecí větev ECU, která drží i při startu – ověřit), R_Z = (12 − 7,56) / 6,5 mA ≈ **680 Ω** (0,25 W) → stabilní V_Z nezávislé na VBAT.
+- Alternativa: automobilový LDO z VBAT na ~10–12 V – při startu ale klesne s baterií.
+
+**Komparátory – TLV1822-Q1 (dvojitý, rail-to-rail vstup, otevřený drain, SOIC-8 TLV1822QDRQ1), napájený z V_Z:**
+
+Komparátory jsou připojené **přímo na V_out** (spoj pinů 4 a 7 LM2917), bez děliče. V_out může dojít až k ~6 V, tj. blízko napájení V_Z – proto komparátor se vstupním rozsahem **včetně obou napájecích větví** (rail-to-rail). LM2903 má rozsah jen do V_CC − 1,5 V a z V_Z by vyžadoval dělič.
+
+| Parametr | TLV1822-Q1 | Pro náš obvod |
+|---|---|---|
+| napájení | 2,4–40 V | z V_Z = 7,56 V ✔ |
+| vstupní rozsah | rail-to-rail | V_out 0–6 V přímo, bez děliče ✔ |
+| výstup | otevřený drain, pull-up až do 40 V nezávisle na napájení | pull-up na 3,3 V přímo do logiky latche ✔ |
+| offset / vstupní proud | 0,5 mV typ. / CMOS (pA) | V_out ani děliče prahů nezatěžuje ✔ |
+| odběr | ~5 µA / kanál | zanedbatelný v R_Z ✔ |
+| zpoždění | ~420 ns | ✔ (signál se mění v ms) |
+| teplota / kvalifikace | −40 až +125 °C, AEC-Q100 grade 1 | ✔ |
+| pouzdro | **SOIC-8 (D) – TLV1822QDRQ1** | ✔ |
+
+- **Vnitřní POR:** do dosažení min. napájení drží výstup v definovaném stavu → bez falešných impulzů při zapínání a vypínání.
+- **Prahy** z děliče z V_Z → převod LM2917 i prahy jsou ratiometrické k V_Z.
+- Pinout SOIC-8 standardní pro dvojitý komparátor – **ověřit v datasheetu**.
+
+**Zapojení (pinout SOIC-8: 1 OUT1, 2 IN1−, 3 IN1+, 4 GND, 5 IN2+, 6 IN2−, 7 OUT2, 8 VCC):**
+
+```
+                    V_Z (7,56 V)                                      +3,3 V
+                     │                                                 │
+                   R_a 200 kΩ                                       R_pu 10 kΩ
+                     │                                                 │
+                     ├──────────────── pin 3 IN1+ ──┐                  │
+                     │                              │ A    pin 1 OUT1 ─┴──────────► OVS̅ (do AND SN74LVC11A)
+                   R_b 100 kΩ + R_cal               │                  │
+                     │                ┌─ pin 2 IN1− ┘                  │
+                    GND               │                                │
+                     ▲                └──── V_out (pin 4/7 LM2917)     │
+                     └───────────── R_h 3,9 MΩ ────────────────────────┘   (hystereze A: z OUT1 na IN1+)
+
+                    V_Z                                               +3,3 V
+                     │                                                 │
+                   R_c 470 kΩ                                       R_pu 10 kΩ
+                     │                                                 │
+                     ├──────────────── pin 5 IN2+ ──┐                  │
+                     │                              │ B    pin 7 OUT2 ─┴──────────► STOPPED ──► GPIO (MCU)
+                   R_d 10 kΩ                        │                  │
+                     │                ┌─ pin 6 IN2− ┘                  │
+                    GND               └──── V_out                      │
+                     ▲                                                 │
+                     └───────────── R_hB 2,2 MΩ ───────────────────────┘   (hystereze B: z OUT2 na IN2+)
+
+   pin 8 VCC ← V_Z, 100 nF k GND u pinu;  pin 4 GND ← signálová zem
+```
+
+**Funkce:** výstup je v 0 (tranzistor sepnut), když IN− > IN+; jinak je uvolněn a pull-up ho drží v 1.
+
+- **A (přetočení):** IN− = V_out, IN+ = V_TRIP. Normálně V_out < V_TRIP → OUT1 = 1. Při přetočení V_out > V_TRIP → **OUT1 = 0 = OVS̅**.
+- **B (motor stojí):** IN− = V_out, IN+ = V_STOP. Motor stojí → V_out < V_STOP → **OUT2 = 1 = STOPPED**; točí se → OUT2 = 0.
+
+**Hystereze (kladná zpětná vazba z výstupu na vstup +):**
+
+Dělič prahu má Théveninův odpor R_th = R_a ∥ R_b. Odpor R_h z výstupu posouvá napětí na IN+ podle stavu výstupu:
+
+- výstup = 1 (OK, přes R_pu na 3,3 V) → IN+ mírně **vyšší** = horní práh V_H,
+- výstup = 0 (přetočení) → IN+ **nižší** = dolní práh V_L,
+- **ΔV = V_H − V_L ≈ 3,3 V · R_th / (R_h + R_pu + R_th)**.
+
+| | Hodnota | Výsledek |
+|---|---|---|
+| A | R_th ≈ 75 kΩ, R_h = 3,9 MΩ | ΔV ≈ 62 mV ≈ **2 % otáček** – vybaví při V_H, uvolní až pod V_L |
+| B | R_th ≈ 10 kΩ, R_hB = 2,2 MΩ | ΔV ≈ 15 mV ≈ 9 ot/min |
+
+Hystereze A zabrání kmitání výstupu, když se otáčky drží těsně u prahu (zvlnění V_out, šum). Latch za komparátorem by kmitání stejně zachytil, ale čistá hrana je spolehlivější. Na vstupy IN+ nedávat kondenzátor – zpomalil by kladnou zpětnou vazbu.
+
+**Výpočet prahů (příklad z = 60, V_Z = 7,56 V):**
+
+- **V_TRIP:** při 115 % je V_out ≈ 2,87 V · K; pro K = 0,9–1,1 je potřeba V_TRIP 2,58–3,16 V,
+- R_a = 200 kΩ, **R_b = 100 kΩ + R_cal 0–47 kΩ** → V_TRIP ≈ 2,52–3,20 V; **R_cal vybrat při kalibraci** (TEST_F na f_TRIP → najít hodnotu, kdy OUT1 právě překlopí); pevný rezistor, ne trimr (vibrace),
+- **V_STOP:** R_c = 470 kΩ, R_d = 10 kΩ → ≈ 0,16 V ≈ 95 ot/min,
+- vstupy TLV1822-Q1 jsou CMOS (vstupní proud řádově pA) → V_out ani děliče prahů nezatěžují,
+- **ADC** potřebuje dělič dál (rozsah ADC 3,3 V, V_out až ~6 V): V_out → 10 kΩ / 10 kΩ + 10 nF → 1 kΩ → ADC; MCU přepočítá × 2.
+
+**Funkce latche:**
+
+| Stav | Podmínka | Výsledek |
+|---|---|---|
+| přetočení | V_out > V_TRIP → OVS̅ = 0 | **přímo:** OVS_OK = 0 (BTS71033 INx), OVS_DIS = 1 (DISABLE N146); **zároveň** PRE̅ = 0 → TRIP = 1 (latch) |
+| otáčky klesnou pod práh | OVS̅ = 1 | OVS_OK zůstává 0 – drží ho latch (Q̅ = 0) až do resetu |
+| zapnutí napájení / pokles V_Z | POR̅ = 0 → PRE̅ = 0 | TRIP = 1 → **před startem nutný reset** |
+| reset | RESET_REQ = 1 **a** PRE̅ = 1 (není přetočení ani POR) | CLR̅ = 0 → TRIP = 0 → výstupy povoleny, pokud START_EN = 1 |
+| reset při přetočení / při POR | PRE̅ = 0 | reset se neprovede – **nastavení má přednost** (NAND je blokován samotným PRE̅ → PRE̅ a CLR̅ nikdy nejsou aktivní současně) |
+
+- **Dvě cesty vypnutí:** OVS̅ vypíná výstupy **přímo** (bez zpoždění latche, funguje i při poruše klopného obvodu) a současně nastaví latch, který vypnutí **drží**.
+- **Povolení startu z MCU (START_EN):** třetí vstup výstupních hradel. MCU jím může výstupy kdykoli vypnout, ale **nemůže je zapnout proti ochraně** (TRIP nebo OVS̅ = 0 má přednost). Pull-down 10 kΩ → při resetu MCU / nenakonfigurovaném GPIO je START_EN = 0 = vypnuto.
+
+**Výstupy ochrany a kontrola úrovní (logika napájená 3,3 V, LVC: V_OH ≥ ~2,9 V při 100 µA, V_OL ≤ 0,1 V):**
+
+| Signál | Kam | Polarita cíle | Úrovně cíle | Hodnocení |
+|---|---|---|---|---|
+| **OVS_OK** = Q̅ · OVS̅ · START_EN (AND3 SN74LVC11A/2) | BTS71033-6ESA, vstup **INx** kanálu N109 (případně N239) | „high“ = kanál smí sepnout | vstupy kompatibilní s 3,3 V a 5 V logikou (datasheet Infineon); prahy V_IN(L) / V_IN(H) **ověřit v kap. 5.5 datasheetu** (typicky ~0,8 / ~2,0 V) | ✔ úrovně souhlasí; pull-down 10 kΩ na GND (doporučení Infineon pro nepoužitý vstup a zároveň bezpečný stav) |
+| **OVS_DIS** = NOT(Q̅ · OVS̅ · START_EN) (NAND3 SN74LVC10A/2) | DRV8873S-Q1 #1 (N146), vstup **DISABLE** | **„high“ = můstek Hi-Z** (opačná polarita než OVS_OK → proto NAND) | V_IL ≤ 0,8 V, V_IH ≥ 1,6 V, interní pull-up na DVDD (5 V) | ✔ úrovně souhlasí; při odpojené / nenapájené logice (výstupy LVC mají I_off – vysoká impedance) drží interní pull-up DISABLE = 1 → Hi-Z (bezpečný stav). Do vstupu teče z pull-upu jen desítky µA – výstup LVC je snese. |
+
+- **Dvě oddělená pouzdra** – AND (SN74LVC11A: PRE̅, OVS_OK) a NAND (SN74LVC10A: CLR̅, OVS_DIS) místo jednoho AND + invertoru: OVS_OK a OVS_DIS jsou v různých IO, porucha jednoho pouzdra nevyřadí obě cesty vypnutí. Nepoužitá hradla: vstupy na GND. Obě řady LVC mají I_off – **nenahrazovat řadou HC** (bez I_off by nenapájený výstup stáhl DISABLE přes ochrannou diodu do 0 → N146 povolen).
+
+  | IC (SOIC-14) | Hradlo (piny vstupy → výstup) | Vstupy | Výstup |
+  |---|---|---|---|
+  | **SN74LVC11ADR** (3× AND3) | 1 (1, 2, 13 → 12) | POR̅, OVS̅, +3,3 V | PRE̅ |
+  | | 2 (3, 4, 5 → 6) | Q̅, OVS̅, START_EN | OVS_OK |
+  | | 3 (9, 10, 11 → 8) | GND, GND, GND | nezapojeno |
+  | **SN74LVC10ADR** (3× NAND3) | 1 (1, 2, 13 → 12) | RESET_REQ, PRE̅, +3,3 V | CLR̅ |
+  | | 2 (3, 4, 5 → 6) | Q̅, OVS̅, START_EN | OVS_DIS |
+  | | 3 (9, 10, 11 → 8) | GND, GND, GND | nezapojeno |
+
+  Pin 7 = GND, pin 14 = VCC (+3,3 V, 100 nF) – pinout ověřit v datasheetu. Ostatní logika: OR **SN74LVC1G32DBVR**, klopný obvod **SN74LVC1G74DCUR**.
+- **N146 (PWM):** DISABLE = 1 → výstupy DRV8873 Hi-Z → proud cívkou zanikne přes diody → vratná pružina nastaví nulovou dávku. Deglitch DISABLE je 2,5 µs, reakce prakticky okamžitá. Nepoužívat nSLEEP – probuzení trvá až 1,5 ms a SPI konfigurace by se musela obnovit.
+- **BTS71033 – nutné nastavení SPI:** výchozí stav (HWCR.COL = 0) je **OR** vstupu INx a SPI bitu OUT.OUTn – SW by mohl kanál sepnout i při OVS_OK = 0. Proto po startu nastavit **HWCR.COL = 1** (**AND**: kanál sepne jen při OUT.OUTn = 1 **a** INx = „high“) a nastavení cyklicky zpětně kontrolovat. HWCR.COL platí pro všechny kanály s INx vstupem – ostatní kanály na IN0–IN3 pak potřebují také „high“ na svém vstupu.
+
+  | OVS_OK (INx) | OUT.OUTn (SPI) | Kanál N109 |
+  |---|---|---|
+  | 0 | 0 | vypnuto |
+  | 0 | 1 | **vypnuto** – HW ochrana má přednost |
+  | 1 | 0 | vypnuto – SW nepovolil |
+  | 1 | 1 | **sepnuto** |
+
+  N109 tedy **zapíná SW** (bit OUT), HW ochrana jeho sepnutí jen **povoluje**. Pořadí při startu: HWCR.COL = 1 (zpětně přečíst) → test ochrany (TEST_F) → reset latche → START_EN = 1 → OUT.OUTn = 1.
+
+- **Ostatní vstupy INx BTS71033** (kanály ovládané jen přes SPI): při HWCR.COL = 1 musí být v log. 1, jinak kanál nesepne. **Nepřipojovat napevno na log. 1** – po zapnutí / resetu registrů je HWCR.COL = 0 (OR) a kanál by sepnul ihned (např. startér, žhavení); totéž v režimu Limp Home (kanály řídí jen INx). Proto:
+  - zbylé INx spojit na jeden GPIO MCU **BTS_IN_EN** s **pull-down 10 kΩ**; MCU ho nastaví do 1 až po zápisu a zpětném přečtení HWCR.COL = 1,
+  - **LHI** přes 10 kΩ na GND (Limp Home nepoužit),
+  - BTS71033 má 6 kanálů, ale jen 4 vstupy IN0–IN3 – přiřazení kanálů ke vstupům ověřit v datasheetu; kanály bez INx se řídí jen přes SPI a COL je neovlivní,
+  - SW cyklicky kontroluje HWCR.COL; při zjištění COL = 0 (reset registrů) okamžitě BTS_IN_EN = 0, znovu nastavit COL = 1 a teprve pak BTS_IN_EN = 1.
+- **Omezení BTS71033:** blokování přes INx závisí na správném nastavení SPI registru (SW může COL vrátit na 0). Při resetu registrů (POR, Limp Home) se COL vrací na 0, ale OUT bity také na 0 → kanál řídí jen INx → bezpečné. Pro plně nezávislé vypnutí N109 lze zvážit **sériový spínač** napájení N109 řízený OVS_OK mimo BTS71033 (např. low-side MOSFET).
+- **STOPPED jde jen do MCU.** Podmínka „reset jen v klidu“ už **není hlídaná HW** – hlídá ji SW: MCU smí vyslat RESET_REQ jen při STOPPED = 1, V_out ≈ 0, otáčkách z TIM2 = 0 a bez impulzů G80. Reset za chodu by latch zrušil, ale při otáčkách pod prahem to nevadí (OVS̅ = 1) a nad prahem reset neprojde (PRE̅ = 0).
+- Tlačítko resetu (pokud se použije) obchází kontrolu SW – umístit tak, aby bylo použitelné jen u stojícího motoru, nebo vést jen do MCU.
+
+**Signál POR̅ – dohled napájení bloku ochrany:**
+
+Po zapnutí napájení je stav klopného obvodu 74LVC1G74 **náhodný**. Bez POR̅ by latch mohl začít ve stavu OK a motor by šel nastartovat bez testu a resetu. POR̅ proto drží PRE̅ = 0, dokud nejsou obě napájení v pořádku, a ještě chvíli poté.
+
+```
+                    +3,3 V                                   +3,3 V
+                       │                                        │
+  +3,3 V ── R 160 kΩ ──┼── SENSE1                             R_pu 10 kΩ
+            R 100 kΩ ──┘        TPS3780xx (5 % hystereze)       │
+                                VDD ← +3,3 V, 100 nF   OUT1 ────┤
+  V_Z ───── R 487 kΩ ──┬── SENSE2                      OUT2 ────┴──► POR̅ ──► AND (PRE̅)
+            R 100 kΩ ──┘        GND
+```
+
+**Volba obvodu – TPS3780 místo TPS3779:** obě varianty jsou stejný dvoukanálový dohled (VDD 1,5–6,5 V, práh SENSE V_IT+ = 1,194 V ±1 %), liší se výstupem:
+
+| | TPS3779 | **TPS3780** |
+|---|---|---|
+| výstup | push-pull | **open-drain** |
+| spojení OUT1 + OUT2 do jednoho POR̅ | nutné hradlo AND | **přímo** (wired-AND, jeden pull-up) |
+
+**Bez zpoždění a bez Schmittova obvodu:** TPS377x/378x nemá zpoždění resetu a není potřeba. Klopný obvod se nastaví do TRIP už během náběhu napájení – pracuje od 1,65 V, zatímco POR̅ drží 0 až do ~3,1 V (3,3 V) a ~7 V (V_Z). Po uvolnění POR̅ zůstává latch v TRIP až do RESET_REQ (pull-down → 0 po resetu MCU). Komparátor po zapnutí také nevadí – V_out = 0 → OVS̅ = 1. POR̅ má rychlou hranu (open-drain + 10 kΩ, bez kondenzátoru) → stačí běžný vstup LVC. Kondenzátor na POR̅ **nepřidávat** – pomalá hrana by na ne-Schmittově vstupu LVC mohla způsobit kmitání.
+
+**Hystereze – 5 %** (volí se výběrem typu, platí pro oba kanály):
+
+| Hystereze | 3,3 V kanál (náběh / pokles) | V_Z kanál (náběh / pokles) | Hodnocení |
+|---|---|---|---|
+| 0,5 % / 1 % | 3,10 / 3,08–3,07 V | 7,01 / 6,97–6,94 V | 15–70 mV – zvlnění ze step-upu a rušení může výstup rozkmitat → falešné TRIP |
+| **5 %** | **3,10 / 2,95 V** | **7,01 / 6,66 V** | ~155 / ~350 mV – odolné proti rušení, pokles stále bezpečně nad mezí funkce logiky i LM2917 |
+| 10 % | 3,10 / 2,79 V | 7,01 / 6,31 V | zbytečně hluboko – logika i převodník by pracovaly delší dobu mimo jmenovité napětí, než ochrana zareaguje |
+
+- **Práh náběhu** (V_IT+) se volí děličem: V = 1,194 V · (1 + R_top / R_bot); práh poklesu je o hysterezi níž.
+- **3,3 V:** 160 kΩ / 100 kΩ → 3,10 V náběh – pod tolerancí 3,3 V (−3 % = 3,2 V), ale nad min. napětím LVC logiky.
+- **V_Z:** 487 kΩ / 100 kΩ → 7,01 V náběh, 6,66 V pokles. **Ověřit min. Zenerovo napětí LM2917-N v datasheetu** – náběhový práh musí být bezpečně pod ním, jinak POR̅ po zapnutí neuvolní.
+- SENSE vstupy snesou max. 6,5 V – V_Z jde proto vždy přes dělič (na SENSE2 je ~1,2 V).
+- Proud děliči ~12 µA, odběr obvodu ~2 µA – zanedbatelné.
+
+- **3,3 V** (napájení logiky latche): drží PRE̅ = 0 při náběhu, dokud logika spolehlivě nefunguje.
+- **V_Z** (napájení LM2917 a komparátorů): pokles V_Z (např. přerušený R_Z, výpadek +12 V_STAB) → TRIP. Bez napájení by V_out = 0 a ochrana by nevybavila.
+- **Bez napájení 3,3 V** dohled ani logika nefungují – pull-up nemá napětí (POR̅ = 0) a výstup OVS_OK drží pull-down → řetězec rozpojen.
+- Volitelně: POR̅ přivést i do GPIO MCU pro diagnostiku.
+
+**Dimenzování (příklad, počet zubů z ověřit):**
+
+- frekvence: f = z · n / 60; vypínací frekvence f_TRIP = z · 1,15 · 1500 / 60,
+- **R1 · C1 = V_fv,TRIP / (V_Z · f_TRIP)**, kde V_fv,TRIP je napětí V_fv (= V_out) při vypínacích otáčkách – komparátor ho vidí přímo,
+- příklad z = 60: f_TRIP = 1725 Hz, V_Z = 7,5 V, cíl V_fv,TRIP ≈ 3 V → R1 · C1 ≈ 230 µs → **R1 = 100 kΩ (0,1 %), C1 = 2,2 nF (C0G)** → V_fv ≈ 2,8 V při 115 %, ≈ 2,5 V při 1500 ot/min,
+- kontrola nábojové pumpy: průměrný proud V_fv / R1 ≈ 28 µA ≪ 180 µA, doba přebití C1 ≈ C1 · V_Z / 2 / 180 µA ≈ 46 µs ≪ půlperioda 290 µs,
+- **C2 = 47 nF** → τ ≈ 4,7 ms, ustálení ~15 ms, zvlnění malé díky zdvojení frekvence; při malém počtu zubů C2 zvětšit (pomalejší odezva),
+- V_TRIP **kalibrovat** výběrem R_cal v děliči R_a / R_b (tolerance K 0,9–1,1) při oživení podle TEST_F,
+- V_STOP odpovídá např. < 50–100 ot/min (pod startovacími otáčkami).
+
+**Chování při startu:**
+
+- **Zapnutí napájení:** POR̅ drží latch ve stavu TRIP, dokud se neustálí 3,3 V i V_Z a filtr. C2 začíná od 0 V → komparátor A přetočení nehlásí.
+- **Protáčení startérem (~200–300 ot/min):** V_fv ≈ 0,3–0,5 V – hluboko pod V_TRIP, nad V_STOP. Výpadky impulzů z MAX9924 V_fv jen snižují → nehrozí falešné vybavení.
+- **Pokles napětí baterie při startu:** LM2917-N je napájen přes R_Z ze stabilizovaných +12 V (step-up z 5 V) → V_Z se při poklesu VBAT nemění, pokud drží 5V větev ECU. Kdyby V_Z kleslo, supervizor V_Z nastaví TRIP – při napájení přímo z baterie by to vypínalo motor při každém startu. **Ověřit, že 5V větev drží i při studeném startu.**
+- **Rozběh na 1500 ot/min:** filtr (τ ≈ 4,7 ms) sleduje rozběh se zpožděním ~5 ms (při rozběhu za 1–2 s chyba < 1 %). Ochrana vybaví nanejvýš o pár ms později.
+- **Přeběh otáček po startu:** pokud regulátor přeběhne nad práh, ochrana vybaví – regulaci startu ladit s rezervou pod V_TRIP.
+- **Rušení od startéru:** vstup LM2917 má hysterezi; kabel G28 přesto stínit a vést mimo silové vodiče startéru.
+
+**Spolehlivost – slabá místa a opatření:**
+
+| Riziko | Dopad | Opatření |
+|---|---|---|
+| tolerance K (0,9–1,1), drift R1 / C1 | posun prahu, rezerva mezi jmenovitými a vypínacími otáčkami je jen 15 % | R1 0,1 %, C1 C0G, **kalibrace V_TRIP** při oživení, MCU průběžně porovnává V_out s otáčkami z TIM2 → odchylka > ~3 % = DTC |
+| zvlnění otáček (spalovací pulzy 4 válců = 50 Hz při 1500 ot/min) a mezera v kole (např. 60-2 → 25 Hz) | modulace V_fv | ověřit tvar kola G28, měřit zvlnění V_fv; případně zvětšit C2 nebo posunout práh |
+| převodník / sledovač / komparátor **zaseknutý v 0** (V_out = 0) | ochrana nikdy nevybaví – **skrytá porucha** | **test přes TEST_F před každým startem** (prověří celý řetězec LM2917 → sledovač → komparátor → latch → řetězec), MCU za chodu kontroluje V_out vs. TIM2 |
+| ztráta napájení V_Z (přerušený R_Z) | V_fv = 0 | supervizor V_Z → TRIP |
+| zaseknutí v 1 (výstup A = 0) | vybavení | bezpečný směr |
+| výpadek signálu G28 | V_fv = 0 → HW nevybaví | SW kontrola pomocí G80 (viz Omezení níže) |
+| porucha latche / bezpečnostního řetězce | | Q̅ s pull-down → bez napájení / při vadném IO řetězec rozpojen; stav TRIP čte MCU |
+
+Řešení je **spolehlivé, pokud se před každým startem provede test a MCU za chodu hlídá shodu V_fv s TIM2**. Přesnost vypínacích otáček po kalibraci počítat ~±2–3 %. Pokud by bylo potřeba ještě přesnější vypínání, alternativou je samostatný malý MCU s krystalem (čítač period G28) se stejnou latch logikou – za cenu vlastního SW.
+
+**Diagnostika a test (MCU):**
+
+- MCU čte **TRIP** a **STOPPED** (GPIO) a **V_out** (ADC). V_out porovnává s otáčkami z TIM2 → odhalí drift nebo poruchu f/V převodníku.
+- **Test před startem:** motor stojí → MCU pustí na TEST_F frekvenci > f_TRIP → ověří, že TRIP = 1 a STOPPED = 0. Pak reset a start. Chyba MCU během chodu (falešná frekvence na TEST_F) může vést jen k vypnutí (bezpečný směr).
+- MCU smí **žádat reset** jen v klidu (STOPPED = 1, TIM2 i G80 bez impulzů); HW navíc reset zablokuje při přetočení nebo POR.
+
+**Omezení – jediný snímač otáček:** Při ztrátě signálu G28 (vadný snímač, kabel, MAX9924) je V_fv = 0 → HW ochrana nevypne a komparátor B hlásí „stojí“. Druhý snímač otáček není, proto se tato porucha pokrývá SW pomocí **G80** (kap. 3.4):
+
+- G80 dává **1 impulz za 2 otáčky** (válec 3) → hrubé, ale na G28 nezávislé měření otáček (při 1500 ot/min 12,5 Hz),
+- impulzy G80 bez impulzů G28 (nebo nesoulad otáček G28 vs. G80) → SW vypne bezpečnostní řetězec (N109, DISABLE DRV8873S-Q1, N239) a zapíše DTC,
+- SW přetočení i z G80 (záloha, pomalejší odezva – 1 vzorek za 80 ms při 1500 ot/min),
+- MCU **nežádá reset latche**, pokud přichází impulzy G80 (motor se točí, i když G28 hlásí klid),
+- G80 impulz dává jen při vstřiku → při běhu bez dávky (motor roztáčený generátorem / zpětný chod při odlehčení) nemusí být k dispozici; jde o diagnostiku, ne o plnohodnotný druhý snímač,
+- volitelně: **frekvence generátoru** (izolované měření napětí generátoru) jako další nezávislý zdroj otáček – 50 Hz ↔ 1500 ot/min.
+
 ---
 
 ## 4. Akční členy a výstupy
 
 | Akční člen | Popis | Odpor (orient.) | Řízení | Driver |
 |---|---|---|---|---|
-| **N146** | regulátor množství paliva (otočný magnet, vratná pružina = nulová dávka) | ~0,5–2,5 Ω | proudová smyčka, PWM 1–5 kHz, poloha z G149 | **H-můstek DRV8873S-Q1** + shunt + INA240 |
+| **N146** | regulátor množství paliva (otočný magnet, vratná pružina = nulová dávka) | ~0,5–2,5 Ω | proudová smyčka, PWM 1–5 kHz, poloha z G149 | **H-můstek DRV8873S-Q1**, proud z IPROPI |
 | **N108** | ventil počátku vstřiku (předvstřik) | ~12–20 Ω | PWM **~45 Hz**, zpětná vazba G80 | polomůstek **DRV8873S-Q1** |
 | **N75** | ventil plnicího tlaku | ~25–35 Ω | PWM **~300 Hz** (EDC15, VNT turbo AHU/ALH); wastegate turbo (1Z, MSA15) jen ~4–8 Hz; zpětná vazba G71 | polomůstek DRV8873S-Q1 |
 | **N18** | ventil EGR | ~14–20 Ω | PWM (předpoklad ~300 Hz jako N75, ověřit); u elektrocentrály často EGR zaslepeno → rezerva | polomůstek DRV8873S-Q1 |
@@ -118,7 +512,7 @@ Frekvence N108 (~45 Hz) a N75 (~300 Hz) jsou z veřejných zdrojů (T4-Wiki, ecu
 | 4 | N18 | volitelné (EGR často zaslepeno) | ~300 Hz (ověřit) | DRV8873S-Q1 **#3**, OUT1 (polomůstek) |
 | 5 | ventilátor chladiče | volitelné | dle ventilátoru | DRV8873S-Q1 **#3**, OUT2 (polomůstek) |
 | 6–7 | rezerva (např. 2. ventilátor, N239 v PWM, další ventil / klapka) | rezerva | volitelná (vlastní timer) | DRV8873S-Q1 **#4**, OUT1 + OUT2 (2 polomůstky nebo 1 H-můstek) |
-| – | buzení G149 | signálový výstup (bez driveru) | jednotky–desítky kHz | TIM8 / HRTIM |
+| – | G149 (frekvenční metoda) | signálový obvod (bez driveru) | dle obvodu – ověřit | TIM8 / HRTIM |
 
 **Výsledek:** 3 povinné + 2 volitelné silové PWM + 2 rezervní → **4× DRV8873S-Q1** (1× H-můstek + 6 polomůstků, resp. #4 i jako 2. H-můstek). Jednotný driver = jeden typ součástky, jedna knihovna SPI, záměnnost kanálů, 10 A peak na každém výstupu.
 
@@ -129,17 +523,17 @@ Frekvence N108 (~45 Hz) a N75 (~300 Hz) jsou z veřejných zdrojů (T4-Wiki, ecu
 | Typ | Potřeba | Doporučená kapacita | Realizace |
 |---|---|---|---|
 | Analogové | 10–11 | **16** | 2× ADS8678 (SPI) |
-| G149 (speciální) | 1 | 1 | AC buzení + demodulace + interní ADC |
+| G149 (speciální) | 1 | 1 | frekvenční metoda (princip LVDT) + TIM capture |
 | EGT | 1 | 1–2 | MAX31856 (SPI) |
-| Frekvenční (VR / speciální) | 3 | **4** | MAX9926 + TIM capture |
+| Frekvenční (VR / speciální) | 2 | **2** | MAX9924 (G28, kap. 3.5) + vlastní obvod G80 (kap. 3.4) + TIM capture |
 | Binární | ~8 | **16–24** | TIC12400-Q1 (SPI) |
 | PWM výstupy | 3 povinné + 2 volitelné | **7 (1 H + 6 polomůstků)** | **4× DRV8873S-Q1** (SPI): #1 N146, #2 N108 + N75, #3 N18 + ventilátor, #4 rezerva |
 | ON/OFF výstupy | 7–9 | **8–10** | smart low-side FET / relé (vč. N239) |
-| Proudy (INA240, IPROPI) | 5 | 7–9 | interní ADC STM32H747 (INA240 N146 + IPROPI1/2 čipů #2, #3, #4, volitelně #1) |
-| CAN | J1939 + rezerva | 2× izolovaný CAN | FDCAN1/2 + ISO1042 |
+| Proudy (IPROPI) | 5 | 7–8 | interní ADC STM32H747 (IPROPI1 čipu #1 pro N146 + IPROPI1/2 čipů #2, #3, #4) |
+| CAN | J1939 + rezerva | 2× izolovaný CAN | FDCAN1/2 + 2× ADM3055E |
 | Ethernet | 2 porty (switch) | 10/100 Mbit | RMII + **KSZ8863RLL** |
 | USB | 1 port (OTG) | HS/FS, izolovaný | ISOUSB211 + TPS2553 |
-| RS485 | 1 port | izolovaný | USART + ISO1410 |
+| RS485 | 1 port, Modbus RTU | izolovaný | USART + DE + ADM2587E |
 | Displej | 1 | 7" 800×480, RPi kompatibilní, MIPI DSI **1 lane** | DSIHOST + LTDC |
 | SDRAM | 1 | 32bit, ≥16 MB | FMC |
 
@@ -174,7 +568,7 @@ VBAT_SW (za hlavním relé, pojistka)
    IN1/IN2 ← TIMx_CHy (3,3 V logika)
    nSLEEP  ← GPIO + pull-down (po resetu vypnuto)
    DISABLE ← bezpečnostní řetězec (pull-up → výstupy Hi-Z bez MCU)
-   nFAULT  → GPIO/EXTI, open-drain, společný pull-up (wired-OR) nebo samostatně
+   nFAULT  → GPIO/EXTI, open-drain; čipy #2–#4 společný pull-up (wired-OR), čip #1 samostatně i na TIM1 BKIN
    IPROPI1/2 → R + RC → ADC
    SPI: SCLK, SDI, SDO, nSCS ← SPI4 + 4× CS (samostatné nSCS pro každý čip)
 ```
@@ -204,16 +598,20 @@ VBAT_SW (za hlavním relé, pojistka)
 ```
 DRV8873S-Q1 #1
    OUT1 ──── N146 ──── OUT2
-   shunt 10 mΩ (Kelvin) → INA240A1-Q1 → ADC (trigger uprostřed PWM)
+   IPROPI1 → R + RC → ADC (trigger uprostřed sepnuté fáze PWM)
+   nFAULT  → TIM1 BKIN + EXTI
    nSLEEP/DISABLE ← bezpečnostní řetězec (watchdog TPS3431-Q1)
 ```
 
-- shunt + INA240 zůstává: IPROPI měří jen horní FET, při pomalém doběhu (recirkulace dolními FET) neukazuje celý průběh proudu; IPROPI slouží jako plausibilita,
+- proud N146 se měří **jen z IPROPI1** (bez shuntu a INA240),
+- IPROPI měří jen horní FET – při pomalém doběhu teče proud v pauze PWM dolními FET a IPROPI ho neukazuje → ADC vzorkovat **uprostřed sepnuté fáze** (trigger z TIM1); při malém zvlnění proudu (L/R cívky ≫ perioda PWM) odpovídá vzorek střednímu proudu,
+- při velmi malé střídě je sepnutá fáze kratší než doba ustálení IPROPI → proud neměřitelný; řešit minimální střídou / omezením rozsahu nebo odhadem z modelu cívky; při 100 % střídě vzorkovat periodicky z timeru,
+- přesnost IPROPI (zesílení, offset, teplotní drift) ověřit v datasheetu, případně kalibrovat,
 
 - provoz: OUT2 = LOW, OUT1 = PWM (pomalý doběh),
 - porucha: oba výstupy Hi-Z → rychlé odbuzení přes diody → pružina vrátí nulovou dávku,
 - spínání obou konců cívky – zkrat jednoho vodiče na kostru / +12 V cívku nesepne,
-- HW nadproud: komparátor (COMP1/2 STM32H747) → break vstup TIM1.
+- HW nadproud: **interní OCP DRV8873S-Q1** (vypne výstupy sám) → **nFAULT čipu #1 na TIM1 BKIN** zastaví PWM bez SW; komparátor MCU se nepoužívá (COMP1 patří G80). Mez OCP a chování po poruše (latch / auto-retry) nastavit přes SPI. SW navíc hlídá proud z IPROPI1 (nadproud nad požadavkem, nesoulad s polohou G149).
 
 ### 6.4 Doprovodné součástky
 
@@ -223,7 +621,7 @@ DRV8873S-Q1 #1
 | load dump | SM8S24A / SMCJ24A |
 | TVS na výstupech | SMBJ24A |
 | blokování driverů | 10–47 µF + 100 nF u každého čipu |
-| měření proudu | INA240A1-Q1, shunt 10 mΩ / 1 W |
+| měření proudu | IPROPI DRV8873S-Q1 → R + RC → ADC |
 | watchdog | TPS3431-Q1 (okenní) |
 
 ---
@@ -248,7 +646,7 @@ AGND/DGND oddělit od výkonové země polomůstků
 
 Alternativy: AD7949 (14 bit, levný, potřebuje budiče), AD7689 (16 bit), ADS131M08 (simultánní ΣΔ).
 
-Interní ADC STM32H747 (16 bit, ENOB ~12–13 bit, max 3,6 V): proudy INA240, IPROPI, demodulace G149, napětí baterie.
+Interní ADC STM32H747 (16 bit, ENOB ~12–13 bit, max 3,6 V): proudy IPROPI, napětí baterie.
 
 ---
 
@@ -304,11 +702,11 @@ KONEKTOR ──┬── 1k ───────┬┴────────�
 
 | Rozhraní | Periferie | Obvod | Pozn. |
 |---|---|---|---|
-| **CAN 1** – J1939 k nadřazenému řízení | FDCAN1 | **ISO1042** + izol. DC/DC | zakončení 2× 60 Ω + 4,7 nF, tlumivka, ESD2CAN24-Q1 |
-| **CAN 2** – rezerva / servis | FDCAN2 | ISO1042 | volitelně neizolovaný TCAN1042-Q1 |
+| **CAN 1** – J1939 k nadřazenému řízení | FDCAN1 | **ADM3055E** (izolovaný CAN FD + integrovaný DC/DC) | viz 9.4 |
+| **CAN 2** – rezerva / servis | FDCAN2 | **ADM3055E** | viz 9.4 |
 | **Ethernet** | ETH (RMII) | 3portový switch **KSZ8863RLL** (2× PHY + RMII k MCU) | viz 9.1 |
 | **USB OTG** | OTG_HS (interní FS PHY) / OTG_FS | **ISOUSB211** (izolace), VBUS **TPS2553** | EQ piny dle 13.2, ESD TPD2E2U06 |
-| **RS485** | USART + DE (HW řízení směru) | **ISO1410** (izolovaný) nebo THVD1450 | zakončení 120 Ω (spínatelné), fail-safe bias, TVS SM712 |
+| **RS485** – Modbus RTU | USART + DE (HW řízení směru) | **ADM2587E** (izolovaný RS-485 + integrovaný DC/DC) | viz 9.5 |
 
 ### 9.1 Ethernet – KSZ8863RLL
 
@@ -395,6 +793,96 @@ J1939 stack běží na **M7**, požadavky (TSC1, start/stop) předává M4 přes
 
 Výpadek CAN **nebo M7**: M4 hlídá stáří požadavku (timeout) a dle HW vstupu „povolení chodu“ drží otáčky nebo provede řízené zastavení.
 
+### 9.4 CAN 1 / CAN 2 – galvanicky oddělené (ADM3055E)
+
+**ADM3055E** (Analog Devices): izolovaný CAN FD transceiver (ISO 11898-2:2016, do 12 Mbit/s) s **integrovaným izolovaným DC/DC (isoPower)** – nepotřebuje samostatný izolovaný zdroj. Izolace 5 kV_RMS, povrchová a vzdušná vzdálenost 8,3 mm (zesílená izolace), odolnost sběrnice ±40 V, souhlasné napětí ±25 V, EMC EN 55022 třída B (s rezervou 6 dB). Navíc **jeden izolovaný signálový kanál** (např. pro spínání zakončení) a režim standby. Pouzdro SOIC-20 široké. Levnější varianta **ADM3057E** (3 kV_RMS) je pinově shodná.
+
+```
+        STRANA MCU (GND)                    ║ izolace ║         STRANA SBĚRNICE (GND_CAN1)
+
+ +5 V ──┬── VCC (napájení DC/DC, 5 V)        ║         ║  VISOOUT ──┬── VISOIN (5 V)
+        └ 10 µF + 100 nF                     ║         ║            └ 10 µF + 100 nF
+ +3,3 V ─── VIO (logika 1,8–5 V) + 100 nF    ║         ║
+ FDCAN1_TX ──────────── TXD                  ║         ║  CANH ──┬── tlumivka ──┬── ESD2CAN24 ──┬── CANH ─┐
+ FDCAN1_RX ◄─────────── RXD                  ║         ║  CANL ──┘  (51 µH, CM) ┘   (TVS)       ┴── CANL ─┤ konektor
+ GND / GPIO ─────────── STBY (0 = provoz)    ║         ║                                                 │ (CAN_H, CAN_L,
+ GPIO (pull-down) ──── AUXIN                 ║         ║  AUXOUT ── 2N7002 ── LED photoMOS ── zakončení │  CAN_GND,
+ GND ────────────────── GND1                 ║         ║  GND2 ── GND_CAN1 ──────────────────────────────┤  stínění)
+                                             ║         ║  zakončení (photoMOS z AUXOUT, viz níže):       │
+                                             ║         ║   CANH ── 60 Ω ──┬── 60 Ω ── CANL               │
+                                             ║         ║                 4,7 nF                          │
+                                             ║         ║                  └── GND_CAN1                   │
+                                             ║         ║  stínění ── 1 MΩ ∥ 4,7 nF / 2 kV ── kostra ECU ─┘
+```
+
+- **Napájení:** **VCC = 5 V** (DC/DC), **VIO = 3,3 V** (úrovně logiky MCU). Na izolované straně propojit **VISOOUT → VISOIN**. Blokovací kondenzátory a rozmístění podle datasheetu (isoPower vyžaduje krátké smyčky).
+- **STBY:** na GND (trvale v provozu), nebo z GPIO pro úsporný režim.
+- **Izolovaný signálový kanál AUXIN → AUXOUT – softwarové zapínání zakončení** (konfigurace přes displej). AUXOUT je logický výstup proti GND_ISO, po zapnutí v log. 0, ve standby drží stav. Zakončení **nespínat přímo MOSFETem** – CANH/CANL nejsou vztažené ke GND_ISO (souhlasné napětí ±25 V, porucha ±40 V), vnitřní dioda by vedla. Použít **photoMOS relé 2× spínací** (např. TLP4227G, AQW212 – obousměrné, ≥ 60 V):
+
+  ```
+   AUXIN ◄── GPIO MCU (pull-down 10 kΩ)    ║   VISO ── 820 Ω ── LED photoMOS ── D 2N7002 S ── GND_ISO
+                                           ║                                     G ◄── 1 kΩ ── AUXOUT
+   CANH ── 56 Ω ── [kontakt 1] ──┬── [kontakt 2] ── 56 Ω ── CANL
+                                4,7 nF ── GND_ISO
+  ```
+
+  - LED (3–5 mA) spíná 2N7002 – výstupní proud AUXOUT není v datasheetu uveden,
+  - 56 Ω + R_on kontaktu ≈ 60 Ω – dopočítat podle R_on zvoleného photoMOS,
+  - výchozí stav = zakončení **vypnuto**; pokud má být zapnuto bez MCU, použít photoMOS „form B“ (rozpínací, např. TLP4206G),
+  - odběr LED z VISO ověřit v rozpočtu isoPower.
+- **Zakončení:** dělené 2× 60 Ω + 4,7 nF (lepší EMC), jen na konci sběrnice.
+- **Ochrana:** společná tlumivka 51 µH (např. ACT45B-510-2P) + TVS **ESD2CAN24-Q1** u konektoru.
+- **GND_CAN1** se s GND ECU nespojuje. Stínění kabelu na kostru přes 1 MΩ ∥ 4,7 nF (vybíjení statického náboje, HF svod).
+- **Mezera pod izolační bariérou** na DPS: žádná měď pod obvodem mezi stranami (≥ 8,3 mm).
+- **CAN 2** zapojit stejně (vlastní ADM3055E, vlastní GND_CAN2) – oddělení i mezi oběma sběrnicemi.
+- **Názvy a čísla pinů ověřit v datasheetu ADM3055E** (STBY, SILENT, izolovaný kanál).
+- Záložní varianta, pokud by ani ADM3055E nebyl dostupný: **ISO1042** (TI, izolovaný CAN FD bez napájení) + izolovaný DC/DC modul 5 V → 5 V 1 W (např. RECOM R1SX-0505, Murata NXE1S0505MC).
+
+### 9.5 RS485 / Modbus RTU – galvanicky oddělené (ADM2587E)
+
+**ADM2587E** (Analog Devices): izolovaný RS-485 transceiver s **integrovaným izolovaným DC/DC (isoPower)**, max. 500 kbit/s (omezené hrany → menší vyzařování, pro Modbus RTU do 115,2 kbit/s ideální). Napájení **3,3 V nebo 5 V z jednoho zdroje**, izolovaná strana pevně **3,3 V**, izolace 2,5 kV_RMS, **ESD ±15 kV** na sběrnici, fail-safe přijímač (rozpojená i zkratovaná sběrnice), až 256 uzlů. Pouzdro SOIC-20 široké. Má oddělený vysílač (Y, Z) a přijímač (A, B) – **half-duplex (2vodič) vznikne propojením A–Y a B–Z** na DPS. Rychlejší varianta ADM2582E (16 Mbit/s) je pinově shodná.
+
+```
+        STRANA MCU (GND)                    ║ izolace ║         STRANA SBĚRNICE (GND_485)
+
+ +3,3 V ─┬── VCC                             ║         ║  VISOOUT ──┬── VISOIN (3,3 V)
+         └ 10 µF + 100 nF (u VCC)            ║         ║            └ 10 µF + 100 nF
+ USART_TX ───────────── TxD                  ║         ║  Y ──┐
+ USART_RX ◄──────────── RxD (pull-up 10 kΩ)  ║         ║  A ──┴── 10 Ω ──┬──────────┬───────────┬── SM712 ─┬── A ─┐
+ USART_DE ───────────── DE  ─┐               ║         ║                 │       120 Ω         │  (TVS)   │      │ konektor
+                             └── RE̅ ── GND   ║         ║          R_bias 560 Ω  (propojka)    │          │      │ (A, B,
+ GND ────────────────── GND1                 ║         ║          na VISO (prop.)  │          │          │      │  COMMON,
+                                             ║         ║  Z ──┐                    │          │          │      │  stínění)
+                                             ║         ║  B ──┴── 10 Ω ──┬─────────┴──────────┴──────────┴── B ─┤
+                                             ║         ║          R_bias 560 Ω na GND_485 (propojka)          │
+                                             ║         ║  GND2 ── GND_485 ─────────────────────────────────────┤ COMMON
+                                             ║         ║  stínění ── 1 MΩ ∥ 4,7 nF / 2 kV ── kostra ECU ──────┘
+```
+
+- **Řízení směru:** STM32H747 USART má HW výstup **DE** (Driver Enable) – nastavuje se automaticky při vysílání, bez SW časování. **RE̅ na GND** → přijímač trvale zapnutý (MCU vidí i vlastní vysílání – kontrola kolizí); případně RE̅ spojit s DE.
+- **Napájení:** jeden zdroj **+3,3 V** na VCC (úrovně TxD/RxD/DE odpovídají VCC → přímo k MCU). Izolovaná strana **3,3 V**, propojit **VISOOUT → VISOIN**. Výstupní diferenciální napětí při 3,3 V splňuje RS-485 (≥ 1,5 V na 54 Ω).
+- **Rozpočet VISO:** zdroj dává celkem ~55 mA, externě jen **~15 mA** při plném zatížení sběrnice. **Bias 2× 560 Ω z 3,3 V** odebírá ~3 mA – v rezervě. Nic dalšího z VISOOUT nenapájet.
+- **Blokování a layout podle datasheetu:** isoPower vyžaduje blokovací kondenzátory těsně u pinů VCC i VISOOUT/VISOIN; datasheet uvádí doporučení pro snížení vyzařování (prošívací kapacita přes bariéru v DPS / vnitřní vrstvy).
+- **Modbus RTU podle specifikace (modbus.org):**
+  - 2vodič + **COMMON** (společný vodič, vztažná zem) – vést na konektor jako GND_485,
+  - **zakončení 120 Ω** jen na obou koncích sběrnice (propojka),
+  - **polarizace sběrnice** (fail-safe bias) 450–650 Ω na A → VISO a B → GND_485, **jen v jednom místě** sběrnice (typicky master) – propojkou; transceiver má navíc vlastní fail-safe přijímače,
+  - rychlost 9 600–115 200 Bd, formát 8E1 (výchozí) / 8N2.
+- **Ochrana:** sériové odpory 10 Ω + TVS **SM712** (asymetrický, −7 / +12 V pro RS-485) u konektoru; transceiver sám ±15 kV ESD.
+- **GND_485** se s GND ECU ani s GND_CAN nespojuje. Stínění na kostru přes 1 MΩ ∥ 4,7 nF.
+- Mezera pod bariérou jako u CAN. **Názvy a čísla pinů ověřit v datasheetu.**
+
+**Shrnutí izolovaných domén:**
+
+| Doména | Napájení | Vztažná zem | Izolace |
+|---|---|---|---|
+| CAN 1 | ADM3055E (z +5 V) | GND_CAN1 | 5 kV_RMS |
+| CAN 2 | ADM3055E (z +5 V) | GND_CAN2 | 5 kV_RMS |
+| RS485 | ADM2587E (z +3,3 V) | GND_485 | 2,5 kV_RMS |
+| USB | ISOUSB211 + vlastní izolovaný zdroj | GND_USB | dle 13.2 |
+
+Odběr: ADM3055E i ADM2587E mají účinnost DC/DC jen ~45–50 % – počítat s ~100–150 mA z primárního napájení na každý port při plném provozu (ověřit v datasheetu).
+
 ---
 
 ## 10. Regulace a bezpečnost
@@ -409,7 +897,7 @@ Ochrany (vypnutí + DM1):
 
 | Ochrana | Realizace |
 |---|---|
-| přetočení (~115 %) | **HW**, nezávislý snímač → bezpečnostní řetězec |
+| přetočení (~115 %) | **HW**: MAX9924 (G28) → f/V → komparátor → latch → bezpečnostní řetězec (kap. 3.5); SW záloha a kontrola výpadku G28 z G80 |
 | nouzové zastavení | **HW**, rozpojuje N109 + enable N146, uzavírá klapku sání (N239) |
 | watchdog | TPS3431-Q1 → bezpečnostní řetězec |
 | nízký tlak oleje | SW (snímač + spínač) |
@@ -424,7 +912,7 @@ Ochrany (vypnutí + DM1):
 - hlavní relé ECU (svorka 15 + doběh), akční členy napájeny z něj,
 - vstup: přepólování (LM74700-Q1), load dump TVS, bulk kondenzátor,
 - výkonová zem (cívky) samostatně na blok motoru, signálová zem spojena v jednom bodě,
-- shunty Kelvinově, kabely PWM a snímačů (G28, G80, G149) odděleně a stíněné,
+- IPROPI rezistory a RC filtry u ADC vztáhnout k signálové zemi, kabely PWM a snímačů (G28, G80, G149) odděleně a stíněné,
 - RC / ferit na výstupech u konektoru (EMC).
 
 ---
@@ -433,17 +921,17 @@ Ochrany (vypnutí + DM1):
 
 | Funkce | Periferie | Jádro | Pozn. |
 |---|---|---|---|
-| N146 PWM + break | **TIM1** CH1/CH1N + BKIN (COMP1 ze shuntu) | M4 | 1–5 kHz, ADC trigger z TRGO |
-| buzení G149 + synchronní vzorkování | **TIM8** / HRTIM | M4 | ADC injected trigger |
+| N146 PWM + break | **TIM1** CH1/CH1N + BKIN (nFAULT DRV8873S-Q1 #1) | M4 | 1–5 kHz, ADC trigger uprostřed sepnuté fáze |
+| G149 – frekvenční metoda | **TIM8** / HRTIM | M4 | měření frekvence (capture), případně buzení |
 | N108 | **TIM4** CH1 | M4 | ~45 Hz, vlastní timer (jiná perioda než N75/N18) |
 | N75, N18 | **TIM3** CH1–CH2 | M4 | ~300 Hz, společná perioda; CH3–CH4 volné |
 | ventilátor | TIM4 CH2 | M4 | frekvence shodná s N108 (~45 Hz) – případně přesunout na volný timer |
 | rezerva (DRV8873S-Q1 #4) | **TIM12** CH1–CH2 | M4 | vlastní frekvence |
 | další PWM | TIM3 CH3–CH4 / HRTIM | M4 | frekvenci volit shodnou s timerem |
-| G28 otáčky | **TIM2** CH1 capture (32 bit) | M4 | |
-| G80 zdvih jehly | **TIM5** CH1 capture (32 bit) | M4 | |
-| 2. snímač otáček | TIM5 CH2 / TIM15 | M4 | |
-| proudy (INA240, IPROPI), U_bat, G149 | **ADC1 / ADC2** | M4 | |
+| G28 otáčky | **TIM2** CH1 capture (32 bit) ← MAX9924 | M4 | |
+| G80 zdvih jehly | **TIM5** CH1 capture (32 bit) ← **COMP1**, práh z **DAC1** CH1 | M4 | jediný použitelný komparátor (COMP2 koliduje s FMC); výstup COMP1 do TIM5 interně nebo přes pin – ověřit v RM; analogový signál i do ADC2 (záznam v okně) |
+| HW ochrana proti přetočení (kap. 3.5) | GPIO vstupy (TRIP, STOPPED), GPIO výstupy (RESET_REQ, START_EN, BTS_IN_EN), **ADC** (napětí f/V) | M4 | MCU stav jen čte a žádá reset, vypnutí nezávisí na SW |
+| proudy (IPROPI), U_bat, G80 (AC signál + DC diagnostika) | **ADC1 / ADC2** | M4 | |
 | 2× ADS8678 | **SPI1** + 2× CS, DMA | M4 | |
 | TIC12400-Q1 | **SPI2** + INT (EXTI) | M4 | |
 | MAX31856 | **SPI3** | M4 | |
@@ -502,7 +990,14 @@ Zásady:
 - [ ] osciloskopem změřit frekvence a průběhy PWM originální ECU – hlavně N146 (nenalezeno ve veřejných zdrojích), ověřit N108 ~45 Hz, N75/N18 ~300 Hz,
 - [ ] ověřit typ turba (VNT / wastegate) → frekvence N75,
 - [ ] ověřit přítomnost a zapojení N239 (klapka sání) na konkrétním motoru,
-- [ ] ověřit buzení a výstup G149 (frekvence, amplituda, zapojení cívek),
+- [ ] navrhnout obvod frekvenční metody G149 a ověřit rozsah frekvence v celém rozsahu polohy, teplotní závislost a odolnost proti rušení od vstřiků (zapojení cívek a průběhy originální ECU viz [Podobne_projekty_a_zdroje.md](./Podobne_projekty_a_zdroje.md), kap. 2.4),
+- [ ] ověřit přesnost IPROPI (N146) a minimální měřitelnou střídu,
+- [ ] G80 na originální ECU: změřit napětí na snímači (→ předproud), osciloskopem tvar a amplitudu impulzu při volnoběhu i 1500 ot/min, ověřit zapojení pinů a stínění; podle toho zvolit R_bias a zisk zesilovače,
+- [ ] ověřit, zda originální ECU používá G80 k rozlišení fáze (válec 3) a jak se odvozuje fáze bez G80,
+- [ ] ověřit pin COMP1_INP pro G80 (bez kolize s FMC) a vnitřní propojení COMP1 → TIM5 / DAC1_CH1 → COMP1_INM v RM0399,
+- [ ] zvolit režim MAX9924 (adaptivní / externí práh) podle amplitudy G28 při startu,
+- [ ] HW přetočení (kap. 3.5): podle počtu zubů G28 dopočítat R1 · C1 a C2 LM2917-N a dělič prahu, ověřit dobu odezvy f/V při odlehčení generátoru, průběh napětí 5V větve při studeném startu (napájení step-up +12 V → R_Z → V_Z), typ výstupu MAX9924 (pull-up),
+- [ ] ověřit v datasheetu DRV8873S-Q1 mez OCP, dobu reakce a chování nFAULT (latch / retry) pro N146,
 - [ ] ověřit typ a počet zubů snímače otáček G28 pro konkrétní motor,
 - [ ] ověřit parametry DRV8873S-Q1 (SPI rámec/mode, IPROPI1/2, open-load, režim nezávislých polomůstků), ADS8678, TIC12400-Q1 v aktuálních datasheetech,
 - [ ] tepelný návrh DRV8873S-Q1 (PowerPAD, měď pod čipem) – hlavně #1 (N146), #3 (ventilátor) a #4 podle použití rezervy,
@@ -513,5 +1008,5 @@ Zásady:
 - [ ] ověřit provoz DSI 1 lane v RGB565 (šířka pásma) a inicializaci TC358762 / ATtiny,
 - [ ] KSZ8863RLL: strap piny (RMII, REF_CLK, management SPI/I2C/SMI), úprava ETH driveru na pevný link portu 3,
 - [ ] velikost SDRAM,
-- [ ] protokol RS485 (Modbus RTU?) a zda izolovat,
+- [ ] RS485 Modbus RTU: propojit A–Y a B–Z ADM2587E (half-duplex), rychlost a formát dohodnout s nadřazeným systémem; ověřit odběr ADM3055E / ADM2587E z 5 V / 3,3 V,
 - [ ] definovat strukturu sdílených dat M7 ↔ M4 a timeouty.

@@ -1081,7 +1081,7 @@
 			(symbol "DRV8873HPWPRQ1_0_1"
 				(polyline
 					(pts
-						(xy -20.32 25.4) (xy -20.32 -25.4)
+						(xy -20.32 24.13) (xy -20.32 -25.4)
 					)
 					(stroke
 						(width 0.2032)
@@ -1093,7 +1093,7 @@
 				)
 				(polyline
 					(pts
-						(xy -20.32 -25.4) (xy 20.32 -25.4)
+						(xy -20.32 -25.4) (xy 2.54 -25.4)
 					)
 					(stroke
 						(width 0.2032)
@@ -1105,7 +1105,7 @@
 				)
 				(polyline
 					(pts
-						(xy 20.32 25.4) (xy -20.32 25.4)
+						(xy 2.54 24.13) (xy -20.32 24.13)
 					)
 					(stroke
 						(width 0.2032)
@@ -1117,7 +1117,7 @@
 				)
 				(polyline
 					(pts
-						(xy 20.32 -25.4) (xy 20.32 25.4)
+						(xy 2.54 -25.4) (xy 2.54 24.13)
 					)
 					(stroke
 						(width 0.2032)
@@ -1128,7 +1128,7 @@
 					)
 				)
 				(pin power_in line
-					(at -25.4 20.32 0)
+					(at -25.4 21.59 0)
 					(length 5.08)
 					(name "DVDD"
 						(effects
@@ -1145,26 +1145,8 @@
 						)
 					)
 				)
-				(pin open_collector line
-					(at -25.4 -7.62 0)
-					(length 5.08)
-					(name "FAULT_N"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin output line
-					(at -25.4 -12.7 0)
+					(at -25.4 -15.24 0)
 					(length 5.08)
 					(name "SDO_MODE"
 						(effects
@@ -1182,7 +1164,7 @@
 					)
 				)
 				(pin input line
-					(at -25.4 -15.24 0)
+					(at -25.4 -17.78 0)
 					(length 5.08)
 					(name "SDI_SR"
 						(effects
@@ -1200,43 +1182,7 @@
 					)
 				)
 				(pin input line
-					(at -25.4 -17.78 0)
-					(length 5.08)
-					(name "SCLK_ITRIP_N"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -25.4 -20.32 0)
-					(length 5.08)
-					(name "SCS_OL_N"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -25.4 5.08 0)
+					(at -25.4 2.54 0)
 					(length 5.08)
 					(name "EN_IN1"
 						(effects
@@ -1254,7 +1200,7 @@
 					)
 				)
 				(pin input line
-					(at -25.4 2.54 0)
+					(at -25.4 0 0)
 					(length 5.08)
 					(name "PH_IN2"
 						(effects
@@ -1272,7 +1218,7 @@
 					)
 				)
 				(pin input line
-					(at -25.4 -2.54 0)
+					(at -25.4 -5.08 0)
 					(length 5.08)
 					(name "DISABLE"
 						(effects
@@ -1290,7 +1236,7 @@
 					)
 				)
 				(pin unspecified line
-					(at 25.4 -12.7 180)
+					(at 7.62 -12.7 180)
 					(length 5.08)
 					(name "IPROPI1"
 						(effects
@@ -1307,26 +1253,8 @@
 						)
 					)
 				)
-				(pin input line
-					(at -25.4 0 0)
-					(length 5.08)
-					(name "SLEEP_N"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin unspecified line
-					(at 25.4 -15.24 180)
+					(at 7.62 -15.24 180)
 					(length 5.08)
 					(name "IPROPI2"
 						(effects
@@ -1344,7 +1272,7 @@
 					)
 				)
 				(pin power_in line
-					(at 25.4 20.32 180)
+					(at 7.62 20.32 180)
 					(length 5.08)
 					(name "VM"
 						(effects
@@ -1362,7 +1290,7 @@
 					)
 				)
 				(pin output line
-					(at 25.4 2.54 180)
+					(at 7.62 2.54 180)
 					(length 5.08)
 					(name "OUT2"
 						(effects
@@ -1380,7 +1308,7 @@
 					)
 				)
 				(pin output line
-					(at 25.4 0 180)
+					(at 7.62 0 180)
 					(length 5.08)
 					(name "OUT2"
 						(effects
@@ -1398,7 +1326,7 @@
 					)
 				)
 				(pin unspecified line
-					(at 25.4 -5.08 180)
+					(at 7.62 -5.08 180)
 					(length 5.08)
 					(name "SRC"
 						(effects
@@ -1416,7 +1344,7 @@
 					)
 				)
 				(pin unspecified line
-					(at 25.4 -7.62 180)
+					(at 7.62 -7.62 180)
 					(length 5.08)
 					(name "SRC"
 						(effects
@@ -1434,7 +1362,7 @@
 					)
 				)
 				(pin output line
-					(at 25.4 12.7 180)
+					(at 7.62 12.7 180)
 					(length 5.08)
 					(name "OUT1"
 						(effects
@@ -1452,7 +1380,7 @@
 					)
 				)
 				(pin output line
-					(at 25.4 10.16 180)
+					(at 7.62 10.16 180)
 					(length 5.08)
 					(name "OUT1"
 						(effects
@@ -1470,7 +1398,7 @@
 					)
 				)
 				(pin power_in line
-					(at 25.4 17.78 180)
+					(at 7.62 17.78 180)
 					(length 5.08)
 					(name "VM"
 						(effects
@@ -1488,7 +1416,7 @@
 					)
 				)
 				(pin power_in line
-					(at -25.4 15.24 0)
+					(at -25.4 16.51 0)
 					(length 5.08)
 					(name "VCP"
 						(effects
@@ -1506,7 +1434,7 @@
 					)
 				)
 				(pin power_in line
-					(at -25.4 12.7 0)
+					(at -25.4 13.97 0)
 					(length 5.08)
 					(name "CPH"
 						(effects
@@ -1524,7 +1452,7 @@
 					)
 				)
 				(pin power_in line
-					(at -25.4 10.16 0)
+					(at -25.4 6.35 0)
 					(length 5.08)
 					(name "CPL"
 						(effects
@@ -1542,7 +1470,7 @@
 					)
 				)
 				(pin power_in line
-					(at 25.4 -22.86 180)
+					(at 7.62 -22.86 180)
 					(length 5.08)
 					(name "GND"
 						(effects
@@ -1560,7 +1488,7 @@
 					)
 				)
 				(pin power_in line
-					(at 25.4 -20.32 180)
+					(at 7.62 -20.32 180)
 					(length 5.08)
 					(name "PPAD"
 						(effects
@@ -1570,6 +1498,80 @@
 						)
 					)
 					(number "25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "DRV8873HPWPRQ1_1_1"
+				(pin open_collector line
+					(at -25.4 -10.16 0)
+					(length 5.08)
+					(name "~{FAULT}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -25.4 -20.32 0)
+					(length 5.08)
+					(name "SCLK_~{ITRIP}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -25.4 -22.86 0)
+					(length 5.08)
+					(name "~{SCS_OL}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -25.4 -2.54 0)
+					(length 5.08)
+					(name "~{SLEEP}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7773,7 +7775,7 @@
 	)
 	(symbol
 		(lib_id "MojeVeci:DRV8873HPWPRQ1")
-		(at 59.69 135.89 0)
+		(at 52.07 134.62 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -7784,7 +7786,7 @@
 		(dnp no)
 		(uuid "2d4f4d3b-e0c4-44dd-ae28-153b01706603")
 		(property "Reference" "U22"
-			(at 60.198 106.172 0)
+			(at 60.198 105.918 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7794,7 +7796,7 @@
 			)
 		)
 		(property "Value" "DRV8873SPWPRQ1"
-			(at 60.96 108.712 0)
+			(at 61.214 108.712 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7804,7 +7806,7 @@
 			)
 		)
 		(property "Footprint" "PWP0024J_N"
-			(at 52.07 135.89 0)
+			(at 44.45 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7816,7 +7818,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/drv8873-q1"
-			(at 52.07 135.89 0)
+			(at 44.45 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7828,7 +7830,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 59.69 135.89 0)
+			(at 52.07 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8002,7 +8004,7 @@
 	)
 	(symbol
 		(lib_id "MojeVeci:DRV8873HPWPRQ1")
-		(at 236.22 44.45 0)
+		(at 243.84 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8012,7 +8014,7 @@
 		(dnp no)
 		(uuid "3068fca9-e85b-4bcb-9a33-2ef3d67b222c")
 		(property "Reference" "U26"
-			(at 235.712 14.732 0)
+			(at 234.442 14.986 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8022,7 +8024,7 @@
 			)
 		)
 		(property "Value" "DRV8873SPWPRQ1"
-			(at 234.95 17.272 0)
+			(at 234.188 17.526 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8032,7 +8034,7 @@
 			)
 		)
 		(property "Footprint" "PWP0024J_N"
-			(at 243.84 44.45 0)
+			(at 251.46 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8044,7 +8046,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/drv8873-q1"
-			(at 243.84 44.45 0)
+			(at 251.46 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8056,7 +8058,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 44.45 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9583,7 +9585,7 @@
 	)
 	(symbol
 		(lib_id "MojeVeci:DRV8873HPWPRQ1")
-		(at 57.15 48.26 0)
+		(at 49.53 46.99 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -9594,7 +9596,7 @@
 		(dnp no)
 		(uuid "6b0d8b7d-1a9a-4808-b99a-86ee6ae3e367")
 		(property "Reference" "U18"
-			(at 57.658 18.542 0)
+			(at 58.42 18.796 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9604,7 +9606,7 @@
 			)
 		)
 		(property "Value" "DRV8873SPWPRQ1"
-			(at 58.42 21.082 0)
+			(at 58.928 21.336 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9614,7 +9616,7 @@
 			)
 		)
 		(property "Footprint" "PWP0024J_N"
-			(at 49.53 48.26 0)
+			(at 41.91 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9626,7 +9628,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/drv8873-q1"
-			(at 49.53 48.26 0)
+			(at 41.91 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9638,7 +9640,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 57.15 48.26 0)
+			(at 49.53 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11599,7 +11601,7 @@
 	)
 	(symbol
 		(lib_id "MojeVeci:DRV8873HPWPRQ1")
-		(at 236.22 121.92 0)
+		(at 243.84 120.65 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11609,7 +11611,7 @@
 		(dnp no)
 		(uuid "a79799dd-4082-4d7b-a6ad-6e529da5dcbc")
 		(property "Reference" "U27"
-			(at 235.712 92.202 0)
+			(at 234.442 91.948 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11619,7 +11621,7 @@
 			)
 		)
 		(property "Value" "DRV8873SPWPRQ1"
-			(at 234.95 94.742 0)
+			(at 234.95 94.488 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11629,7 +11631,7 @@
 			)
 		)
 		(property "Footprint" "PWP0024J_N"
-			(at 243.84 121.92 0)
+			(at 251.46 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11641,7 +11643,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/drv8873-q1"
-			(at 243.84 121.92 0)
+			(at 251.46 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11653,7 +11655,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 121.92 0)
+			(at 243.84 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
