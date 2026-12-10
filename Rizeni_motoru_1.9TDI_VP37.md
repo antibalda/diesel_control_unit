@@ -68,7 +68,7 @@ Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetoče
 | Snímač | Popis | Princip | Zpracování |
 |---|---|---|---|
 | **G149** | poloha regulátoru množství (v čerpadle) | polodiferenciální snímač se zkratovým kroužkem (HDK), 2 cívky | **frekvenční metoda** (princip LVDT) – poloha → frekvence → TIM capture |
-| **G80** | snímač zdvihu jehly (vstřikovač 3. válce) | indukční (cívka s předproudem, 80–120 Ω) | vlastní obvod: DC předproud + AC zesilovač + komparátor s adaptivním prahem → capture (viz 3.4); slouží pro regulaci předvstřiku (N108) |
+| **G80** | snímač zdvihu jehly (vstřikovač 3. válce) | indukční (cívka s předproudem, 80–120 Ω) | vlastní obvod: proudový zdroj ~21 mA (OZ + NPN) + AC zesilovač + komparátor s adaptivním prahem → capture (viz 3.4); slouží pro regulaci předvstřiku (N108) |
 | **G28** | otáčky motoru (jediný snímač otáček) | indukční (VR) | VR obvod s adaptivním prahem **MAX9924** (1 kanál) → capture + **HW ochrana proti přetočení** (kap. 3.5) |
 | **EGT** | teplota výfukových plynů | termočlánek K | **MAX31856** (SPI) |
 
@@ -90,62 +90,74 @@ Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetoče
 
 ### 3.4 Snímač zdvihu jehly G80 – vyhodnocovací obvod
 
-**Princip:** cívka s jádrem v držáku vstřikovače 3. válce. Cívkou teče stejnosměrný předproud, který vytváří magnetické pole. Pohyb jehly mění magnetický tok a indukuje napětí **úměrné rychlosti jehly**. Otevření jehly dá kladný impulz, zavření záporný. **Počátek vstřiku (SOI)** = náběžná hrana prvního impulzu.
+**Princip:** cívka s jádrem v držáku vstřikovače 3. válce. Cívkou teče stejnosměrný předproud, který vytváří magnetické pole. Pohyb jehly mění magnetický tok a indukuje napětí **úměrné rychlosti jehly** a **úměrné předproudu**. Otevření jehly dá kladný impulz, zavření záporný (polarita podle zapojení vodičů). **Počátek vstřiku (SOI)** = náběžná hrana prvního impulzu. Snímač je v **dvoupružinovém držáku** – otevření má dvě fáze (malý předzdvih, pak plný zdvih 0,2–0,4 mm), SOI je začátek **první (menší) vlny**.
 
 | Parametr | Hodnota | Zdroj / pozn. |
 |---|---|---|
 | odpor cívky | **80–120 Ω** (za tepla až +20 Ω) | servisní dokumentace VW / Audi |
-| předproud z ECU | neznámý, napájení přes pull-up (~5 V) | fórum – **změřit na originální ECU** (napětí na G80 / odpor) |
-| amplituda signálu | neznámá (řádově desítky–stovky mV) | **změřit osciloskopem** |
+| předproud z ECU | **~30 mA** (Bosch); na konektoru ~3,2 V při zapnutém zapalování (≈ 30 mA · ~105 Ω) | Bosch – kapitola o vstřikovačích, Springer [978-3-322-99413-4_23](https://link.springer.com/content/pdf/10.1007/978-3-322-99413-4_23.pdf); P1247 (go-parts.com) – **ověřit měřením na originální ECU** |
+| předproud v naší ECU | **~21 mA** (proudový zdroj z +5 V, víc nedovolí rezerva napětí) | amplituda ~70 % originálu |
+| amplituda signálu | neznámá (řádově stovky mV při ~30 mA) | **změřit osciloskopem** |
 | četnost impulzů | 1× za 2 otáčky (jen válec 3) → 12,5 Hz při 1500 ot/min | |
 | časové rozlišení | 1° KH = 111 µs při 1500 ot/min | cíl přesnosti SOI ~0,5° ≈ 55 µs |
 
 Motor s VP37 nemá snímač vačkového hřídele – G80 slouží v originální ECU i k **rozlišení fáze (válec 3)**. Ověřit, jestli to platí i pro náš motor a G28.
 
-**Zapojení (orientační):**
+**Zapojení (list `needle.kicad_sch`, U15 = OPA4388):**
 
 ```
- +5V_SENS ── R_bias (ověřit, výchozí 1 kΩ / 0,25 W) ──┬────────────── G80 pin 1 ─┐
-                                                     │                          cívka 80–120 Ω
- SGND (v ECU, ne kostra motoru) ─────────────────────┼────────────── G80 pin 2 ─┘  (stíněný kabel,
-                                                     │                             stínění na SGND jen v ECU)
-              u konektoru: R 1 kΩ + TVS/ESD + C 1–4,7 nF
-                                                     │
-                         ┌───────────────────────────┼──────────────────────────────┐
-                         │ DC větev                  │ AC větev                     │
-                         │ dělič + RC 1 kHz → ADC    │ C 1 µF (HP ~10–20 Hz)        │
-                         │ (diagnostika)             │ → OZ ×10…×50, bias 1,65 V    │
-                         │                           │   (zisk volitelný rezistory) │
-                         │                           │ → DP 2. řádu ~5 kHz          │
-                         │                           ├──────────► ADC (100 kSPS, v okně)
-                         │                           └──────────► COMP1 (+) ; COMP1 (−) ← DAC1 CH1 (práh, interně)
-                                                                      │
-                                                                      └──► TIM5 CH1 capture → čas SOI
+ +5V ─ FB13 ─ R110 33 Ω (THT 0414, 1 W) ─┬─────────────── J37.1 ─┐
+                       C89 100 µF (≥16 V) + C160 100 nF          cívka G80 80–140 Ω
+                           GNDA   (RC ~48 Hz: filtr +5V          (plovoucí, oba vodiče do ECU,
+                                   + omezení proudu při zkratu)   stíněný kabel, stínění na GNDA jen v ECU)
+                                                       J37.2 ─┘
+                                                         │   volitelně: TVS SMAJ15A na GNDA (i u J37.1), R_damp J37.1–J37.2 (DNP)
+                     C88 100 nF/50 V ◄─────────────────────┤
+                      │                                    C
+ Vref ─ R202 68k ─┬─ U15D + (12)       U15D out (14) ─ R199 1k ─ B   Q5 BCX56 (SOT-89)
+     R203 10k ────┤  C161 1 µF         │                   E
+        GNDA      GNDA               C159 1 nF             ├── R200 10 Ω 1 % ── GNDA
+                                       │                   │
+                              U15D − (13) ── R201 1k ──────┘
+                      │
+                      └─ R197 100k k Vref, R198 10k → U15A (+), zisk 1 + R111/R112 (výchozí ×2)
+                         → U15C Sallen-Key DP (R190/R191 10k, C155 2,2 nF / C156 1 nF → ~10,7 kHz) → R194 100 Ω + C157 2,2 nF
+                         → G80_ADC → PB0 (sdílený analogový pin): COMP1_INP1 (+), COMP1 (−) ← DAC1 CH1 (práh)
+                                                                 a ADC12_INP9 (záznam v okně, DMA)
+                                                                └──► TIM2 CH2 capture (stejný timer jako G28 na CH1) → čas SOI
 ```
 
-- **R_bias z referenčního 5 V** (stejného jako napájení snímačů) – předproud nezávislý na napětí baterie. Pokud se ukáže, že originální ECU používá definovaný proudový zdroj, nahradit R_bias zdrojem proudu (např. referencí + tranzistorem).
-- **AC vazba** odstraní stejnosměrné napětí I·R na cívce (mění se s teplotou), **OZ** rail-to-rail pro 3,3 V, automotive (např. OPA2376-Q1 / TLV9062-Q1), druhý OZ ve stejném pouzdře na dolní propust.
-- **Ochrana vstupu:** sériový odpor + TVS u konektoru, OZ za AC vazbou chránit diodami k napájení (zkrat kabelu na 12 V).
-- **Zpoždění filtru** (desítky µs) je konstantní → kompenzovat v SW kalibrací.
+**Proudový zdroj (U15D + Q5):**
 
-**Vyhodnocení (SW, M4):**
+- I = V_set / R200 = 0,21 V / 10 Ω ≈ **21 mA**. V_set je dělič R202/R203 z Vref (1,65 V) s filtrem C161 1 µF (~18 Hz). Šum V_set se na kolektor přenáší se ziskem R_cívky / R200 ≈ 8–14, proto musí být V_set dobře filtrované.
+- Nízké V_set (0,2 V) šetří napětí – OPA4388 (zero-drift, offset jednotky µV) to umožní.
+- **Rezerva napětí** na kolektoru (5 V − R110·I − R_cívky·I − V_set − 0,3 V): 2,1 V (80 Ω) … 0,8 V (140 Ω, horká cívka); při +5V −5 % min. 0,6 V. Omezuje jen impulz směrem dolů (k saturaci Q5). Vyhodnocuje se jen **otevření** jehly, a to má jít nahoru – tam omezení není (kolektor může jít nad +5V). Napájení z vyššího napětí (např. 9V LDO, 30 mA) by dalo jen ~+43 % amplitudy – není potřeba.
+- Signál se odebírá z **kolektoru (J37.2)** – proudový zdroj cívku nezatěžuje, na vstup jde celé indukované napětí. Vodiče zapojit tak, aby **otevření jehly dalo na J37.2 kladný impulz**. Polaritu ověřit osciloskopem, případně prohodit vodiče (záložně lze v SW obrátit polaritu COMP1 a dát práh DAC pod Vref).
+- **R110 + C89** filtrují +5V (zvlnění horního konce cívky jde na kolektor 1 : 1; 100 µF → ~48 Hz, 470 µF → ~10 Hz) a omezují proud při zkratu J37.1 na zem (152 mA, 0,76 W → R110 THT 0414 s výkonem **1 W**). C89 dimenzovat na ≥16 V (zkrat J37.1 na Vbat).
+- **Q5 BCX56** (SOT-89): běžně ~50 mW, při zkratu J37.2 na Vbat ~0,3 W (proud drží zdroj) – SOT-23 (BC817) by nestačil. Na DPS dát pod kolektor měděnou plošku.
+- **Smyčka:** R199 1k do báze + C159 1 nF z výstupu na (−) + R201 1k z emitoru = integrační kompenzace (~160 kHz). Při přerušení cívky se výstup OZ saturuje, proud bází je omezen R199 (~2 mA).
+- **R_damp (DNP):** indukčnost cívky s kapacitou kabelu a TVS tvoří rezonanční obvod, který proudový zdroj netlumí. Pokud osciloskop ukáže zákmity, osadit ~2,2 kΩ (odebere ~1 mA, signál zeslabí o ~5 %).
+- Zkrat J37.1 na Vbat by přes R110 tlačil proud do +5V. Volitelně Schottky (BAT54) v sérii za R110 – ubere 0,3 V rezervy.
 
-1. **Úhlové okno** – COMP1 a capture povolit jen v okně kolem očekávaného SOI válce 3 (z G28 a požadavku N108, např. −15° až +30° vůči HÚ). Rušení mimo okno se ignoruje.
-2. **Adaptivní práh** – DAC nastaví práh na ~30–50 % špičky posledních N impulzů (špička z ADC v okně), s minimální hodnotou nad šumem.
-3. **SOI** = čas z TIM5 capture → úhel interpolací z G28, minus kalibrované zpoždění filtru.
-4. **ADC záznam v okně** (DMA) – kontrola tvaru impulzu (kladný → záporný), diagnostika, ladění; případně přesnější SOI z průběhu.
-5. **Plausibilita** – chybějící impulz v okně nebo SOI mimo rozsah → DTC a **přepnutí N108 do otevřené smyčky** (podle mapy, stejně jako originální ECU).
+**Zesilovač:**
 
-**Diagnostika z DC větve:**
+- **AC vazba** (C88 + R197 → HP ~16 Hz) odstraní stejnosměrné napětí na kolektoru (mění se s teplotou cívky). R198 10k chrání vstup OZ (zkrat kabelu na Vbat).
+- Zisk U15A výchozí ×2, upravit R111 podle naměřené amplitudy.
+- Dolní propust U15C: C155 2n2 / C156 1n → **~10,7 kHz** (Q 0,74, menší zpoždění hrany než 5 kHz; patent US4791809 volí 13 kHz). Kondenzátory C0G.
+- **Zpoždění filtru** (desítky µs) je konstantní v čase → kompenzovat v SW kalibrací (odečítat v čase, ne ve stupních).
 
-| Stav | Napětí na G80 pin 1 |
-|---|---|
-| v pořádku | ≈ 5 V · R_G80 / (R_bias + R_G80) (cca 0,4–0,6 V při 1 kΩ) |
-| přerušení | ≈ 5 V |
-| zkrat na SGND / kostru | ≈ 0 V |
-| zkrat na +12 V | > 5 V (ochrana vstupu) |
+**Vyhodnocení (SW, M4) – otevření jehly (COMP1 → TIM2 CH2) + ADC záznam v okně:**
 
-Ze stejnosměrného napětí lze zároveň odhadnout odpor cívky, a tedy i její teplotu.
+1. **Úhlové okno** – capture TIM2 CH2 povolit jen v okně kolem očekávaného SOI válce 3 (z G28 a požadavku N108, např. −15° až +30° vůči HÚ). Rušení mimo okno se ignoruje (případně blanking COMP1 od timeru – ověřit zdroje v RM0399). Na začátku okna timer spustí ADC záznam (100–200 kSPS, DMA; ~2–4 ms).
+2. **Adaptivní práh (DAC1)** – z ADC záznamu: základní úroveň a šum (σ) z úseku před impulzem, špička **první (menší) vlny** otevření (předzdvih dvoupružinového držáku). Práh pro další cyklus = základní úroveň + max(k·σ, ~30 % špičky první vlny), filtrovat přes několik cyklů, omezit min./max. Zapnout hysterezi COMP1.
+3. **SOI = první capture v okně.** Další hrany v okně (druhá vlna plného zdvihu, zákmity) ignorovat – po prvním zachycení capture zakázat do dalšího okna.
+4. **Zpřesnění z ADC** – od bodu průchodu prahem zpět k základní úrovni (nebo extrapolace náběžné hrany) → odstraní závislost zpoždění průchodu na amplitudě. Capture slouží jako rychlý a robustní údaj, ADC jako korekce.
+5. **Úhel** – G28 (CH1) i G80 (CH2) mají společnou časovou základnu TIM2: úhel_SOI = úhel posledního zubu G28 + (t_G80 − t_zubu − zpoždění) · ω. Zpoždění filtru je konstantní v µs → odečítat v čase; kalibrovat např. porovnáním s originální ECU (VCDS měřicí blok skutečného počátku vstřiku).
+6. **Plausibilita a diagnostika** – stejnosměrná diagnostika snímače se nedělá. Chybějící impulz v okně při běžícím motoru nebo SOI mimo rozsah → DTC a **přepnutí N108 do otevřené smyčky** (podle mapy, stejně jako originální ECU).
+
+**Zavření jehly (EOI) – pro regulaci není potřeba.** Originální ECU používá G80 jen pro počátek vstřiku (regulace N108). Dávka se řídí polohou regulátoru množství (N146 + G149), ne dobou vstřiku. EOI lze volitelně vyhodnotit **jen z ADC záznamu** (záporný impulz – jeho začátek / špička) pro diagnostiku a ladění (doba vstřiku vs. dávka, vadná tryska). Impulz zavření jde na kolektoru dolů, takže ho může omezit saturace Q5 (rezerva 0,6–2,1 V) – začátek impulzu je ale vidět i při omezení. Druhá možnost je po zachycení SOI přepnout polaritu COMP1 a práh DAC pod Vref a zachytit EOI dalším capture – zbytečné, pokud stačí ADC.
+
+**Sdílený pin PB0 (COMP1_INP1 + ADC12_INP9):** obě periferie mohou pin používat současně (každá má vlastní vnitřní analogový přepínač). CubeMX u H7 sdílení analogového pinu nepodporuje (hlásí kolizi, na rozdíl od G4) → pin v CubeMX přiřadit COMP1 a kanál ADC_CHANNEL_9 nastavit ručně v kódu (`HAL_ADC_ConfigChannel`, HAL nastaví i PCSEL). Vzorkovací kondenzátor ADC při každém vzorku krátce zatíží pin → zákmit tlumí C157 2,2 nF (≈ jednotky mV) a hystereze COMP1.
 
 **Proč ne VR obvod (MAX9924):** VR obvod vyhodnocuje průchod nulou za špičkou. U G80 by to odpovídalo maximálnímu zdvihu jehly, ne počátku vstřiku. Jediný kanál MAX9924 navíc patří G28.
 
@@ -929,9 +941,9 @@ Ochrany (vypnutí + DM1):
 | rezerva (DRV8873S-Q1 #4) | **TIM12** CH1–CH2 | M4 | vlastní frekvence |
 | další PWM | TIM3 CH3–CH4 / HRTIM | M4 | frekvenci volit shodnou s timerem |
 | G28 otáčky | **TIM2** CH1 capture (32 bit) ← MAX9924 | M4 | |
-| G80 zdvih jehly | **TIM5** CH1 capture (32 bit) ← **COMP1**, práh z **DAC1** CH1 | M4 | jediný použitelný komparátor (COMP2 koliduje s FMC); výstup COMP1 do TIM5 interně nebo přes pin – ověřit v RM; analogový signál i do ADC2 (záznam v okně) |
+| G80 zdvih jehly | **TIM2** CH2 capture (32 bit, společná časová základna s G28) ← **COMP1** (PB0 = COMP1_INP1), práh z **DAC1** CH1; stejný pin PB0 i **ADC12_INP9** (záznam v okně) | M4 | jediný použitelný komparátor (COMP2 koliduje s FMC); výstup COMP1 do TIM2 interně nebo přes pin – ověřit v RM; sdílení pinu COMP + ADC CubeMX neumí → ADC kanál nastavit ručně |
 | HW ochrana proti přetočení (kap. 3.5) | GPIO vstupy (TRIP, STOPPED), GPIO výstupy (RESET_REQ, START_EN, BTS_IN_EN), **ADC** (napětí f/V) | M4 | MCU stav jen čte a žádá reset, vypnutí nezávisí na SW |
-| proudy (IPROPI), U_bat, G80 (AC signál + DC diagnostika) | **ADC1 / ADC2** | M4 | |
+| proudy (IPROPI), U_bat, G80 (záznam v okně, PB0) | **ADC1 / ADC2** | M4 | |
 | 2× ADS8678 | **SPI1** + 2× CS, DMA | M4 | |
 | TIC12400-Q1 | **SPI2** + INT (EXTI) | M4 | |
 | MAX31856 | **SPI3** | M4 | |
@@ -992,9 +1004,9 @@ Zásady:
 - [ ] ověřit přítomnost a zapojení N239 (klapka sání) na konkrétním motoru,
 - [ ] navrhnout obvod frekvenční metody G149 a ověřit rozsah frekvence v celém rozsahu polohy, teplotní závislost a odolnost proti rušení od vstřiků (zapojení cívek a průběhy originální ECU viz [Podobne_projekty_a_zdroje.md](./Podobne_projekty_a_zdroje.md), kap. 2.4),
 - [ ] ověřit přesnost IPROPI (N146) a minimální měřitelnou střídu,
-- [ ] G80 na originální ECU: změřit napětí na snímači (→ předproud), osciloskopem tvar a amplitudu impulzu při volnoběhu i 1500 ot/min, ověřit zapojení pinů a stínění; podle toho zvolit R_bias a zisk zesilovače,
+- [ ] G80 na originální ECU: změřit napětí na snímači (→ předproud, očekáváno ~30 mA), osciloskopem tvar a amplitudu impulzu (předzdvih + plný zdvih) při volnoběhu i 1500 ot/min, polaritu a stínění; podle toho zvolit R200 (proud), zisk zesilovače (R111) a případně osadit R_damp,
 - [ ] ověřit, zda originální ECU používá G80 k rozlišení fáze (válec 3) a jak se odvozuje fáze bez G80,
-- [ ] ověřit pin COMP1_INP pro G80 (bez kolize s FMC) a vnitřní propojení COMP1 → TIM5 / DAC1_CH1 → COMP1_INM v RM0399,
+- [ ] ověřit v datasheetu PB0 = COMP1_INP1 + ADC12_INP9 (sdílení) a vnitřní propojení COMP1 → TIM2 CH2 / DAC1_CH1 → COMP1_INM v RM0399,
 - [ ] zvolit režim MAX9924 (adaptivní / externí práh) podle amplitudy G28 při startu,
 - [ ] HW přetočení (kap. 3.5): podle počtu zubů G28 dopočítat R1 · C1 a C2 LM2917-N a dělič prahu, ověřit dobu odezvy f/V při odlehčení generátoru, průběh napětí 5V větve při studeném startu (napájení step-up +12 V → R_Z → V_Z), typ výstupu MAX9924 (pull-up),
 - [ ] ověřit v datasheetu DRV8873S-Q1 mez OCP, dobu reakce a chování nFAULT (latch / retry) pro N146,

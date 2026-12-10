@@ -3897,7 +3897,7 @@
 		(uuid "5e0f576f-93f2-45d8-8947-0c1477463e88")
 	)
 	(junction
-		(at 133.35 50.8)
+		(at 133.35 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "63f52222-3966-4cd4-88cc-b92cda44948b")
@@ -3909,7 +3909,19 @@
 		(uuid "665be996-3200-4ebf-9be5-14b31d2fdb25")
 	)
 	(junction
-		(at 146.05 50.8)
+		(at 144.78 45.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "66f3d163-fc29-437d-974e-041b6d5f7ad3")
+	)
+	(junction
+		(at 133.35 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "67321af3-bb38-4e93-86f2-a04b970ada2a")
+	)
+	(junction
+		(at 147.32 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7a1be2ba-249c-4f0b-b389-43c4b841b77e")
@@ -4074,6 +4086,16 @@
 	)
 	(wire
 		(pts
+			(xy 144.78 50.8) (xy 144.78 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "008d0b0e-3e74-44ea-ac1a-d6d5ff6ace34")
+	)
+	(wire
+		(pts
 			(xy 194.31 38.1) (xy 196.85 38.1)
 		)
 		(stroke
@@ -4101,6 +4123,16 @@
 			(type default)
 		)
 		(uuid "056c66c1-1576-4fef-adcb-6218101f408d")
+	)
+	(wire
+		(pts
+			(xy 147.32 55.88) (xy 147.32 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06cc116e-0e9c-4747-bc3b-7be7ba0cd0f6")
 	)
 	(wire
 		(pts
@@ -4134,7 +4166,7 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 50.8) (xy 146.05 50.8)
+			(xy 143.51 55.88) (xy 147.32 55.88)
 		)
 		(stroke
 			(width 0)
@@ -4144,7 +4176,7 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 45.72) (xy 149.86 45.72)
+			(xy 143.51 45.72) (xy 144.78 45.72)
 		)
 		(stroke
 			(width 0)
@@ -4334,16 +4366,6 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 50.8) (xy 151.13 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2b592e1c-d284-4702-8ed4-2e330f981d0c")
-	)
-	(wire
-		(pts
 			(xy 184.15 114.3) (xy 186.69 114.3)
 		)
 		(stroke
@@ -4391,6 +4413,16 @@
 			(type default)
 		)
 		(uuid "325b7c81-a348-49b2-ac94-57f9e7633d35")
+	)
+	(wire
+		(pts
+			(xy 144.78 45.72) (xy 149.86 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34312a7b-5c85-4272-ad07-6537ae242d67")
 	)
 	(wire
 		(pts
@@ -4594,7 +4626,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 41.91) (xy 146.05 41.91)
+			(xy 111.76 41.91) (xy 147.32 41.91)
 		)
 		(stroke
 			(width 0)
@@ -4724,7 +4756,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 41.91) (xy 146.05 50.8)
+			(xy 147.32 41.91) (xy 147.32 50.8)
 		)
 		(stroke
 			(width 0)
@@ -4834,16 +4866,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 38.1) (xy 133.35 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7bcd145f-f89b-4a1b-87e5-108c04f0bd57")
-	)
-	(wire
-		(pts
 			(xy 100.33 66.04) (xy 100.33 85.09)
 		)
 		(stroke
@@ -4884,7 +4906,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 50.8) (xy 135.89 50.8)
+			(xy 133.35 55.88) (xy 135.89 55.88)
 		)
 		(stroke
 			(width 0)
@@ -5154,6 +5176,16 @@
 	)
 	(wire
 		(pts
+			(xy 133.35 50.8) (xy 133.35 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1d02525-d467-4bc1-b7e1-5b4ecd192d92")
+	)
+	(wire
+		(pts
 			(xy 130.81 53.34) (xy 106.68 53.34)
 		)
 		(stroke
@@ -5214,7 +5246,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 50.8) (xy 133.35 119.38)
+			(xy 133.35 38.1) (xy 133.35 50.8)
 		)
 		(stroke
 			(width 0)
@@ -5274,6 +5306,16 @@
 	)
 	(wire
 		(pts
+			(xy 143.51 50.8) (xy 144.78 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7a49c05-72f1-4a3a-a236-cf092f9ad8cf")
+	)
+	(wire
+		(pts
 			(xy 90.17 101.6) (xy 102.87 101.6)
 		)
 		(stroke
@@ -5301,6 +5343,16 @@
 			(type default)
 		)
 		(uuid "ccc99465-d054-4a24-b792-ad1ea1916aec")
+	)
+	(wire
+		(pts
+			(xy 133.35 50.8) (xy 135.89 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cdabcb92-b6a4-45a8-9c85-2ca9fd56e905")
 	)
 	(wire
 		(pts
@@ -5401,6 +5453,16 @@
 			(type default)
 		)
 		(uuid "e5f6e5c8-dd99-41e9-a45c-8e5ba4ab4837")
+	)
+	(wire
+		(pts
+			(xy 147.32 50.8) (xy 151.13 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e877d932-669b-469e-8f82-2f3e4ce7b15d")
 	)
 	(wire
 		(pts
@@ -7774,7 +7836,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 139.7 50.8 90)
+		(at 139.7 55.88 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7784,7 +7846,7 @@
 		(dnp no)
 		(uuid "b635adbb-b54e-4fc3-a64a-638c66ccfb8f")
 		(property "Reference" "C49"
-			(at 139.7 54.356 90)
+			(at 136.144 54.356 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7794,7 +7856,86 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 139.7 56.388 90)
+			(at 143.51 57.658 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 143.51 54.9148 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 139.7 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "7e689a33-5228-4591-8c30-c0b1d7c66e03")
+		)
+		(pin "1"
+			(uuid "bd83a501-2027-4fbe-bdd4-652a8bc7ebca")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/95bb52a0-63ef-48f7-8213-328e0aa44fb3"
+					(reference "C49")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 139.7 50.8 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b9a65277-4e50-467b-8624-a542f63d98c7")
+		(property "Reference" "C162"
+			(at 136.144 49.276 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10n"
+			(at 143.256 52.324 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7837,15 +7978,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "7e689a33-5228-4591-8c30-c0b1d7c66e03")
+			(uuid "066c4a72-abce-4bc1-85aa-ceb1376a4bbf")
 		)
 		(pin "1"
-			(uuid "bd83a501-2027-4fbe-bdd4-652a8bc7ebca")
+			(uuid "c459e344-4dea-4ef5-86de-810aa1d8da37")
 		)
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/95bb52a0-63ef-48f7-8213-328e0aa44fb3"
-					(reference "C49")
+					(reference "C162")
 					(unit 1)
 				)
 			)
