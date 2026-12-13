@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "8140be1e-46ea-4a6b-aa96-cc57a2587ba2")
 	(paper "A4")
+	(title_block
+		(title "Thermocoupler vstupy")
+		(date "2026-12-10")
+		(rev "V1.0")
+	)
 	(lib_symbols
 		(symbol "Device:C"
 			(pin_numbers
@@ -1784,7 +1789,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:+3.3V"
+		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1809,7 +1814,7 @@
 					)
 				)
 			)
-			(property "Value" "+3.3V"
+			(property "Value" "+3V3"
 				(at 0 3.556 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1841,7 +1846,7 @@
 					)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1863,7 +1868,7 @@
 					)
 				)
 			)
-			(symbol "+3.3V_0_1"
+			(symbol "+3V3_0_1"
 				(polyline
 					(pts
 						(xy -0.762 1.27) (xy 0 2.54)
@@ -1901,7 +1906,7 @@
 					)
 				)
 			)
-			(symbol "+3.3V_1_1"
+			(symbol "+3V3_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -4331,7 +4336,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
+		(lib_id "power:+3V3")
 		(at 111.76 137.16 0)
 		(unit 1)
 		(body_style 1)
@@ -4341,8 +4346,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "11291d10-b30d-4333-9214-027061dd9fde")
-		(property "Reference" "#PWR0248"
+		(uuid "10fdbf2e-db5f-4fe9-bf8c-2c96536739ce")
+		(property "Reference" "#PWR0243"
 			(at 111.76 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -4353,7 +4358,7 @@
 				)
 			)
 		)
-		(property "Value" "+3.3V"
+		(property "Value" "+3V3"
 			(at 111.76 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4385,7 +4390,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 111.76 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -4397,12 +4402,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6967d167-5fb3-48fb-97cf-f18c0bf17e98")
+			(uuid "b5c54c47-4a58-4239-86a0-10fa6d820682")
 		)
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/1185f1b3-9194-408d-a287-da9dd8230cc2"
-					(reference "#PWR0248")
+					(reference "#PWR0243")
 					(unit 1)
 				)
 			)
@@ -4837,84 +4842,6 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/1185f1b3-9194-408d-a287-da9dd8230cc2"
 					(reference "R150")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 109.22 77.47 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1bd1c45f-67a6-4af1-9242-a8d0150ad0c6")
-		(property "Reference" "#PWR0243"
-			(at 109.22 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 109.22 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 109.22 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 109.22 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 109.22 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "78697633-adab-4276-b217-3726208b72d8")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/1185f1b3-9194-408d-a287-da9dd8230cc2"
-					(reference "#PWR0243")
 					(unit 1)
 				)
 			)
@@ -6182,7 +6109,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
+		(lib_id "power:+3V3")
 		(at 107.95 21.59 0)
 		(unit 1)
 		(body_style 1)
@@ -6192,8 +6119,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "4f673250-196a-49be-8041-58b4d0afe5f7")
-		(property "Reference" "#PWR0234"
+		(uuid "4cfe7817-058b-4dc8-b8b8-d88496908e62")
+		(property "Reference" "#PWR0248"
 			(at 107.95 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -6204,7 +6131,7 @@
 				)
 			)
 		)
-		(property "Value" "+3.3V"
+		(property "Value" "+3V3"
 			(at 107.95 16.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6236,7 +6163,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 107.95 21.59 0)
 			(hide yes)
 			(show_name no)
@@ -6248,12 +6175,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "60113227-4a69-4c03-8be4-59ed8a1da64f")
+			(uuid "3ecb6c39-a2ad-4530-a67f-f8c385bb5a55")
 		)
 		(instances
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/1185f1b3-9194-408d-a287-da9dd8230cc2"
-					(reference "#PWR0234")
+					(reference "#PWR0248")
 					(unit 1)
 				)
 			)
@@ -6878,6 +6805,84 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/1185f1b3-9194-408d-a287-da9dd8230cc2"
 					(reference "#PWR0237")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 109.22 77.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "622dd9a8-da8d-4220-a0b3-a5dfbf8dbc6e")
+		(property "Reference" "#PWR0234"
+			(at 109.22 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 109.22 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 109.22 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4ac6538c-71f0-4797-800c-940305949a5e")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/1185f1b3-9194-408d-a287-da9dd8230cc2"
+					(reference "#PWR0234")
 					(unit 1)
 				)
 			)

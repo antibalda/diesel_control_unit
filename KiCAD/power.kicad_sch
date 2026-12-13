@@ -2684,6 +2684,12 @@
 		(uuid "0810bbf8-a431-48f2-8135-a52f89c3bbde")
 	)
 	(junction
+		(at 25.4 25.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "09fcf24f-8105-4cf7-836e-75f01d5955d8")
+	)
+	(junction
 		(at 22.86 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2754,12 +2760,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2986936f-e774-4978-b152-0710bb2bc4f5")
-	)
-	(junction
-		(at 25.4 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "299ebdb6-9d59-4fc8-a169-ae43da833702")
 	)
 	(junction
 		(at 48.26 60.96)
@@ -3140,6 +3140,12 @@
 		(uuid "deaef6a4-563a-415e-bea7-540dae484751")
 	)
 	(junction
+		(at 25.4 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e4b4d90d-68aa-44e3-8b85-05e8838a97be")
+	)
+	(junction
 		(at 88.9 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3162,12 +3168,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f770a12e-b75c-4630-87a0-730c34b19777")
-	)
-	(junction
-		(at 25.4 25.4)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f831b2b4-e7e7-4f26-899b-00f69117e711")
 	)
 	(junction
 		(at 55.88 25.4)
@@ -3299,6 +3299,16 @@
 	)
 	(wire
 		(pts
+			(xy 21.59 25.4) (xy 25.4 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05a3a410-062d-4657-b45f-fd4f4735db74")
+	)
+	(wire
+		(pts
 			(xy 66.04 40.64) (xy 71.12 40.64)
 		)
 		(stroke
@@ -3316,16 +3326,6 @@
 			(type default)
 		)
 		(uuid "06e2ae4d-c711-4edd-ae8d-960e9e304259")
-	)
-	(wire
-		(pts
-			(xy 21.59 25.4) (xy 25.4 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "071300e9-64c5-4648-967f-3b105c6bfdd1")
 	)
 	(wire
 		(pts
@@ -3659,16 +3659,6 @@
 	)
 	(wire
 		(pts
-			(xy 21.59 40.64) (xy 25.4 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26fb6b07-1cb6-4e5c-bf3c-478dba6092a9")
-	)
-	(wire
-		(pts
 			(xy 45.72 25.4) (xy 45.72 29.21)
 		)
 		(stroke
@@ -3906,6 +3896,16 @@
 			(type default)
 		)
 		(uuid "36e085af-e1ef-4a0d-b126-dd1ac7bbf331")
+	)
+	(wire
+		(pts
+			(xy 21.59 40.64) (xy 25.4 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "382ecd0d-74ea-4d20-86f9-dd4616d8e777")
 	)
 	(wire
 		(pts
@@ -11304,10 +11304,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "275bebfb-cc14-4d33-ba9d-1c8bc570cf24")
+			(uuid "275bebfb-cc14-4d33-ba9d-1c8bc570cf25")
 		)
 		(pin "2"
-			(uuid "01b7d505-c293-443e-8c65-21921a5e19c5")
+			(uuid "01b7d505-c293-443e-8c65-21921a5e19c6")
 		)
 		(instances
 			(project "diesel_unit"
@@ -12111,7 +12111,7 @@
 	)
 	(symbol
 		(lib_id "MojeVeci:DG88-4P")
-		(at 19.05 25.4 0)
+		(at 19.05 40.64 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -12122,106 +12122,6 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fa15b616-57af-4008-b49a-1bc3c2c051ec")
-		(property "Reference" "X3"
-			(at 17.78 21.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.778 1.5113)
-				)
-			)
-		)
-		(property "Value" ""
-			(at 19.05 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "moje_veci:DG88-4P"
-			(at 19.05 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 19.05 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 19.05 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "11"
-			(uuid "b58d2e98-5163-48fd-8bcf-866dbac05c5c")
-		)
-		(pin "22"
-			(uuid "57fcd118-a26d-44ea-a323-e679564b29af")
-		)
-		(pin "33"
-			(uuid "b874b7ff-b57f-4fff-9b24-f61c9bc4b043")
-		)
-		(pin "4"
-			(uuid "f47f0add-189a-49a1-9e02-c9100581f952")
-		)
-		(pin "44"
-			(uuid "777a1006-a393-4891-80ee-dc2812d2dcee")
-		)
-		(pin "1"
-			(uuid "4c1a97b9-e369-4607-b4d9-34b31b4ee3a4")
-		)
-		(pin "3"
-			(uuid "06eb400f-18a5-42a3-b3eb-eee78bdb59a2")
-		)
-		(pin "2"
-			(uuid "f242167a-169b-4e03-abd7-90372964da78")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/073a3b50-0262-4605-a096-937ae9053977"
-					(reference "X3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "MojeVeci:DG88-4P")
-		(at 19.05 40.64 0)
-		(mirror y)
-		(unit 2)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "fa15b616-57af-4008-b49a-1bc3c2c051ed")
 		(property "Reference" "X3"
 			(at 17.78 36.83 0)
 			(show_name no)
@@ -12267,6 +12167,106 @@
 		)
 		(property "Description" ""
 			(at 19.05 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "11"
+			(uuid "b58d2e98-5163-48fd-8bcf-866dbac05c5c")
+		)
+		(pin "22"
+			(uuid "57fcd118-a26d-44ea-a323-e679564b29af")
+		)
+		(pin "33"
+			(uuid "b874b7ff-b57f-4fff-9b24-f61c9bc4b043")
+		)
+		(pin "4"
+			(uuid "f47f0add-189a-49a1-9e02-c9100581f952")
+		)
+		(pin "44"
+			(uuid "777a1006-a393-4891-80ee-dc2812d2dcee")
+		)
+		(pin "1"
+			(uuid "4c1a97b9-e369-4607-b4d9-34b31b4ee3a4")
+		)
+		(pin "3"
+			(uuid "06eb400f-18a5-42a3-b3eb-eee78bdb59a2")
+		)
+		(pin "2"
+			(uuid "f242167a-169b-4e03-abd7-90372964da78")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/073a3b50-0262-4605-a096-937ae9053977"
+					(reference "X3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "MojeVeci:DG88-4P")
+		(at 19.05 25.4 0)
+		(mirror y)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fa15b616-57af-4008-b49a-1bc3c2c051ed")
+		(property "Reference" "X3"
+			(at 17.78 21.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 19.05 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "moje_veci:DG88-4P"
+			(at 19.05 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 19.05 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 19.05 25.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

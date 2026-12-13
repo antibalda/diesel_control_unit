@@ -10,7 +10,7 @@
 		(rev "V1.0")
 	)
 	(lib_symbols)
-	(text "Jehla G80"
+	(text "Vstup jehly G80"
 		(exclude_from_sim no)
 		(at 180.848 120.142 0)
 		(effects
@@ -94,18 +94,6 @@
 		)
 		(uuid "83db0ea4-5183-44d0-9d0e-0162bc5b7331")
 	)
-	(text "Relé výstupy"
-		(exclude_from_sim no)
-		(at 241.808 102.616 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-				(thickness 0.508)
-				(bold yes)
-			)
-		)
-		(uuid "93b52c7b-1199-474f-b2f3-67f0e2d1bd90")
-	)
 	(text "Procesor"
 		(exclude_from_sim no)
 		(at 76.962 68.58 0)
@@ -153,6 +141,18 @@
 			)
 		)
 		(uuid "d5445c81-ac9d-4f77-8610-bde76eb8b740")
+	)
+	(text "IC vstřiků : PT2001"
+		(exclude_from_sim no)
+		(at 157.734 194.31 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.254)
+				(bold yes)
+			)
+		)
+		(uuid "da2fcd07-6491-4175-bf36-e4fd51799f56")
 	)
 	(text "Napájení"
 		(exclude_from_sim no)
@@ -580,52 +580,6 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
 					(page "13")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 217.17 97.79)
-		(size 49.53 10.16)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "6859ac6a-e760-49f1-85f8-ccd23a2f1cb1")
-		(property "Sheetname" "relay"
-			(at 217.17 97.0784 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "relay.kicad_sch"
-			(at 217.17 108.5346 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
-					(page "14")
 				)
 			)
 		)

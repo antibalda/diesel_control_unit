@@ -5542,6 +5542,30 @@
 		)
 		(uuid "feb42c94-fe8b-4876-9ecc-2f319bb80d04")
 	)
+	(label "CANH"
+		(at 110.49 22.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "4a5d6bfb-6cdd-4e9d-bfbd-7030e19b8095")
+	)
+	(label "CANL"
+		(at 102.87 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "9c4078ef-4676-4e34-b450-509605c0ea8d")
+	)
 	(global_label "CAN_RXD"
 		(shape input)
 		(at 226.06 43.18 0)

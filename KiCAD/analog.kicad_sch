@@ -330,6 +330,171 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Polyfuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at -2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Polyfuse"
+				(at 2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*polyfuse* *PTC*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Polyfuse_0_1"
+				(polyline
+					(pts
+						(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 2.54)
+					(end 0.762 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Polyfuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -2985,6 +3150,12 @@
 		(uuid "1f78f4ba-59bb-4cab-b60a-ab9912be040c")
 	)
 	(junction
+		(at 229.87 224.79)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "24e72fee-4e65-49c0-824c-cbd2464b63bd")
+	)
+	(junction
 		(at 127 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3127,12 +3298,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9a82365d-7dda-4828-a74e-f3516cf70165")
-	)
-	(junction
-		(at 229.87 224.79)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a9cdb0a0-535b-4bff-a48b-3c3cbf1bab91")
 	)
 	(junction
 		(at 229.87 232.41)
@@ -3319,6 +3484,16 @@
 			(type default)
 		)
 		(uuid "0bac9993-1bfa-4637-a912-c0f406fec12a")
+	)
+	(wire
+		(pts
+			(xy 222.25 224.79) (xy 229.87 224.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c380771-1770-4f6c-99b7-879cd83c4e8e")
 	)
 	(wire
 		(pts
@@ -4502,6 +4677,16 @@
 	)
 	(wire
 		(pts
+			(xy 209.55 224.79) (xy 214.63 224.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bc27a67-ec24-45bc-95f5-8e815bf449f3")
+	)
+	(wire
+		(pts
 			(xy 261.62 86.36) (xy 261.62 147.32)
 		)
 		(stroke
@@ -5369,16 +5554,6 @@
 			(type default)
 		)
 		(uuid "ec32add5-2eff-4bba-9ab1-2ac830a41ed2")
-	)
-	(wire
-		(pts
-			(xy 224.79 224.79) (xy 229.87 224.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ed137340-4071-4925-a31a-ab0188df209f")
 	)
 	(wire
 		(pts
@@ -7918,6 +8093,87 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/3c1d5a2e-7b44-4e0f-9a31-6d2f8e1b0c57"
 					(reference "#PWR098")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 218.44 224.79 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4c86b913-bd2e-4911-a06c-a0e30ddb9e65")
+		(property "Reference" "F2"
+			(at 218.44 218.44 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Polyfuse"
+			(at 218.44 220.98 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder"
+			(at 223.52 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 218.44 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+			(at 218.44 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "cab52738-b7f4-4185-8fd8-7d7e681a916c")
+		)
+		(pin "1"
+			(uuid "347205b8-3cb7-4291-9b64-b2b202c42cf0")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/3c1d5a2e-7b44-4e0f-9a31-6d2f8e1b0c57"
+					(reference "F2")
 					(unit 1)
 				)
 			)
@@ -11803,7 +12059,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 224.79 224.79 90)
+		(at 209.55 224.79 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11814,7 +12070,7 @@
 		(fields_autoplaced yes)
 		(uuid "e9148dca-5576-43af-ac3c-a5e7728b8822")
 		(property "Reference" "#PWR082"
-			(at 228.6 224.79 0)
+			(at 213.36 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11825,7 +12081,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 220.98 224.7899 90)
+			(at 205.74 224.7899 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11836,7 +12092,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 224.79 224.79 0)
+			(at 209.55 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11847,7 +12103,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 224.79 224.79 0)
+			(at 209.55 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11858,7 +12114,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 224.79 224.79 0)
+			(at 209.55 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

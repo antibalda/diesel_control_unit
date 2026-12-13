@@ -1855,18 +1855,6 @@
 		)
 	)
 	(junction
-		(at 237.49 74.93)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0f87d8ef-ea96-401b-b851-c0424752963f")
-	)
-	(junction
-		(at 227.33 87.63)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "13608734-7206-415f-8993-6f4c3527fef4")
-	)
-	(junction
 		(at 71.12 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1897,12 +1885,6 @@
 		(uuid "584159b0-b4a0-46f2-a419-454260bcc5bc")
 	)
 	(junction
-		(at 270.51 62.23)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "73b5cb59-1ae5-4d53-bbe1-b25baace4b26")
-	)
-	(junction
 		(at 160.02 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1919,12 +1901,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bdaeaa73-4ecb-40a2-9140-d5e3d6b5f4cb")
-	)
-	(junction
-		(at 227.33 62.23)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d089d4f5-c1fd-43b1-bd7a-f4524c75453c")
 	)
 	(junction
 		(at 104.14 74.93)
@@ -1972,16 +1948,6 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 87.63) (xy 227.33 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09fb039c-a130-446a-977b-1b9800229023")
-	)
-	(wire
-		(pts
 			(xy 93.98 38.1) (xy 93.98 45.72)
 		)
 		(stroke
@@ -1999,16 +1965,6 @@
 			(type default)
 		)
 		(uuid "0a7014a9-d9fb-4a8b-a716-143aaae1c6a6")
-	)
-	(wire
-		(pts
-			(xy 237.49 74.93) (xy 237.49 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0a8440f8-6b19-4b88-a3cd-6efa574ea466")
 	)
 	(wire
 		(pts
@@ -2032,36 +1988,6 @@
 	)
 	(wire
 		(pts
-			(xy 273.05 48.26) (xy 273.05 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e6e7efc-5c28-4ad6-8f11-8369796a08bd")
-	)
-	(wire
-		(pts
-			(xy 227.33 38.1) (xy 227.33 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0fc15897-40b8-4553-9aba-69637c9e30af")
-	)
-	(wire
-		(pts
-			(xy 267.97 45.72) (xy 270.51 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1220681e-5bf1-4952-a58c-ebb23362d67e")
-	)
-	(wire
-		(pts
 			(xy 160.02 62.23) (xy 160.02 53.34)
 		)
 		(stroke
@@ -2082,16 +2008,6 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 62.23) (xy 245.11 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1fa18710-50fc-4e42-aadb-433292bca84a")
-	)
-	(wire
-		(pts
 			(xy 205.74 48.26) (xy 205.74 38.1)
 		)
 		(stroke
@@ -2099,16 +2015,6 @@
 			(type default)
 		)
 		(uuid "1fc65138-98ae-4945-9d65-69dbbbf92005")
-	)
-	(wire
-		(pts
-			(xy 252.73 62.23) (xy 270.51 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "20ada197-b20b-4dbd-b462-85941f093842")
 	)
 	(wire
 		(pts
@@ -2172,26 +2078,6 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 50.8) (xy 222.25 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e0f0f7c-b9f6-4725-b48a-a858e7f37eab")
-	)
-	(wire
-		(pts
-			(xy 270.51 53.34) (xy 270.51 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2edcac77-e49f-4f0d-81b0-bab6f184e47e")
-	)
-	(wire
-		(pts
 			(xy 142.24 50.8) (xy 142.24 38.1)
 		)
 		(stroke
@@ -2252,16 +2138,6 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 53.34) (xy 270.51 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3a4cc5ea-0608-4845-8970-64e6eeec1785")
-	)
-	(wire
-		(pts
 			(xy 22.86 50.8) (xy 22.86 38.1)
 		)
 		(stroke
@@ -2269,16 +2145,6 @@
 			(type default)
 		)
 		(uuid "3bae0f36-d1a0-4b4e-8ff1-0e311a07f6fc")
-	)
-	(wire
-		(pts
-			(xy 267.97 48.26) (xy 273.05 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3dea0668-6cae-481c-bf16-b0eda2b33a1d")
 	)
 	(wire
 		(pts
@@ -2362,16 +2228,6 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 48.26) (xy 224.79 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5313a6d9-d6fc-41ea-aa3e-6e1daa4bcbfe")
-	)
-	(wire
-		(pts
 			(xy 203.2 45.72) (xy 203.2 38.1)
 		)
 		(stroke
@@ -2389,16 +2245,6 @@
 			(type default)
 		)
 		(uuid "53d19c64-e196-4a66-8564-935846442d93")
-	)
-	(wire
-		(pts
-			(xy 227.33 87.63) (xy 227.33 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "561b53c7-84f3-4185-92f8-390c4486a350")
 	)
 	(wire
 		(pts
@@ -2512,16 +2358,6 @@
 	)
 	(wire
 		(pts
-			(xy 248.92 74.93) (xy 256.54 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7423d479-be94-4262-bec9-894f1281900b")
-	)
-	(wire
-		(pts
 			(xy 104.14 74.93) (xy 104.14 77.47)
 		)
 		(stroke
@@ -2529,16 +2365,6 @@
 			(type default)
 		)
 		(uuid "742a2e35-040b-487f-ad5c-fc4d42fe2e26")
-	)
-	(wire
-		(pts
-			(xy 267.97 50.8) (xy 275.59 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "75d67756-559d-4341-8c65-a554ae1d9763")
 	)
 	(wire
 		(pts
@@ -2582,16 +2408,6 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 48.26) (xy 224.79 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84c2618a-3ca5-40e9-8bfd-06ec2e60b48b")
-	)
-	(wire
-		(pts
 			(xy 170.18 85.09) (xy 170.18 87.63)
 		)
 		(stroke
@@ -2599,16 +2415,6 @@
 			(type default)
 		)
 		(uuid "8a138107-0f3e-4232-97a2-869fce438dcb")
-	)
-	(wire
-		(pts
-			(xy 227.33 45.72) (xy 229.87 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8aa03b0f-df6b-4f93-b82c-be6adfffd732")
 	)
 	(wire
 		(pts
@@ -2629,36 +2435,6 @@
 			(type default)
 		)
 		(uuid "8ed1306f-a2db-4eeb-8733-059ff002c210")
-	)
-	(wire
-		(pts
-			(xy 270.51 62.23) (xy 270.51 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9115effe-13b9-436e-8f27-56ac61906a8d")
-	)
-	(wire
-		(pts
-			(xy 229.87 50.8) (xy 222.25 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "96d63141-40ee-45db-89a7-f70baebb9070")
-	)
-	(wire
-		(pts
-			(xy 227.33 69.85) (xy 227.33 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "97b86fdb-7e80-412b-9301-843789a282da")
 	)
 	(wire
 		(pts
@@ -2739,16 +2515,6 @@
 			(type default)
 		)
 		(uuid "a7bf06e1-f697-417f-91fa-bb54966fce41")
-	)
-	(wire
-		(pts
-			(xy 237.49 85.09) (xy 237.49 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a81b198f-af9a-4d4f-9659-ce3f1bd84c1a")
 	)
 	(wire
 		(pts
@@ -2862,16 +2628,6 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 53.34) (xy 229.87 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d08fe769-44fe-4929-ab04-c7c8e6ca6db6")
-	)
-	(wire
-		(pts
 			(xy 200.66 50.8) (xy 208.28 50.8)
 		)
 		(stroke
@@ -2902,26 +2658,6 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 80.01) (xy 227.33 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d49bf386-0bee-48ec-8a85-f80904484691")
-	)
-	(wire
-		(pts
-			(xy 270.51 45.72) (xy 270.51 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d526404c-fdab-4584-99da-ebd05bc20043")
-	)
-	(wire
-		(pts
 			(xy 71.12 62.23) (xy 71.12 63.5)
 		)
 		(stroke
@@ -2929,16 +2665,6 @@
 			(type default)
 		)
 		(uuid "d5997cd4-9898-45e4-9369-cf5772d52738")
-	)
-	(wire
-		(pts
-			(xy 227.33 62.23) (xy 227.33 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dd20108b-ded0-4720-b0c2-1eaf2d7787c7")
 	)
 	(wire
 		(pts
@@ -2962,16 +2688,6 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 74.93) (xy 237.49 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e2b5bfbf-fa47-4f8b-a992-0b1ac686e3dc")
-	)
-	(wire
-		(pts
 			(xy 170.18 74.93) (xy 173.99 74.93)
 		)
 		(stroke
@@ -2979,16 +2695,6 @@
 			(type default)
 		)
 		(uuid "e5835ef0-ade4-407c-ae5c-80c0b728429a")
-	)
-	(wire
-		(pts
-			(xy 237.49 74.93) (xy 241.3 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ea628b0d-65fb-470e-97c6-f98f3845ca89")
 	)
 	(wire
 		(pts
@@ -3032,16 +2738,6 @@
 	)
 	(wire
 		(pts
-			(xy 275.59 50.8) (xy 275.59 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4b1689d-1af2-443a-9c0b-d1da2881e4f1")
-	)
-	(wire
-		(pts
 			(xy 160.02 69.85) (xy 160.02 62.23)
 		)
 		(stroke
@@ -3069,29 +2765,6 @@
 			(type default)
 		)
 		(uuid "ff9a46f5-7c82-44c8-8116-3ecffa21b8b0")
-	)
-	(global_label "RLY4_ON"
-		(shape input)
-		(at 256.54 74.93 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "09b37b85-251e-4956-9823-238a2839e9d8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 267.75 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 	)
 	(global_label "RLY3_ON"
 		(shape input)
@@ -3238,108 +2911,6 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
 					(reference "R94")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D")
-		(at 248.92 62.23 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0509c05f-b67c-4545-9111-8cfb25f0040c")
-		(property "Reference" "D7"
-			(at 248.92 65.532 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1N4148"
-			(at 248.92 67.818 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA_Handsoldering"
-			(at 248.92 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 248.92 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Diode"
-			(at 248.92 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" "D"
-			(at 248.92 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" "1=K 2=A"
-			(at 248.92 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "09813b05-81d3-4014-baa0-dd1d8bdbc6ba")
-		)
-		(pin "2"
-			(uuid "96d663a9-11c8-490e-91a1-52b0a7d24590")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
-					(reference "D7")
 					(unit 1)
 				)
 			)
@@ -3776,190 +3347,6 @@
 		)
 	)
 	(symbol
-		(lib_id "MojeVeci:40.52.9.005.0000")
-		(at 248.92 49.53 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1effa531-783e-4d8e-9455-c3da568fc0e3")
-		(property "Reference" "K8"
-			(at 249.174 35.814 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Value" "40.52.9.005.0000"
-			(at 248.92 38.608 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Footprint" "40.52.9.005.0000_FIN"
-			(at 248.92 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-			)
-		)
-		(property "Datasheet" "40.52.9.005.0000"
-			(at 248.92 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 248.92 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "6"
-			(uuid "b87d2683-6da4-4b89-9aae-4fa4d9af1e16")
-		)
-		(pin "1"
-			(uuid "42eddde2-4c73-48d2-9dc1-f7c35b6b95f2")
-		)
-		(pin "8"
-			(uuid "a7023408-0c48-4c99-8bd7-48750e11d9f6")
-		)
-		(pin "4"
-			(uuid "ebdb6f92-f656-4744-9ef1-448d665be493")
-		)
-		(pin "7"
-			(uuid "5b45c693-1928-4a90-bcb7-7568de875d39")
-		)
-		(pin "2"
-			(uuid "7afb0f10-34c0-464f-a4a3-72d73e912e54")
-		)
-		(pin "3"
-			(uuid "c9df3e7f-23af-4572-9989-b175d6061ce0")
-		)
-		(pin "5"
-			(uuid "84dd8cc1-0732-402b-8269-fcd5b9b6ae5c")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
-					(reference "K8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "MojeVeci:DG128-5.0-03P")
-		(at 273.05 27.94 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2875df3c-2df2-4caf-92e3-0f598cfa012b")
-		(property "Reference" "J30"
-			(at 271.272 21.336 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "DG128-5.0-03P"
-			(at 265.684 23.622 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P"
-			(at 273.05 27.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 273.05 27.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 273.05 27.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "984c0b3d-f2b5-40fc-91b5-215201a4fd9b")
-		)
-		(pin "2"
-			(uuid "690c1617-484d-4e4e-8413-565c9dac2f17")
-		)
-		(pin "3"
-			(uuid "f9571dde-3305-4ac8-a0c9-84b4b9224710")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
-					(reference "J30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 27.94 90.17 0)
 		(unit 1)
@@ -4203,90 +3590,6 @@
 		)
 	)
 	(symbol
-		(lib_id "MojeVeci:DG128-5.0-03P")
-		(at 224.79 27.94 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4dc7417b-feb6-4940-b881-e2bc3e8fef64")
-		(property "Reference" "J29"
-			(at 223.012 21.59 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "DG128-5.0-03P"
-			(at 216.916 23.876 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P"
-			(at 231.394 39.116 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 224.79 27.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 224.79 27.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "084dfbc4-1865-4a01-98e4-a20ce76b56c4")
-		)
-		(pin "2"
-			(uuid "502879a9-9c3f-4060-91b8-c77f9fa53304")
-		)
-		(pin "3"
-			(uuid "e99f1211-f275-4aae-9262-ba9aae189f7b")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
-					(reference "J29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 177.8 74.93 270)
 		(unit 1)
@@ -4360,84 +3663,6 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
 					(reference "R95")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+12V")
-		(at 270.51 63.5 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5e8ee3a1-b9a8-45e4-866d-34b393bc0bfe")
-		(property "Reference" "#PWR0224"
-			(at 270.51 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+12V"
-			(at 270.51 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 270.51 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 270.51 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 270.51 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "367b43af-e679-44ad-b5e8-2b6119c44dd2")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
-					(reference "#PWR0224")
 					(unit 1)
 				)
 			)
@@ -4781,95 +4006,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:BSS123")
-		(at 229.87 74.93 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7def653e-1ed8-49aa-af46-0a9b0ea14b72")
-		(property "Reference" "Q4"
-			(at 223.52 73.6599 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "BSS123"
-			(at 223.52 76.1999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 224.79 76.835 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "http://www.diodes.com/assets/Datasheets/ds30366.pdf"
-			(at 224.79 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" "0.17A Id, 100V Vds, N-Channel MOSFET, SOT-23"
-			(at 229.87 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "137a8aea-4c95-428f-94b2-c7622faf4d69")
-		)
-		(pin "1"
-			(uuid "60dbb396-e957-4b29-98fb-69cf6a696004")
-		)
-		(pin "2"
-			(uuid "0cb9e166-bbbd-4c69-adcf-0e0db0875ecb")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
-					(reference "Q4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "MojeVeci:DG128-5.0-03P")
 		(at 25.4 27.94 90)
 		(unit 1)
@@ -5129,165 +4265,6 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
 					(reference "D6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 237.49 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a70b9f0c-0c46-4bdd-a68e-6f6724aac598")
-		(property "Reference" "R96"
-			(at 232.156 80.264 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 232.156 82.804 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 235.712 81.28 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 237.49 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 237.49 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c2ca6b71-401d-4194-912c-26c9010a70e1")
-		)
-		(pin "2"
-			(uuid "7a64071b-542a-46ad-9d77-ca4ce6a2ea7e")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
-					(reference "R96")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 227.33 90.17 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a8924b2d-6683-4d56-a31a-f24f853eb81e")
-		(property "Reference" "#PWR0223"
-			(at 227.33 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 227.33 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 227.33 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 227.33 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 227.33 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9903420f-bcfc-4f54-b6e2-892849af337f")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
-					(reference "#PWR0223")
 					(unit 1)
 				)
 			)
@@ -5876,85 +4853,6 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
 					(reference "#PWR0222")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 245.11 74.93 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e9c35d67-8c80-42f9-b851-cf162f5b7099")
-		(property "Reference" "R97"
-			(at 245.11 77.978 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 245.11 80.772 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 245.11 73.152 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 245.11 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 245.11 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d723abc0-1d95-4996-9b04-5df4c5b1e03e")
-		)
-		(pin "2"
-			(uuid "d9509a49-e38e-4ae8-9a8e-bd54551e9449")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/6859ac6a-e760-49f1-85f8-ccd23a2f1cb1"
-					(reference "R97")
 					(unit 1)
 				)
 			)
