@@ -2714,6 +2714,12 @@
 		(uuid "14078f5a-6059-4896-92e3-120b6f6e394f")
 	)
 	(junction
+		(at 66.04 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "150e89e1-8897-44f7-9097-8fe41b5b23f9")
+	)
+	(junction
 		(at 99.06 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2754,12 +2760,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2647f33d-6a3d-4473-b5bf-479568109ad9")
-	)
-	(junction
-		(at 71.12 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2986936f-e774-4978-b152-0710bb2bc4f5")
 	)
 	(junction
 		(at 48.26 60.96)
@@ -2820,12 +2820,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "406045ef-c3d3-4f76-b7de-3387fc978899")
-	)
-	(junction
-		(at 81.28 25.4)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "40a31968-4e9d-4e19-a35c-fa7d0653f945")
 	)
 	(junction
 		(at 27.94 60.96)
@@ -2924,12 +2918,6 @@
 		(uuid "7a2d2e3b-badd-4dd7-a96b-8a65ccb698af")
 	)
 	(junction
-		(at 66.04 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7e60526e-aeb6-42fe-b9c6-e28533d7fbec")
-	)
-	(junction
 		(at 182.88 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3006,6 +2994,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "accae7fb-e661-418a-bcae-e2df7d801ebb")
+	)
+	(junction
+		(at 71.12 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "afba2576-0004-483e-8ce7-5a1d6d1b494e")
 	)
 	(junction
 		(at 83.82 91.44)
@@ -3193,12 +3187,6 @@
 		(color 0 0 0 0)
 		(uuid "fae46598-052c-4af4-9143-5e28748beed4")
 	)
-	(junction
-		(at 76.2 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fdbe3b22-a1cf-4498-b53e-d0574bf41b55")
-	)
 	(no_connect
 		(at 34.29 118.11)
 		(uuid "37bfc4dd-e1c7-4fc1-94cc-6c1aaf9dcec2")
@@ -3306,16 +3294,6 @@
 			(type default)
 		)
 		(uuid "05a3a410-062d-4657-b45f-fd4f4735db74")
-	)
-	(wire
-		(pts
-			(xy 66.04 40.64) (xy 71.12 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "05d69ad2-28ad-4a5b-b316-96709de826be")
 	)
 	(wire
 		(pts
@@ -3729,16 +3707,6 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 29.21) (xy 81.28 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2a79625e-1fe7-4ed0-8033-2f0fa6ffd2c6")
-	)
-	(wire
-		(pts
 			(xy 33.02 60.96) (xy 38.1 60.96)
 		)
 		(stroke
@@ -3909,6 +3877,16 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 36.83) (xy 76.2 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c4ec029-8a4c-45df-8ac2-3608e5eb7c73")
+	)
+	(wire
+		(pts
 			(xy 83.82 91.44) (xy 88.9 91.44)
 		)
 		(stroke
@@ -4006,16 +3984,6 @@
 			(type default)
 		)
 		(uuid "479ded26-71d2-443d-8a1b-c2571bf675ea")
-	)
-	(wire
-		(pts
-			(xy 76.2 36.83) (xy 76.2 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47ab9e9e-388e-44e6-94be-468c2472d877")
 	)
 	(wire
 		(pts
@@ -4126,16 +4094,6 @@
 			(type default)
 		)
 		(uuid "5c70ba18-ae2a-4c5c-b5e8-9cac223bbc2a")
-	)
-	(wire
-		(pts
-			(xy 81.28 25.4) (xy 85.09 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5cadb5ac-eb70-46df-ad00-090858b4867a")
 	)
 	(wire
 		(pts
@@ -4739,16 +4697,6 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 40.64) (xy 76.2 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f5d6d51-e406-4333-8678-6443192b2473")
-	)
-	(wire
-		(pts
 			(xy 35.56 25.4) (xy 35.56 29.21)
 		)
 		(stroke
@@ -4756,16 +4704,6 @@
 			(type default)
 		)
 		(uuid "a013e504-cca0-4079-bca3-6ddbe4951d1c")
-	)
-	(wire
-		(pts
-			(xy 76.2 40.64) (xy 81.28 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a0841174-6748-4bc6-853b-4400b2a5155c")
 	)
 	(wire
 		(pts
@@ -4879,6 +4817,16 @@
 	)
 	(wire
 		(pts
+			(xy 71.12 36.83) (xy 71.12 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab4974d0-aa00-437f-bb76-911c57601624")
+	)
+	(wire
+		(pts
 			(xy 109.22 87.63) (xy 109.22 91.44)
 		)
 		(stroke
@@ -4886,6 +4834,16 @@
 			(type default)
 		)
 		(uuid "ac9a156a-188f-4dad-9ae1-32bf8957a449")
+	)
+	(wire
+		(pts
+			(xy 71.12 40.64) (xy 66.04 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad754921-eddb-427a-82aa-04b8b71578e2")
 	)
 	(wire
 		(pts
@@ -5059,6 +5017,16 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 40.64) (xy 71.12 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c55e6ed2-6df8-4c45-bbf6-f2c562f13525")
+	)
+	(wire
+		(pts
 			(xy 43.18 80.01) (xy 43.18 76.2)
 		)
 		(stroke
@@ -5079,7 +5047,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 25.4) (xy 81.28 25.4)
+			(xy 35.56 25.4) (xy 85.09 25.4)
 		)
 		(stroke
 			(width 0)
@@ -5146,16 +5114,6 @@
 			(type default)
 		)
 		(uuid "cee0c9e2-ea26-441f-857e-67ba12c79af4")
-	)
-	(wire
-		(pts
-			(xy 81.28 36.83) (xy 81.28 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cf48a5c8-6798-4bb3-8fe9-6d17f0b6038c")
 	)
 	(wire
 		(pts
@@ -5436,16 +5394,6 @@
 			(type default)
 		)
 		(uuid "f1500c13-843d-468e-8dea-b0d94d8bd14f")
-	)
-	(wire
-		(pts
-			(xy 71.12 36.83) (xy 71.12 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f64d52ba-57d0-4206-bf3a-37665e6782f9")
 	)
 	(wire
 		(pts
@@ -7136,6 +7084,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 71.12 33.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "42b273c8-4b53-46cb-b373-6c2a5782035d")
+		(property "Reference" "C215"
+			(at 68.326 31.242 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Polarized"
+			(at 74.93 33.4009 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D22.0mm_P10.00mm_SnapIn"
+			(at 72.0852 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 71.12 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "66f355eb-fbb9-4f55-82e0-ed1be9571a91")
+		)
+		(pin "1"
+			(uuid "a777ed4c-7d8e-4146-b354-e472a600efb9")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/073a3b50-0262-4605-a096-937ae9053977"
+					(reference "C215")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 63.5 68.58 0)
 		(unit 1)
@@ -8233,164 +8263,6 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/073a3b50-0262-4605-a096-937ae9053977"
 					(reference "#PWR0214")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 81.28 33.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6d9e2248-9985-4b72-8359-3421be3ab79b")
-		(property "Reference" "C217"
-			(at 79.756 29.21 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100n"
-			(at 82.804 36.83 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 81.28 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 81.28 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 81.28 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3f634961-5a12-44bf-bd7f-7ab92e61a8ff")
-		)
-		(pin "2"
-			(uuid "54e9a98e-d556-4391-9c05-e40e5fb9c2eb")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/073a3b50-0262-4605-a096-937ae9053977"
-					(reference "C217")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 71.12 33.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6dcff52d-2295-4782-b35c-ae3c3c068895")
-		(property "Reference" "C215"
-			(at 69.596 29.21 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100n"
-			(at 72.644 36.83 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 71.12 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 71.12 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "be39242d-27b6-43d1-89cc-db395dc9378e")
-		)
-		(pin "2"
-			(uuid "a7206aaf-79fd-46c7-9593-8e01e655cb33")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/073a3b50-0262-4605-a096-937ae9053977"
-					(reference "C215")
 					(unit 1)
 				)
 			)
@@ -11081,85 +10953,6 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 76.2 33.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "da92dd59-226e-4698-af28-a4b6479043ad")
-		(property "Reference" "C216"
-			(at 74.676 29.21 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100n"
-			(at 77.724 36.83 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 76.2 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 76.2 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 76.2 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "779de715-fe72-4958-9690-c19da107be58")
-		)
-		(pin "2"
-			(uuid "2f18d1e8-df51-4f25-ae54-7576b2a8a549")
-		)
-		(instances
-			(project "diesel_unit"
-				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/073a3b50-0262-4605-a096-937ae9053977"
-					(reference "C216")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
 		(at 58.42 68.58 0)
 		(unit 1)
 		(body_style 1)
@@ -11553,6 +11346,88 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/073a3b50-0262-4605-a096-937ae9053977"
 					(reference "C200")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 76.2 33.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e66cd3a2-5808-4624-ac56-4a3a526ff5e9")
+		(property "Reference" "C216"
+			(at 73.66 31.496 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Polarized"
+			(at 80.01 33.4009 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D22.0mm_P10.00mm_SnapIn"
+			(at 77.1652 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 76.2 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "0e34cc31-582c-45b5-8bc4-805ecd4a13da")
+		)
+		(pin "1"
+			(uuid "fecbe8f5-199b-4740-b385-13f5dcd417e9")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/073a3b50-0262-4605-a096-937ae9053977"
+					(reference "C216")
 					(unit 1)
 				)
 			)

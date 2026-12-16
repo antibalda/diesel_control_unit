@@ -5814,7 +5814,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RI-20-1_ADI"
+		(property "Footprint" "MojeVeci:RI-20-1_ADI"
 			(at 203.2 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -5949,7 +5949,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P"
+		(property "Footprint" "MojeVeci:DG128-5.0-03P"
 			(at 51.816 104.648 0)
 			(hide yes)
 			(show_name no)
@@ -6508,7 +6508,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RW-20_ADI"
+		(property "Footprint" "MojeVeci:RW-20_ADI"
 			(at 154.94 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -6722,7 +6722,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PAN_AQY22_PAN"
+		(property "Footprint" "MojeVeci:PAN_AQY22_PAN"
 			(at 135.89 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -7530,7 +7530,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PAN_AQY22_PAN"
+		(property "Footprint" "MojeVeci:PAN_AQY22_PAN"
 			(at 135.89 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -8016,7 +8016,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PAN_AQY22_PAN"
+		(property "Footprint" "MojeVeci:PAN_AQY22_PAN"
 			(at 161.29 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -8587,7 +8587,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:DG128-5.0-03P"
+		(property "Footprint" "MojeVeci:DG128-5.0-03P"
 			(at 49.276 15.748 0)
 			(hide yes)
 			(show_name no)

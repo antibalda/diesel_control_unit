@@ -7711,7 +7711,7 @@
 				)
 			)
 		)
-		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "MojeVeci:CONN_DG500B-5.0-06P-1_DEG"
 			(at 50.8 92.71 0)
 			(hide yes)
 			(show_name no)

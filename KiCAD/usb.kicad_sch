@@ -7306,7 +7306,7 @@
 				)
 			)
 		)
-		(property "Footprint" "DP0028A-IPC_A"
+		(property "Footprint" "MojeVeci:DP0028A-IPC_A"
 			(at 151.13 33.02 0)
 			(hide yes)
 			(show_name no)

@@ -8315,7 +8315,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PWP0024J_N"
+		(property "Footprint" "MojeVeci:PWP0024J_N"
 			(at 43.18 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -8543,7 +8543,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PWP0024J_N"
+		(property "Footprint" "MojeVeci:PWP0024J_N"
 			(at 256.54 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -10043,7 +10043,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PWP0024J_N"
+		(property "Footprint" "MojeVeci:PWP0024J_N"
 			(at 40.64 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -11893,7 +11893,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PWP0024J_N"
+		(property "Footprint" "MojeVeci:PWP0024J_N"
 			(at 256.54 120.65 0)
 			(hide yes)
 			(show_name no)

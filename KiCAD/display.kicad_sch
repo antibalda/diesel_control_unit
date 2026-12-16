@@ -5432,7 +5432,7 @@
 				)
 			)
 		)
-		(property "Footprint" "CON_526101533_MOL"
+		(property "Footprint" "MojeVeci:CON_526101533_MOL"
 			(at 62.23 22.86 0)
 			(hide yes)
 			(show_name no)

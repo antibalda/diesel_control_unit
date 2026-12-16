@@ -4324,7 +4324,7 @@
 				)
 			)
 		)
-		(property "Footprint" "21-0061L_MXM"
+		(property "Footprint" "MojeVeci:21-0061L_MXM"
 			(at 86.36 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -4804,7 +4804,7 @@
 				)
 			)
 		)
-		(property "Footprint" "CONN_DG500B-5.0-06P-1_DEG"
+		(property "Footprint" "MojeVeci:CONN_DG500B-5.0-06P-1_DEG"
 			(at 38.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -6322,7 +6322,7 @@
 				)
 			)
 		)
-		(property "Footprint" "21-0061L_MXM"
+		(property "Footprint" "MojeVeci:21-0061L_MXM"
 			(at 86.36 76.2 0)
 			(hide yes)
 			(show_name no)
