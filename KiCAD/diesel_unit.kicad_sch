@@ -22,6 +22,18 @@
 		)
 		(uuid "0726d69a-d1ac-4804-b9b5-94157311cc65")
 	)
+	(text "Vstřikovače"
+		(exclude_from_sim no)
+		(at 241.554 102.87 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "189195ca-b0d5-46fe-8e9f-f2f836bfedf9")
+	)
 	(text "Binární vstupy"
 		(exclude_from_sim no)
 		(at 181.102 62.992 0)
@@ -672,6 +684,52 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
 					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 217.17 97.79)
+		(size 49.53 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "982124b8-3f3f-47d6-9724-755cdb1dfc49")
+		(property "Sheetname" "inj"
+			(at 217.17 97.0784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "inj.kicad_sch"
+			(at 217.17 108.5346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "14")
 				)
 			)
 		)

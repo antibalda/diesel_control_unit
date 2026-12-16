@@ -86,7 +86,9 @@ Bezpečnostní řetězec (nouzové zastavení + externí watchdog + HW přetoče
 | 8 | předehřev / termostat OK | volitelné |
 | 9–16 | rezerva | |
 
-**Potřeba:** ~8 → **16–24 kanálů (TIC12400-Q1)**.
+**Potřeba:** ~8 pomalých → **16 kanálů (TIC12400-Q1)**, viz kap. 8.1.
+
+**Rychlé binární vstupy:** navíc **6 kanálů** přes komparátory **TLV1814** přímo na GPIO / TIM capture (kap. 8.2) – univerzální vstupy pro OC / push-pull snímače 5–24 V a frekvenční signály (rezerva pro další snímače otáček, průtokoměr apod.), kde nestačí skenování a debounce TIC12400.
 
 ### 3.4 Snímač zdvihu jehly G80 – vyhodnocovací obvod
 
@@ -538,7 +540,8 @@ Frekvence N108 (~45 Hz) a N75 (~300 Hz) jsou z veřejných zdrojů (T4-Wiki, ecu
 | G149 (speciální) | 1 | 1 | frekvenční metoda (princip LVDT) + TIM capture |
 | EGT | 1 | 1–2 | MAX31856 (SPI) |
 | Frekvenční (VR / speciální) | 2 | **2** | MAX9924 (G28, kap. 3.5) + vlastní obvod G80 (kap. 3.4) + TIM capture |
-| Binární | ~8 | **16–24** | TIC12400-Q1 (SPI) |
+| Binární pomalé | ~8 | **16** | TIC12400-Q1 (SPI), kap. 8.1 |
+| Binární rychlé | rezerva | **6** | 2× TLV1814 → GPIO / TIM capture, kap. 8.2 |
 | PWM výstupy | 3 povinné + 2 volitelné | **7 (1 H + 6 polomůstků)** | **4× DRV8873S-Q1** (SPI): #1 N146, #2 N108 + N75, #3 N18 + ventilátor, #4 rezerva |
 | ON/OFF výstupy | 7–9 | **8–10** | smart low-side FET / relé (vč. N239) |
 | Proudy (IPROPI) | 5 | 7–8 | interní ADC STM32H747 (IPROPI1 čipu #1 pro N146 + IPROPI1/2 čipů #2, #3, #4) |
@@ -662,11 +665,16 @@ Interní ADC STM32H747 (16 bit, ENOB ~12–13 bit, max 3,6 V): proudy IPROPI, na
 
 ---
 
-## 8. Binární vstupy (univerzální, pomalé)
+## 8. Binární vstupy
 
-### 8.1 Doporučeno: TIC12400-Q1
+| Skupina | Počet | Obvod | Do MCU | Použití |
+|---|---|---|---|---|
+| pomalé | **16** | TIC12400-Q1 (kap. 8.1) | SPI2 + INT | spínače, stavové signály (debounce ms) |
+| rychlé | **6** | 2× TLV1814 (kap. 8.2) | GPIO / TIM capture | OC / push-pull snímače, frekvenční signály (bez debounce) |
 
-- 24 vstupů, SPI, `INT`,
+### 8.1 Pomalé vstupy: TIC12400-Q1 (16 kanálů)
+
+- obvod má 24 vstupů, vyvedeno **16**, SPI, `INT`,
 - per kanál: spínání proti GND / proti VBAT, prahy, smáčecí proud 0–20 mA,
 - odolnost vozidlových napětí, napájení z baterie, HW debounce,
 - alternativa NXP MC33978 (22 vstupů).
@@ -676,37 +684,60 @@ Konektor ── 100 nF/50 V ── INx (TIC12400-Q1)
 VBAT_PROT ── VS ; 3,3 V ── VDD ; SPI + INT → STM32
 ```
 
-### 8.2 Diskrétní univerzální kanál (alternativa)
+### 8.2 Rychlé vstupy: 2× TLV1814 (6 kanálů)
+
+TIC12400 vstupy skenuje a filtruje (ms), pro hrany v řádu µs je proto 6 vstupů řešeno komparátory **TLV1814** (TI, 4 kanály, napájení 2,4–40 V, 5 µA / kanál, zpoždění ~420 ns, rail-to-rail vstupy, výstup push-pull). Napájení **V+ = +3,3 V** → výstup přímo na GPIO. Vstupy snesou až ~42 V nezávisle na V+ (ověřit v datasheetu i pro V+ = 0).
+
+Zapojení jednoho kanálu (podle schématu `KiCAD/binaryIN.kicad_sch`, kanál 0: J16.1, D13, JP8, R213/R214, D14, R225, R236, C163, R241, U47A, R250):
 
 ```
-                         +5V
-                          │
-                        BAT54
-                          │
-                         4k7  (pull-up)
-                          │
-                        PMOS ← EN_PU
-                          │
-KONEKTOR ──┬── 1k ───────┬┴──────────── 22k ──┬──────────┬── 74LVC1G17 ── GPIO
-           │             │                    │          │
-       SMBJ36A          NMOS ← EN_PD          47k       BAT54S (clamp)
-           │             │                    │          │
-          GND           2k2 (pull-down)      GND        10 nF
-                         │                               │
-                        GND                             GND
+              +5V ── D (blokuje zpětné napájení) ── 1k5 ── JP.A   (pull-up)
+                                                            │
+ J16.x ──┬──────────────────────────────────────────────── JP.C   (3pólový jumper)
+         │                                                  │
+     SMBJ33CA                                    GND ── 4k7 ── JP.B   (pull-down)
+     (obousměrný)
+         │
+        GND
+
+ J16.x ── 22k ──┬────────┬────────┬───────────── IN+ ┐
+                │        │        │                   │
+               47k      47p     150k ← OUT            ├─ TLV1814 (V+ = 3,3 V) ── OUT ── 100R ── BIN_INx → GPIO / TIM
+                │        │                            │
+               GND      GND       V_REF ──────── IN− ┘
+
+ V_REF: +3,3 V ── 22k ──┬── 22k ── GND ; 100 nF k GND → 1,65 V přímo na IN− všech kanálů
 ```
 
-- práh: log. 1 nad ~2,4–2,9 V, log. 0 pod ~1,3–1,8 V → 5 V logika, 12 V, 24 V, OC,
-- EN_PU / EN_PD řízeny přes TCA9539-Q1 nebo 74HC595,
+**Prahy na svorce** (V_REF = 1,65 V, dělič 22k / 47k, kladná zpětná vazba 150k z výstupu 0 / 3,3 V):
 
-| Typ signálu | EN_PU | EN_PD |
-|---|---|---|
-| spínač proti GND / otevřený kolektor | ON | OFF |
-| spínač proti +12 V | OFF | ON |
-| aktivní push-pull | OFF | OFF |
-| detekce přerušení | střídat | střídat |
+| | Napětí na svorce |
+|---|---|
+| log. 1 (náběžná hrana) | **> ~2,66 V** |
+| log. 0 (sestupná hrana) | **< ~2,18 V** |
+| hystereze | ~0,48 V |
 
-- RC 0,2–1 ms + SW debounce 10–20 ms.
+→ vhodné pro 5 V logiku, 12 V, 24 V a OC s pull-upem; 3,3 V logika jen s malou rezervou.
+
+**Jumper JP (volba podle snímače):**
+
+| Typ signálu | JP |
+|---|---|
+| otevřený kolektor / spínač proti GND | **A** – pull-up 1k5 přes diodu na +5 V (~3,3 mA) |
+| spínač proti +12 V / +24 V | **B** – pull-down 4k7 |
+| aktivní push-pull výstup | nezapojeno |
+
+**Dynamika a ochrana:**
+
+- τ ≈ 47 pF · ~13,6 kΩ ≈ **0,65 µs** + zpoždění komparátoru ~420 ns → mezní frekvence daleko nad potřebou (desítky kHz); prakticky omezuje kabel a pull-up (1k5 · ~300 pF ≈ 0,5 µs). Proti rušení chrání jen HW hystereze – **SW debounce nepoužívat**, hrany zachytávat TIM capture.
+- SMBJ33CA omezuje na ~53 V → na IN+ ~36 V (pod max. 42 V). Při záporném napětí (obousměrný TVS, přepólování) teče do vstupní ESD diody proud omezený 22k (~1–2,4 mA) – ověřit dovolený vstupní proud TLV1814, případně doplnit Schottky (BAT54) z GND na IN+.
+- 100R v sérii s výstupem omezuje proud při zkratu / ESD na straně GPIO.
+
+**V_REF – pouze dělič, bez sledovače:** vstupy TLV1814 mají zanedbatelný proud, dělič 22k/22k + 100 nF stačí přímo. Komparátor zapojený jako sledovač (výstup na IN−) **kmitá** (nemá kompenzaci jako OZ) a na referenci by vytvářel obdélník ~1 MHz.
+
+**Nevyužité kanály** (U48C, U48D): IN+ na GND, IN− na +3,3 V → výstup trvale L, nekmitá; výstup nezapojen (ve schématu zatím jen U48D, U48C je chybně sledovač V_REF – viz kap. 14).
+
+**Svorkovnice:** J16 = signály 1–6, J17 = +12 V přes polyfuse F1 (napájení snímačů, 6×), J18 = GND (6×). Přiřazení ve schématu: J16.1 → BIN_IN0, J16.2 → BIN_IN1, J16.3 → BIN_IN2, **J16.4 → BIN_IN5, J16.5 → BIN_IN4, J16.6 → BIN_IN3** (ověřit, zda je přeházení záměrné).
 
 ---
 
@@ -946,6 +977,7 @@ Ochrany (vypnutí + DM1):
 | proudy (IPROPI), U_bat, G80 (záznam v okně, PB0) | **ADC1 / ADC2** | M4 | |
 | 2× ADS8678 | **SPI1** + 2× CS, DMA | M4 | |
 | TIC12400-Q1 | **SPI2** + INT (EXTI) | M4 | |
+| rychlé binární vstupy BIN_IN0–BIN_IN5 (kap. 8.2) | 6× **TIM input capture** (případně EXTI) | M4 | piny zatím nepřiděleny (globální labely BIN_IN0–5 nejsou v KiCadu připojené k MCU); v `motor_rj.ioc` jsou jako capture nastavené TIM16 CH1 (PB8) a TIM17 CH1 (PB9), TIM5 a TIM15 zatím jako output compare – rozhodnout přidělení |
 | MAX31856 | **SPI3** | M4 | |
 | 4× DRV8873S-Q1 | **SPI4** + 4× CS, nFAULT (EXTI) | M4 | konfigurace + diagnostika, ≤ 5 MHz |
 | watchdog M4 | **IWDG2** + externí TPS3431-Q1 | M4 | bezpečnostní řetězec |
@@ -1012,6 +1044,9 @@ Zásady:
 - [ ] ověřit v datasheetu DRV8873S-Q1 mez OCP, dobu reakce a chování nFAULT (latch / retry) pro N146,
 - [ ] ověřit typ a počet zubů snímače otáček G28 pro konkrétní motor,
 - [ ] ověřit parametry DRV8873S-Q1 (SPI rámec/mode, IPROPI1/2, open-load, režim nezávislých polomůstků), ADS8678, TIC12400-Q1 v aktuálních datasheetech,
+- [ ] **KiCad – rychlé vstupy (kap. 8.2):** odstranit sledovač V_REF z U48C (výstup U48.13 → IN− všech kanálů, kmitá), připojit dělič R237/R238 + C169 přímo na IN−; U48C zapojit jako nevyužitý stejně jako U48D (IN+ na GND, IN− na +3,3 V),
+- [ ] TLV1814: ověřit dovolený vstupní proud při záporném napětí na vstupu (obousměrný SMBJ33CA) → případně Schottky z GND na IN+; ověřit vstupy do 42 V i při V+ = 0; existence varianty -Q1 a teplotní rozsah,
+- [ ] přidělit BIN_IN0–BIN_IN5 kanály TIM capture (CubeMX `motor_rj.ioc` + KiCad list CPU) a ověřit pořadí J16 → BIN_IN (J16.4–6 → BIN_IN5–3),
 - [ ] tepelný návrh DRV8873S-Q1 (PowerPAD, měď pod čipem) – hlavně #1 (N146), #3 (ventilátor) a #4 podle použití rezervy,
 - [ ] rozhodnout o EGR (zaslepit / ponechat) a o MAF,
 - [ ] dohodnout s nadřazeným řízením rozsah J1939 zpráv a chování při výpadku CAN,

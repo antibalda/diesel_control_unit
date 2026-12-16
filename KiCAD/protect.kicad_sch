@@ -5654,7 +5654,7 @@
 			)
 		)
 	)
-	(global_label "G28_OUT"
+	(global_label "VR1_OUT"
 		(shape input)
 		(at 43.18 36.83 180)
 		(fields_autoplaced yes)
@@ -5668,7 +5668,7 @@
 		)
 		(uuid "a0c6e37c-2fd9-444a-acd7-ab77cb4e914d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 31.4336 36.83 0)
+			(at 31.5545 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

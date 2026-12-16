@@ -5590,7 +5590,7 @@
 			)
 		)
 	)
-	(global_label "482_RON"
+	(global_label "485_RON"
 		(shape input)
 		(at 172.72 148.59 0)
 		(fields_autoplaced yes)
