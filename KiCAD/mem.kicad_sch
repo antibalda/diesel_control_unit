@@ -6260,7 +6260,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:TF-BGA54_8X8_ISI-L"
+		(property "Footprint" "MojeVeci:TF-BGA54_8X8_ISI-L"
 			(at 35.56 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -6578,7 +6578,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moje_veci:TF-BGA54_8X8_ISI-L"
+		(property "Footprint" "MojeVeci:TF-BGA54_8X8_ISI-L"
 			(at 162.56 62.23 0)
 			(hide yes)
 			(show_name no)

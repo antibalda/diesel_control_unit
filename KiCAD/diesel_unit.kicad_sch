@@ -118,6 +118,18 @@
 		)
 		(uuid "b8345ea0-c873-47c5-a904-cc1c7c5c6399")
 	)
+	(text "Hodiny"
+		(exclude_from_sim no)
+		(at 130.302 146.05 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "bd7e6c9d-7ec3-4edc-b929-0398b5ef893f")
+	)
 	(text "Paměti"
 		(exclude_from_sim no)
 		(at 77.47 96.52 0)
@@ -153,18 +165,6 @@
 			)
 		)
 		(uuid "d5445c81-ac9d-4f77-8610-bde76eb8b740")
-	)
-	(text "IC vstřiků : PT2001"
-		(exclude_from_sim no)
-		(at 157.734 194.31 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-				(thickness 0.254)
-				(bold yes)
-			)
-		)
-		(uuid "da2fcd07-6491-4175-bf36-e4fd51799f56")
 	)
 	(text "Napájení"
 		(exclude_from_sim no)
@@ -592,6 +592,52 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
 					(page "13")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110.49 139.7)
+		(size 40.64 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4b6ab9c3-be19-4979-8735-5b0c4cd343ba")
+		(property "Sheetname" "clock"
+			(at 110.49 138.9884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "clock.kicad_sch"
+			(at 110.49 151.7146 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "19")
 				)
 			)
 		)

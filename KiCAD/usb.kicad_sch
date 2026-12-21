@@ -6900,7 +6900,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D_HandSolder"
 			(at 154.6352 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -7915,7 +7915,8 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 139.7 50.8 90)
+		(at 139.7 50.8 270)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7925,7 +7926,7 @@
 		(dnp no)
 		(uuid "b9a65277-4e50-467b-8624-a542f63d98c7")
 		(property "Reference" "C162"
-			(at 136.144 49.276 90)
+			(at 143.256 49.276 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7935,7 +7936,7 @@
 			)
 		)
 		(property "Value" "10n"
-			(at 143.256 52.324 90)
+			(at 136.144 52.324 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7945,7 +7946,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
-			(at 143.51 49.8348 0)
+			(at 135.89 49.8348 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8186,6 +8187,7 @@
 	(symbol
 		(lib_id "Power_Protection:USBLC6-2SC6")
 		(at 106.68 60.96 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8195,7 +8197,7 @@
 		(dnp no)
 		(uuid "d9caf9b2-9139-4733-ba0f-d23853574ec1")
 		(property "Reference" "U10"
-			(at 108.966 68.072 0)
+			(at 104.394 68.072 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8206,7 +8208,7 @@
 			)
 		)
 		(property "Value" "USBLC6-2SC6"
-			(at 107.442 70.358 0)
+			(at 105.918 70.358 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8217,7 +8219,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-			(at 107.95 67.31 0)
+			(at 105.41 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8230,7 +8232,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
-			(at 107.95 69.215 0)
+			(at 105.41 69.215 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

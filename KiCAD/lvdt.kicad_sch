@@ -3378,6 +3378,12 @@
 		(uuid "709ffbd3-76a3-4f50-8185-eca3496e2770")
 	)
 	(junction
+		(at 99.06 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "76f0749b-5312-4f04-a939-99f3862a1dda")
+	)
+	(junction
 		(at 222.25 120.65)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3813,6 +3819,16 @@
 	)
 	(wire
 		(pts
+			(xy 250.19 132.08) (xy 250.19 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46f01e53-25c4-4664-b15d-b37fa4a2a333")
+	)
+	(wire
+		(pts
 			(xy 162.56 149.86) (xy 165.1 149.86)
 		)
 		(stroke
@@ -3970,6 +3986,16 @@
 			(type default)
 		)
 		(uuid "5ef67807-4749-4e8a-8f4b-261e68f4b987")
+	)
+	(wire
+		(pts
+			(xy 95.25 36.83) (xy 99.06 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60275405-957a-40ab-ab99-91cc39e2dc49")
 	)
 	(wire
 		(pts
@@ -4353,6 +4379,16 @@
 	)
 	(wire
 		(pts
+			(xy 99.06 36.83) (xy 99.06 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4853e9d-a2cf-43f7-9038-fe95788a3956")
+	)
+	(wire
+		(pts
 			(xy 95.25 57.15) (xy 99.06 57.15)
 		)
 		(stroke
@@ -4523,6 +4559,16 @@
 	)
 	(wire
 		(pts
+			(xy 250.19 114.3) (xy 250.19 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee0dc3ae-c115-4586-98e9-31997d7a1106")
+	)
+	(wire
+		(pts
 			(xy 137.16 41.91) (xy 137.16 39.37)
 		)
 		(stroke
@@ -4636,21 +4682,20 @@
 			)
 		)
 	)
-	(global_label "LVDT_SDA"
+	(global_label "I2C_SDA"
 		(shape input)
 		(at 64.77 48.26 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
+				(thickness 0.1588)
 			)
 			(justify right)
 		)
 		(uuid "3d96679b-64da-4b5c-aad6-cff6cac70730")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 52.4188 48.26 0)
+			(at 54.1648 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4661,21 +4706,20 @@
 			)
 		)
 	)
-	(global_label "LVDT_SCL"
+	(global_label "I2C_SCL"
 		(shape input)
 		(at 64.77 45.72 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
+				(thickness 0.1588)
 			)
 			(justify right)
 		)
 		(uuid "4384441a-ca07-46cb-ac62-aca1c8743e7a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 52.4793 45.72 0)
+			(at 54.2253 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5039,6 +5083,83 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/475e9eb1-894a-41fb-9daf-601e95cc2a8b"
 					(reference "#PWR0208")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 250.19 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "12c0a90c-f229-4fad-a918-ff6eb4faa64d")
+		(property "Reference" "#PWR0359"
+			(at 250.19 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 250.19 138.938 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 250.19 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 250.19 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b0c96d86-a978-449e-8f8e-bef38cae6942")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/475e9eb1-894a-41fb-9daf-601e95cc2a8b"
+					(reference "#PWR0359")
 					(unit 1)
 				)
 			)
@@ -6454,6 +6575,106 @@
 		)
 	)
 	(symbol
+		(lib_id "Amplifier_Operational:LMV358")
+		(at 252.73 124.46 0)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b159160e-ff33-478b-a9e4-c3754afc047a")
+		(property "Reference" "U28"
+			(at 251.46 123.1899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LMV762D"
+			(at 251.46 125.7299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 252.73 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lmv324.pdf"
+			(at 252.73 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual Low-Voltage Rail-to-Rail Output Operational Amplifiers, SOIC-8/SSOP-8"
+			(at 252.73 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "20860d4c-e365-4185-823d-b4c470c2990c")
+		)
+		(pin "7"
+			(uuid "c283354a-96e1-4cb4-a6bc-50cf2086bc2e")
+		)
+		(pin "1"
+			(uuid "4c71d9d6-30f8-445e-a962-677dbe9fcbab")
+		)
+		(pin "3"
+			(uuid "2f0b2674-d92c-499c-ab15-9faf0a7eda71")
+		)
+		(pin "5"
+			(uuid "459f3dfa-aa48-4a77-9143-8e836b2f7327")
+		)
+		(pin "8"
+			(uuid "a3a0bf62-1da3-461f-84af-fab31ff7aebc")
+		)
+		(pin "4"
+			(uuid "eed4f3c9-5be5-48ad-a23a-9355a61207a4")
+		)
+		(pin "6"
+			(uuid "ae1e4dbc-8acf-4445-a7d5-1a65126475aa")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/475e9eb1-894a-41fb-9daf-601e95cc2a8b"
+					(reference "U28")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "MojeVeci:DSUB_2X9")
 		(at 90.17 55.88 0)
 		(mirror y)
@@ -6486,7 +6707,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "moje_veci:NORCOMP_178_2X9"
+		(property "Footprint" "MojeVeci:NORCOMP_178_2X9"
 			(at 90.17 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6755,7 +6976,7 @@
 	)
 	(symbol
 		(lib_id "4xxx_IEEE:4013")
-		(at 147.32 102.87 0)
+		(at 147.32 147.32 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -6767,7 +6988,7 @@
 		(fields_autoplaced yes)
 		(uuid "bf089ba5-762d-444a-bd02-4a6a9da4d55c")
 		(property "Reference" "U30"
-			(at 150.4381 91.44 0)
+			(at 150.4381 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6778,7 +6999,7 @@
 			)
 		)
 		(property "Value" "HEF4013D"
-			(at 150.4381 93.98 0)
+			(at 150.4381 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6789,7 +7010,7 @@
 			)
 		)
 		(property "Footprint" "MojeVeci:SO14"
-			(at 147.32 102.87 0)
+			(at 147.32 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6800,7 +7021,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 102.87 0)
+			(at 147.32 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6811,7 +7032,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 147.32 102.87 0)
+			(at 147.32 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6874,7 +7095,7 @@
 	)
 	(symbol
 		(lib_id "4xxx_IEEE:4013")
-		(at 147.32 147.32 0)
+		(at 147.32 102.87 0)
 		(mirror y)
 		(unit 2)
 		(body_style 1)
@@ -6886,7 +7107,7 @@
 		(fields_autoplaced yes)
 		(uuid "bf089ba5-762d-444a-bd02-4a6a9da4d55d")
 		(property "Reference" "U30"
-			(at 150.4381 135.89 0)
+			(at 150.4381 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6897,7 +7118,7 @@
 			)
 		)
 		(property "Value" "HEF4013D"
-			(at 150.4381 138.43 0)
+			(at 150.4381 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6908,7 +7129,7 @@
 			)
 		)
 		(property "Footprint" "MojeVeci:SO14"
-			(at 147.32 147.32 0)
+			(at 147.32 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6919,7 +7140,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 147.32 0)
+			(at 147.32 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6930,7 +7151,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 147.32 147.32 0)
+			(at 147.32 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7064,6 +7285,84 @@
 			(project "diesel_unit"
 				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/475e9eb1-894a-41fb-9daf-601e95cc2a8b"
 					(reference "#PWR0199")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 250.19 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d0735c73-17b1-4a68-9d34-ede0ec635039")
+		(property "Reference" "#PWR0358"
+			(at 250.19 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 250.19 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 250.19 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 250.19 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "833cb0fa-3833-426c-adad-a10ce4cce547")
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6/475e9eb1-894a-41fb-9daf-601e95cc2a8b"
+					(reference "#PWR0358")
 					(unit 1)
 				)
 			)

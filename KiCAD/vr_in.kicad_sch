@@ -6752,7 +6752,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e5069941-a7c2-4417-96c7-c8c80439c21a")
 		(property "Reference" "#PWR0231"
 			(at 67.31 50.8 0)
@@ -6766,7 +6765,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 62.23 48.26 90)
+			(at 58.674 50.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

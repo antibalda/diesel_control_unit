@@ -1,0 +1,43 @@
+timery na MCU :
+TIM1 - 4 kanály
+TIM2 - 2 kanály (pro VR a jehlu - jehla interně přes komparátor)
+TIM3 - 2 kanály
+TIM4 - 2 kanály
+TIM5 - 4 kanály
+TIM8 - 4 kanály
+TIM12 - 2 kanály
+TIM15 - 2 kanály
+TIM16 - 1 kanály (pro LVDT)
+TIM17 - 1 kanály (pro LVDT)
+
+Dohromady : 24 kanálů
+
+Potřeba na PCB :
+Rychlé binární vstupy : 6x
+PWM : 8x (4x 2 kanály)
+LVDT : 2x
+Vstřikovače : 6x
+VR : 2x
+
+Celkem : 24 kanálů
+_________________________________________________________________________
+
+ADC na MCU :
+19 kanálů + 1 kombinovaný s komparátorem
+
+Potřeba na PCB : 
+rychlé analogy : 6x
+jehla : 1x kombinovaný s komparátorem (ADC1_IN9)
+PWM : 8x
+vstřikovače : 2x (není nutno)
+
+Celkem : 16x (+1 kombinovaný)
+
+__________________________________________________________________________
+
+Potřebné komunikace na desce (ne mimo desku) : 
+I2C : 1x
+SPI : 2x (1x pro vstupy + vstřikovače, 1x pro výstuppy a PWM)
+
+
+
