@@ -7050,7 +7050,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "moje_veci:SOT23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 63.5 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -8265,7 +8265,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "moje_veci:SOT23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 68.58 124.46 0)
 			(hide yes)
 			(show_name no)

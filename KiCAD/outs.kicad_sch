@@ -9897,7 +9897,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:SOP65P600X115-25N-V"
+		(property "Footprint" "MojeVeci:SOP65P600X115-25N-V"
 			(at 199.39 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -13941,7 +13941,7 @@
 				)
 			)
 		)
-		(property "Footprint" "moje_veci:SOP65P600X115-25N-V"
+		(property "Footprint" "MojeVeci:SOP65P600X115-25N-V"
 			(at 199.39 21.59 0)
 			(hide yes)
 			(show_name no)

@@ -58,6 +58,18 @@
 		)
 		(uuid "2c3d22eb-e7f9-4a4f-bbcd-514c29b8ed76")
 	)
+	(text "Senzor klepání"
+		(exclude_from_sim no)
+		(at 181.102 145.542 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "479e1e1b-d821-4fe5-97a7-2e979a1cffa8")
+	)
 	(text "Thermocouple"
 		(exclude_from_sim no)
 		(at 130.556 83.058 0)
@@ -225,6 +237,52 @@
 			)
 		)
 		(uuid "feb906c6-e6b1-419e-842e-f6531111eabc")
+	)
+	(sheet
+		(at 158.75 139.7)
+		(size 44.45 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "067d8158-e391-4829-83d8-d6c5bfb19888")
+		(property "Sheetname" "knock"
+			(at 158.75 138.9884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "knock.kicad_sch"
+			(at 158.75 151.7146 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "diesel_unit"
+				(path "/9f11a7d4-7abe-4b44-adcb-2f6aea934fd6"
+					(page "20")
+				)
+			)
+		)
 	)
 	(sheet
 		(at 52.07 114.3)

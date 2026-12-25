@@ -6333,7 +6333,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "moje_veci:AM3G-S"
+		(property "Footprint" "MojeVeci:AM3G-S"
 			(at 173.99 111.76 0)
 			(hide yes)
 			(show_name no)
